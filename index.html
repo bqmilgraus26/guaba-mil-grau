@@ -186,7 +186,7 @@ p{margin:0}
 .dragao-btn .fogo{opacity:0;transition:opacity .12s}
 .dragao-btn.cuspindo .fogo{opacity:1}
 .dragao-btn.cuspindo .corpo{opacity:0}
-.dragao-btn.cuspindo .flutuar{animation:treme .12s linear 14}
+.dragao-btn.cuspindo .flutuar{animation:treme .12s linear 11}
 @keyframes treme{25%{transform:translate(-4px,2px) rotate(-2deg)}75%{transform:translate(4px,-2px) rotate(2deg)}}
 .dragao-btn:focus-visible{outline:3px solid var(--amarelo);outline-offset:6px;border-radius:20px}
 .faisca{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--amarelo);pointer-events:none;animation:faisca .9s ease-out forwards}
@@ -418,7 +418,7 @@ p{margin:0}
           <img class="fogo" src="assets/dragao-fogo.webp" alt="" width="535" height="640">
         </span>
       </button>
-      <audio id="som-dragao" src="assets/som-dragao.mp3" preload="auto"></audio>
+      <audio id="som-dragao" src="assets/som-dragao-2.mp3" preload="auto"></audio>
     </div>
     <img class="logo js-logo" src="assets/logotipo-44.webp" alt="Guabiruba Mil Grau" width="720" height="261">
     <p class="lead">Humor e notícia de Guabiruba, SC. O que acontece na Guaba aparece aqui.</p>
@@ -719,7 +719,7 @@ var CONFIG = {
   dg.addEventListener("click", function (e) {
     dg.classList.remove("cuspindo"); void dg.offsetWidth; dg.classList.add("cuspindo");
     try { som.currentTime = 0; var pr = som.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (err) {}
-    clearTimeout(dg._t); dg._t = setTimeout(function () { dg.classList.remove("cuspindo"); }, 1700);
+    clearTimeout(dg._t); dg._t = setTimeout(function () { dg.classList.remove("cuspindo"); }, 1350);
     if (reduz) return;
     var r = palco.getBoundingClientRect();
     for (var k = 0; k < 14; k++) {
