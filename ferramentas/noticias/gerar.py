@@ -1,0 +1,402 @@
+#!/usr/bin/env python3
+"""Gera as páginas de notícias do site da Guabiruba Mil Grau.
+
+Uso (na raiz do repositório):
+    python3 ferramentas/noticias/gerar.py
+
+Lê ferramentas/noticias/materias/*.md e escreve:
+    noticias/<slug>/index.html   matéria completa
+    noticias/<slug>/capa.jpg     foto 16:9 da matéria
+    noticias/<slug>/og.jpg       imagem de compartilhamento 1200x630
+    noticias/index.html          lista de todas as notícias
+    noticias/lista.json          usado pela home para mostrar as últimas
+    n/<id>/index.html            link curto (guabirubamilgrau.com.br/n/7) que vai para a matéria
+
+Formato de cada matéria: veja ferramentas/noticias/LEIA-ME.md.
+"""
+import html, json, os, re, sys
+from datetime import datetime
+from pathlib import Path
+from PIL import Image, ImageOps
+
+RAIZ = Path(__file__).resolve().parents[2]
+AQUI = Path(__file__).resolve().parent
+SITE = "https://guabirubamilgrau.com.br"
+MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+
+
+# ---------------- leitura ----------------
+def ler_materia(caminho):
+    txt = caminho.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", txt, re.S)
+    if not m:
+        sys.exit(f"{caminho.name}: falta o cabeçalho entre ---")
+    meta, chave = {}, None
+    for linha in m.group(1).splitlines():
+        if not linha.strip():
+            continue
+        if linha.startswith("- ") and chave:
+            meta.setdefault(chave, [])
+            if not isinstance(meta[chave], list):
+                meta[chave] = []
+            meta[chave].append(linha[2:].strip())
+            continue
+        k, _, v = linha.partition(":")
+        chave = k.strip()
+        meta[chave] = v.strip()
+    for obrig in ("id", "slug", "data", "chapeu", "titulo", "linha_fina", "foto"):
+        if not meta.get(obrig):
+            sys.exit(f"{caminho.name}: falta o campo {obrig}")
+    meta["id"] = int(meta["id"])
+    meta["dt"] = datetime.fromisoformat(meta["data"])
+    meta["corpo_md"] = m.group(2).strip()
+    meta["resumo"] = meta.get("resumo") or []
+    meta["fontes"] = meta.get("fontes") or []
+    if meta.get("publicar", "sim").lower() in ("nao", "não", "false"):
+        meta["rascunho"] = True
+    return meta
+
+
+# ---------------- markdown simples ----------------
+def inline(t):
+    t = html.escape(t, quote=False)
+    t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+|/[^)\s]*)\)", lambda m: f'<a href="{html.escape(m.group(2))}"' + (' target="_blank" rel="noopener"' if m.group(2).startswith("http") else "") + f">{m.group(1)}</a>", t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", t)
+    return t
+
+
+def destaque(t):
+    """*palavra* no título vira <mark> (vermelho no site, amarelo na arte)."""
+    return re.sub(r"\*(.+?)\*", r"<mark>\1</mark>", html.escape(t, quote=False))
+
+
+def sem_destaque(t):
+    return t.replace("*", "")
+
+
+def md(texto):
+    out, blocos = [], re.split(r"\n\s*\n", texto.strip())
+    i = 0
+    while i < len(blocos):
+        b = blocos[i].strip("\n")
+        linhas = b.splitlines()
+        if b.startswith(":::"):
+            classe = b.splitlines()[0][3:].strip() or "servico"
+            conteudo = [ "\n".join(linhas[1:]) ] if len(linhas) > 1 else []
+            while not conteudo or not conteudo[-1].rstrip().endswith(":::"):
+                i += 1
+                if i >= len(blocos):
+                    break
+                conteudo.append(blocos[i])
+            interno = "\n\n".join(conteudo).rstrip()
+            interno = interno[:-3] if interno.endswith(":::") else interno
+            out.append(f'<div class="{html.escape(classe)}">{md(interno)}</div>')
+        elif b.startswith("### "):
+            out.append(f"<h3>{inline(b[4:])}</h3>")
+        elif b.startswith("## "):
+            out.append(f"<h2>{inline(b[3:])}</h2>")
+        elif all(l.startswith("> ") or l == ">" for l in linhas):
+            ls = [l[2:] if l.startswith("> ") else "" for l in linhas]
+            cite = ""
+            if ls and re.match(r"^[—–-] ", ls[-1]):
+                cite = f"<cite>{inline(ls.pop())}</cite>"
+            ps = "".join(f"<p>{inline(p)}</p>" for p in " ".join(ls).split("  ") if p.strip())
+            out.append(f"<blockquote>{ps}{cite}</blockquote>")
+        elif all(re.match(r"^[-*] ", l) for l in linhas):
+            out.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in linhas) + "</ul>")
+        elif all(re.match(r"^\d+[.)] ", l) for l in linhas):
+            out.append("<ol>" + "".join(f"<li>{inline(re.sub(r'^\d+[.)] ', '', l))}</li>" for l in linhas) + "</ol>")
+        elif all(l.startswith("|") for l in linhas) and len(linhas) >= 2:
+            cel = lambda l: [c.strip() for c in l.strip().strip("|").split("|")]
+            cab = cel(linhas[0])
+            corpo = [cel(l) for l in linhas[1:] if not re.match(r"^\|?\s*:?-{2,}", l.strip())]
+            t = "<thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in cab) + "</tr></thead><tbody>"
+            t += "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in corpo) + "</tbody>"
+            out.append(f'<div class="tabela"><table>{t}</table></div>')
+        else:
+            out.append(f"<p>{inline(' '.join(l.strip() for l in linhas))}</p>")
+        i += 1
+    return "\n".join(out)
+
+
+# ---------------- datas ----------------
+def data_longa(dt):
+    return f"{dt.day} de {MESES[dt.month - 1]} de {dt.year}, {dt.strftime('%Hh%M')}"
+
+
+def data_curta(dt):
+    return dt.strftime("%d/%m/%Y")
+
+
+def minutos_leitura(m):
+    palavras = len(re.findall(r"\w+", m["corpo_md"])) + 20 * len(m["resumo"])
+    return max(1, round(palavras / 200))
+
+
+# ---------------- imagens ----------------
+def foto_origem(m):
+    p = Path(m["foto"])
+    return p if p.is_absolute() else (AQUI / p)
+
+
+def cortar(img, w, h, foco):
+    fx, fy = foco
+    return ImageOps.fit(img, (w, h), Image.LANCZOS, centering=(fx, fy))
+
+
+def foco(m):
+    try:
+        x, y = (float(v) / 100 for v in m.get("foto_foco", "50 50").split())
+        return (x, y)
+    except ValueError:
+        return (0.5, 0.5)
+
+
+def gerar_imagens(m, pasta):
+    origem = foto_origem(m)
+    if not origem.exists():
+        sys.exit(f"Foto não encontrada: {origem}")
+    img = ImageOps.exif_transpose(Image.open(origem)).convert("RGB")
+    cortar(img, 1600, 900, foco(m)).save(pasta / "capa.jpg", quality=82, optimize=True, progressive=True)
+    cortar(img, 1200, 630, foco(m)).save(pasta / "og.jpg", quality=82, optimize=True)
+    cortar(img, 640, 360, foco(m)).save(pasta / "mini.jpg", quality=78, optimize=True)
+
+
+# ---------------- pedaços de HTML ----------------
+ICONE_SOL = '<svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+ICONE_LUA = '<svg class="lua" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>'
+
+
+def head(titulo, descricao, url, imagem, extra=""):
+    t, d = html.escape(titulo), html.escape(descricao)
+    return f"""<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{t}</title>
+<meta name="description" content="{d}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Guabiruba Mil Grau">
+<meta property="og:title" content="{t}">
+<meta property="og:description" content="{d}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{imagem}">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-dragao.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/noticias/noticias.css">
+<script>try{{var t=localStorage.getItem("guaba-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
+{extra}</head>
+<body>
+"""
+
+
+def menu(ativo="noticias"):
+    return f"""<header class="menu">
+  <div class="wrap">
+    <a class="marca" href="/" aria-label="Guabiruba Mil Grau, página inicial"><img src="/assets/logotipo-44.webp" alt="Guabiruba Mil Grau" width="720" height="261"></a>
+    <nav aria-label="Seções">
+      <ul>
+        <li><a href="/noticias/"{' class="ativo"' if ativo == "noticias" else ""}>Notícias</a></li>
+        <li><a href="/#flagrante">Enviar conteúdo</a></li>
+        <li><a href="/#anuncie">Parcerias</a></li>
+        <li><a href="/#agora">Agora</a></li>
+      </ul>
+    </nav>
+    <button class="tema" id="tema" type="button" aria-label="Trocar tema claro ou escuro">{ICONE_SOL}{ICONE_LUA}</button>
+  </div>
+</header>
+"""
+
+
+RODAPE = """<footer class="rodape">
+  <div class="wrap">
+    <a href="/"><img class="selo" src="/assets/logotipo-44.webp" alt="Guabiruba Mil Grau" width="720" height="261" loading="lazy"></a>
+    <div class="redes">
+      <a href="/noticias/">Todas as notícias</a>
+      <a href="https://www.instagram.com/guabamilgrau/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://wa.me/5547988558980?text=Oi%20Guaba%20Mil%20Grau!" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <p>Guabiruba Mil Grau é uma página independente de humor e notícia. Não é perfil oficial da Prefeitura de Guabiruba.</p>
+    <span class="etiqueta">© 2026 · Guabiruba, SC</span>
+  </div>
+</footer>
+<script>
+document.getElementById("tema").addEventListener("click",function(){var r=document.documentElement,a=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=a==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("guaba-tema",n)}catch(e){}});
+</script>
+</body>
+</html>
+"""
+
+
+def cartao(m, destaque_=False):
+    return f"""<a class="nc{' destaque' if destaque_ else ''}" href="/noticias/{m['slug']}/">
+  <img src="/noticias/{m['slug']}/{'capa' if destaque_ else 'mini'}.jpg" alt="" width="{1600 if destaque_ else 640}" height="{900 if destaque_ else 360}" loading="lazy">
+  <div class="txt">
+    <span class="tag">{html.escape(m['chapeu'])}</span>
+    <h3>{destaque(m['titulo'])}</h3>
+    <p>{html.escape(m['linha_fina'])}</p>
+    <time datetime="{m['dt'].isoformat()}">{data_curta(m['dt'])}</time>
+  </div>
+</a>"""
+
+
+def pagina_materia(m, outras):
+    url = f"{SITE}/noticias/{m['slug']}/"
+    curto = f"{SITE}/n/{m['id']}"
+    titulo_txt = sem_destaque(m["titulo"])
+    ld = {
+        "@context": "https://schema.org", "@type": "NewsArticle", "headline": titulo_txt[:110],
+        "description": m["linha_fina"], "image": [f"{url}og.jpg", f"{url}capa.jpg"],
+        "datePublished": m["dt"].isoformat(), "dateModified": datetime.fromisoformat(m.get("atualizado", m["data"])).isoformat(),
+        "author": {"@type": "Organization", "name": "Redação Guabiruba Mil Grau", "url": SITE},
+        "publisher": {"@type": "Organization", "name": "Guabiruba Mil Grau", "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/favicon-44.png"}},
+        "mainEntityOfPage": url,
+    }
+    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+    resumo = ""
+    if m["resumo"]:
+        resumo = '<aside class="resumo"><h2>Em resumo</h2><ul>' + "".join(f"<li>{inline(r)}</li>" for r in m["resumo"]) + "</ul></aside>"
+    fontes = ""
+    if m["fontes"]:
+        itens = []
+        for f in m["fontes"]:
+            nome, _, link = f.partition("|")
+            nome, link = nome.strip(), link.strip()
+            itens.append(f'<li><a href="{html.escape(link)}" target="_blank" rel="noopener">{html.escape(nome)}</a></li>' if link else f"<li>{html.escape(nome)}</li>")
+        fontes = f"""<aside class="fontes"><h2>Fontes consultadas</h2><ul>{''.join(itens)}</ul>
+<p class="ia">Matéria escrita pela redação da Guabiruba Mil Grau com apoio de inteligência artificial, a partir das fontes acima. Viu algum erro? <a href="https://wa.me/5547988558980?text={html.escape(quote_txt('Oi! Vi um erro na matéria: ' + url))}" target="_blank" rel="noopener">Avise a gente</a>.</p></aside>"""
+    legenda = " · ".join(x for x in (m.get("foto_legenda", ""), m.get("foto_credito", "")) if x)
+    atualizado = ""
+    if m.get("atualizado") and m["atualizado"] != m["data"]:
+        atualizado = f'<span>Atualizada em {data_longa(datetime.fromisoformat(m["atualizado"]))}</span>'
+    zap = "https://wa.me/?text=" + quote_txt(f"{titulo_txt} {url}")
+    mais = ""
+    if outras:
+        mais = f"""<section class="mais">
+  <div class="wrap">
+    <div class="cab"><span class="chapeu">Continue lendo</span><h2>Mais notícias</h2></div>
+    <div class="grade">
+{chr(10).join(cartao(o) for o in outras)}
+    </div>
+    <p style="margin-top:1.5rem"><a class="btn btn-vermelho" href="/noticias/">Todas as notícias →</a></p>
+  </div>
+</section>
+"""
+    return head(f"{titulo_txt} | Guabiruba Mil Grau", m["linha_fina"], url, f"{url}og.jpg", extra) + menu() + f"""<main>
+<article class="materia">
+  <div class="wrap estreito">
+    <p class="trilha"><a href="/">Início</a> › <a href="/noticias/">Notícias</a> › {html.escape(m['chapeu'])}</p>
+    <span class="etiqueta">{html.escape(m['chapeu'])}</span>
+    <h1>{destaque(m['titulo'])}</h1>
+    <p class="linha-fina">{html.escape(m['linha_fina'])}</p>
+    <div class="meta"><span>Por <b>Redação Guabiruba Mil Grau</b></span><time datetime="{m['dt'].isoformat()}">{data_longa(m['dt'])}</time>{atualizado}<span>{minutos_leitura(m)} min de leitura</span></div>
+  </div>
+  <figure class="capa">
+    <img src="capa.jpg" alt="{html.escape(m.get('foto_alt', m.get('foto_legenda', '')))}" width="1600" height="900">
+    {f'<figcaption>{html.escape(legenda)}</figcaption>' if legenda else ''}
+  </figure>
+  <div class="wrap estreito">
+    {resumo}
+    <div class="corpo">
+{md(m['corpo_md'])}
+    </div>
+    {fontes}
+    <div class="compartilhar">
+      <span>Compartilhe:</span>
+      <a class="btn btn-zap" href="{zap}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>WhatsApp</a>
+      <button class="btn" type="button" id="copiar" data-url="{curto}">Copiar link</button>
+      <span class="ok" id="copiado" hidden>Link copiado!</span>
+    </div>
+  </div>
+</article>
+{mais}</main>
+<script>
+document.getElementById("copiar").addEventListener("click",function(){{var u=this.getAttribute("data-url"),ok=document.getElementById("copiado");function f(){{ok.hidden=false;setTimeout(function(){{ok.hidden=true}},2500)}}if(navigator.share){{navigator.share({{url:u,title:document.title}}).catch(function(){{}});return}}try{{navigator.clipboard.writeText(u).then(f)}}catch(e){{prompt("Copie o link:",u)}}}});
+</script>
+""" + RODAPE
+
+
+def quote_txt(t):
+    from urllib.parse import quote
+    return quote(t, safe="")
+
+
+def pagina_lista(ms):
+    url = f"{SITE}/noticias/"
+    cards = [cartao(m, i == 0) for i, m in enumerate(ms)]
+    imagem = f"{SITE}/noticias/{ms[0]['slug']}/og.jpg" if ms else f"{SITE}/assets/apple-touch-icon.png"
+    return head("Notícias de Guabiruba | Guabiruba Mil Grau", "Matérias completas sobre o que acontece em Guabiruba, SC: serviços, cidade, política, esporte e agenda.", url, imagem) + menu() + f"""<main class="lista-pagina">
+  <div class="wrap">
+    <div class="cab">
+      <span class="chapeu">Notícias da Guaba</span>
+      <h1>O que acontece em Guabiruba</h1>
+      <p>Matérias completas, com contexto e serviço, sobre o que acontece na cidade. Cada notícia também vai para os Stories da @guabamilgrau.</p>
+    </div>
+    <div class="grade">
+{chr(10).join(cards) if cards else '<p>Nenhuma notícia publicada ainda.</p>'}
+    </div>
+  </div>
+</main>
+""" + RODAPE
+
+
+def redirecionar(m):
+    destino = f"/noticias/{m['slug']}/"
+    return f"""<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>{html.escape(sem_destaque(m['titulo']))}</title>
+<link rel="canonical" href="{SITE}{destino}"><meta http-equiv="refresh" content="0; url={destino}">
+<meta property="og:title" content="{html.escape(sem_destaque(m['titulo']))}"><meta property="og:description" content="{html.escape(m['linha_fina'])}">
+<meta property="og:image" content="{SITE}{destino}og.jpg"><meta property="og:url" content="{SITE}{destino}">
+<script>location.replace("{destino}")</script></head>
+<body><a href="{destino}">Abrir a matéria</a></body></html>
+"""
+
+
+def main():
+    materias = [ler_materia(p) for p in sorted((AQUI / "materias").glob("*.md"))]
+    ids = [m["id"] for m in materias]
+    if len(ids) != len(set(ids)):
+        sys.exit("Há duas matérias com o mesmo id")
+    publicadas = sorted((m for m in materias if not m.get("rascunho")), key=lambda m: m["dt"], reverse=True)
+    base = RAIZ / "noticias"
+    for m in materias:
+        pasta = base / m["slug"]
+        pasta.mkdir(parents=True, exist_ok=True)
+        gerar_imagens(m, pasta)
+        outras = [o for o in publicadas if o["slug"] != m["slug"]][:3]
+        (pasta / "index.html").write_text(pagina_materia(m, outras), encoding="utf-8")
+        if not m.get("rascunho"):
+            curto = RAIZ / "n" / str(m["id"])
+            curto.mkdir(parents=True, exist_ok=True)
+            (curto / "index.html").write_text(redirecionar(m), encoding="utf-8")
+    (base / "index.html").write_text(pagina_lista(publicadas), encoding="utf-8")
+    # dados para a arte dos Stories (ferramentas/noticias/arte.js)
+    arte = AQUI / "arte"
+    arte.mkdir(exist_ok=True)
+    for m in materias:
+        (arte / f"{m['slug']}.json").write_text(json.dumps({
+            "id": m["id"], "slug": m["slug"], "chapeu": m["chapeu"],
+            "titulo": m.get("titulo_arte") or m["titulo"], "linha_fina": m.get("linha_fina_arte") or m["linha_fina"],
+            "foto": str(foto_origem(m).relative_to(RAIZ)), "foco": m.get("foto_foco", "50 50"),
+            "link": f"guabirubamilgrau.com.br/n/{m['id']}",
+        }, ensure_ascii=False, indent=1), encoding="utf-8")
+    lista = [{
+        "id": m["id"], "slug": m["slug"], "url": f"/noticias/{m['slug']}/", "curto": f"/n/{m['id']}",
+        "chapeu": m["chapeu"], "titulo": m["titulo"], "linha_fina": m["linha_fina"],
+        "data": m["dt"].isoformat(), "dataCurta": m["dt"].strftime("%d/%m"),
+        "mini": f"/noticias/{m['slug']}/mini.jpg",
+    } for m in publicadas]
+    (base / "lista.json").write_text(json.dumps(lista, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{len(publicadas)} notícia(s) publicada(s), {len(materias) - len(publicadas)} rascunho(s).")
+    for m in publicadas[:5]:
+        print(f"  /n/{m['id']}  →  /noticias/{m['slug']}/")
+
+
+if __name__ == "__main__":
+    main()

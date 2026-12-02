@@ -390,6 +390,25 @@ p{margin:0}
 .flutua{position:fixed;right:max(16px,calc(env(safe-area-inset-right,0px) + 12px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:40;display:flex;align-items:center;gap:.5rem;background:#25D366;color:#0b2e17;font-weight:900;font-size:.9rem;text-decoration:none;padding:.8rem 1.1rem;border-radius:999px;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
 .flutua.on{transform:none}
 .flutua svg{width:1.3rem;height:1.3rem}
+
+
+
+/* MATERIAS-CSS: matérias próprias (página /noticias/) */
+.materias{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);margin-bottom:2.2rem}
+@media (min-width:760px){.materias{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mt{background:var(--card);border-radius:calc(var(--raio) + 4px);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--linha),0 10px 30px -18px rgba(0,0,0,.35);transition:transform .25s}
+.mt:hover{transform:translateY(-5px)}
+.mt img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--linha)}
+.mt div{padding:1rem 1.1rem 1.2rem;display:grid;gap:.45rem}
+.mt .tag{justify-self:start;background:var(--amarelo);color:var(--preto);font-family:var(--f-display);font-weight:900;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:.3rem .6rem;border-radius:999px}
+.mt h3{font-size:1.15rem;font-weight:900;line-height:1.18}
+.mt h3 mark{background:none;color:var(--vermelho)}
+.mt small{font-size:.78rem;font-weight:700;color:var(--suave)}
+.mt:first-child{background:var(--preto);color:var(--branco)}
+.mt:first-child small{color:#d8d2c2}
+@media (max-width:759px){.mt:not(:first-child){flex-direction:row}.mt:not(:first-child) img{width:38%;aspect-ratio:1;flex:none}.mt:not(:first-child) h3{font-size:1rem}}
+.todas{margin:0 0 3rem}
+/* /MATERIAS-CSS */
 </style>
 </head>
 <body>
@@ -401,7 +420,7 @@ p{margin:0}
         <li><a href="#flagrante">Enviar conteúdo</a></li>
         <li><a href="#anuncie">Parcerias</a></li>
         <li><a href="#agora">Agora</a></li>
-        <li><a href="#noticias">Notícias</a></li>
+        <li><a href="/noticias/">Notícias</a></li>
         <li><a href="#feed">Posts</a></li>
       </ul>
     </nav>
@@ -524,6 +543,15 @@ p{margin:0}
 
 <section class="secao noticias" id="noticias">
   <div class="wrap">
+    <!-- MATERIAS (preenchido por /noticias/lista.json) -->
+    <div class="cab rev">
+      <span class="chapeu">Notícias da Guaba</span>
+      <h2>O que acontece em Guabiruba</h2>
+      <p>Matérias completas da nossa redação, com contexto e serviço.</p>
+    </div>
+    <div class="materias" id="materias" aria-label="Matérias da Guaba"></div>
+    <div class="todas acoes"><a class="btn btn-vermelho" href="/noticias/">Todas as notícias →</a></div>
+    <!-- /MATERIAS -->
     <div class="cab-linha cab rev">
       <div class="cab" style="margin:0">
         <span class="chapeu">Últimas da Guaba</span>
@@ -694,6 +722,19 @@ var CONFIG = {
       }).catch(function () {});
   })();
   carrossel("news");
+  /* matérias próprias: as 3 mais recentes de /noticias/lista.json */
+  (function () {
+    var box = $("#materias"); if (!box) return;
+    fetch("/noticias/lista.json").then(function (r) { return r.json(); }).then(function (l) {
+      var esc = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
+      box.innerHTML = l.slice(0, 3).map(function (m) {
+        return '<a class="mt" href="' + m.url + '"><img src="' + m.mini + '" alt="" width="640" height="360" loading="lazy"><div><span class="tag">' + esc(m.chapeu) + '</span><h3>' + esc(m.titulo).replace(/\*(.+?)\*/g, "<mark>$1</mark>") + '</h3><small>' + esc(m.dataCurta) + '</small></div></a>';
+      }).join("");
+    }).catch(function () {});
+  })();
+
+
+
 
   /* parcerias: toque no formato mostra o valor */
   $$(".formato").forEach(function (b) {
@@ -744,7 +785,7 @@ var CONFIG = {
   });
 
   /* menu: seção ativa, botão flutuante, parallax leve */
-  var links = $$(".menu nav a"), secoes = links.map(function (a) { return $(a.getAttribute("href")); });
+  var links = $$(".menu nav a"), secoes = links.map(function (a) { var h = a.getAttribute("href"); return h.charAt(0) === "#" ? $(h) : (h === "/noticias/" ? $("#noticias") : null); });
   var topo = $("#inicio"), foto = $("#foto-topo");
   function rola() {
     var y = scrollY, meio = y + innerHeight * 0.35, at = -1;

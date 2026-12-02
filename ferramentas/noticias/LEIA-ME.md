@@ -1,0 +1,69 @@
+# Notícias da Guabiruba Mil Grau
+
+Página: https://guabirubamilgrau.com.br/noticias/ · cada matéria tem link curto `guabirubamilgrau.com.br/n/<id>`.
+
+## Regras do Jean (02/12/2026)
+
+- **Site automático, Stories com ok.** A matéria entra no site sem aprovação. O Stories fica como **rascunho na Publora** e só é publicado depois que o Jean responder ok no thread.
+- Matéria completa, rica em informação, escrita com palavras próprias, **só com fatos que estão nas fontes**. Nada inventado: sem citação, número ou data que não esteja numa fonte.
+- **Nunca** pautar a Pelznickelplatz (não patrocina a página).
+- Crime, acidente e tragédia: tom sóbrio, sem humor, sem nome de vítima menor, sem foto de vítima.
+- Na arte dos Stories: **sem** "Fonte: ..." e sem selo de "imagem ilustrativa". No site, o crédito vai na legenda da foto e as fontes no fim da matéria.
+- Fotos: (1) do Jean (drone, em `fotos/`) ou (2) do site da prefeitura (só em notícias, crédito "Foto: Prefeitura de Guabiruba"). **Não** usar fotos de jornais/portais.
+- Tratamento "você/sua", português correto, frases curtas.
+
+## Formato de uma matéria (`materias/AAAA-MM-DD-assunto.md`)
+
+```
+---
+id: 3                         # número seguinte ao maior já usado (vira o link /n/3)
+slug: assunto-em-minusculas-com-hifens
+data: 2026-12-03T09:30:00-03:00
+chapeu: Cidade                # Serviço, Cidade, Política, Esporte, Agenda, Trânsito, Saúde, Educação, Segurança...
+titulo: Título com *uma expressão* em destaque
+titulo_arte: Título curto para o Stories, com *destaque* (até ~45 caracteres)
+linha_fina_arte: Uma frase curta para o Stories (até ~110 caracteres)
+linha_fina: Subtítulo da matéria, 1 a 2 frases.
+foto: fotos/drone-portal.jpg  # caminho a partir desta pasta
+foto_foco: 50 50              # ponto de interesse da foto (x y, em %)
+foto_legenda: O que aparece na foto
+foto_credito: Foto: Guabiruba Mil Grau
+resumo:
+- 3 a 5 pontos principais, com **negrito** no essencial
+fontes:
+- Veículo: Título da matéria (dd/mm/aaaa) | https://link
+---
+Texto em markdown: parágrafos, ## intertítulos, > citação (última linha "> — Nome, cargo"),
+listas com "- ", tabelas com "|", **negrito**, [links](https://...).
+Bloco de serviço:
+:::servico
+### Serviço
+- **Onde:** ...
+:::
+```
+
+`publicar: não` no cabeçalho deixa a matéria como rascunho (gera a página, mas fora da lista e sem link curto).
+
+## Comandos (na raiz do repositório)
+
+```
+python3 ferramentas/noticias/gerar.py          # páginas, lista, links curtos, imagens
+node ferramentas/noticias/arte.js <slug>       # Stories: noticias/<slug>/stories.mp4 e stories.jpg
+python3 ferramentas/noticias/patch_home.py index.html   # liga as matérias à home (pode repetir)
+```
+
+Precisa de Python com Pillow, Node com Playwright e ffmpeg.
+
+## Rotina diária automática (tarefa agendada "Matérias do site + Stories")
+
+1. Ler as novidades do dia em `/mnt/project-files/guaba/pautas/monitoramento.md` (rodada das 7h41) e as matérias que já existem em `materias/` (não repetir assunto, a não ser para atualizar a matéria existente com fato novo, mudando `atualizado:`).
+2. Escolher até 2 notícias novas de Guabiruba que rendam matéria (serviço, cidade, política, esporte, agenda, segurança). Sem novidade boa, não publica nada.
+3. Apurar: ler a fonte pelo agente web-fetch e procurar a mesma notícia em outro veículo e no site da prefeitura. Juntar todos os fatos.
+4. Escrever a matéria no formato acima, rodar `gerar.py` e `arte.js`, conferir prints da página (celular) e do Stories.
+5. Commit e `git push origin main` (o site atualiza em 1 a 2 minutos).
+6. Stories: criar **rascunho** na Publora com o `stories.mp4` (upload por get_upload_url + curl PUT + complete_media), `platformSettings.instagram.videoType = "STORIES"`, plataforma Instagram da página. **Não publicar.**
+7. Mandar no thread "Criar página de notícias com Stories automáticos" o link da matéria e o `stories.jpg` anexado, pedindo o ok. Com o ok do Jean: `update_post` com `publishNow: true`.
+
+Por que vídeo: a API do Instagram (via Publora) só publica Stories em vídeo, e não coloca figurinha de link. O link vai escrito na arte (`/n/<id>`) e "link da bio". Se o Jean postar pelo app, ele pode pôr a figurinha de link.
+
+A atualização diária das 8h17 (`/mnt/project-files/guaba/site/ATUALIZACAO-DIARIA.md`) copia o `index.html` de `/mnt/project-files/guaba/site/` para o repositório. Esse index já tem o bloco `<!-- MATERIAS -->`; se ele sumir, rode `patch_home.py` de novo nas duas cópias.
