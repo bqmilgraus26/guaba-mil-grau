@@ -8,6 +8,9 @@ Lê ferramentas/noticias/materias/*.md e escreve:
     noticias/<slug>/index.html   matéria completa
     noticias/<slug>/capa.jpg     foto 16:9 da matéria
     noticias/<slug>/og.jpg       imagem de compartilhamento 1200x630
+    noticias/<slug>/*.webp       capa e miniatura em WebP (usadas nas páginas)
+    sitemap.xml                  mapa do site para o Google
+    404.html                     página de "não encontrada"
     noticias/index.html          lista de todas as notícias
     noticias/lista.json          usado pela home para mostrar as últimas
     n/<id>/index.html            link curto (guabirubamilgrau.com.br/n/7) que vai para a matéria
@@ -161,6 +164,9 @@ def gerar_imagens(m, pasta):
     cortar(img, 1600, 900, foco(m)).save(pasta / "capa.jpg", quality=82, optimize=True, progressive=True)
     cortar(img, 1200, 630, foco(m)).save(pasta / "og.jpg", quality=82, optimize=True)
     cortar(img, 640, 360, foco(m)).save(pasta / "mini.jpg", quality=78, optimize=True)
+    # versões WebP, mais leves, usadas nas páginas (os .jpg ficam para links antigos e compartilhamento)
+    cortar(img, 1600, 900, foco(m)).save(pasta / "capa.webp", quality=78, method=6)
+    cortar(img, 640, 360, foco(m)).save(pasta / "mini.webp", quality=74, method=6)
 
 
 # ---------------- pedaços de HTML ----------------
@@ -168,7 +174,7 @@ ICONE_SOL = '<svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentCol
 ICONE_LUA = '<svg class="lua" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>'
 
 
-def head(titulo, descricao, url, imagem, extra=""):
+def head(titulo, descricao, url, imagem, extra="", tipo="article"):
     t, d = html.escape(titulo), html.escape(descricao)
     return f"""<!doctype html>
 <html lang="pt-BR">
@@ -178,7 +184,7 @@ def head(titulo, descricao, url, imagem, extra=""):
 <title>{t}</title>
 <meta name="description" content="{d}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="article">
+<meta property="og:type" content="{tipo}">
 <meta property="og:site_name" content="Guabiruba Mil Grau">
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
@@ -236,7 +242,7 @@ document.getElementById("tema").addEventListener("click",function(){var r=docume
 
 def cartao(m, destaque_=False):
     return f"""<a class="nc{' destaque' if destaque_ else ''}" href="/noticias/{m['slug']}/">
-  <img src="/noticias/{m['slug']}/{'capa' if destaque_ else 'mini'}.jpg" alt="" width="{1600 if destaque_ else 640}" height="{900 if destaque_ else 360}" loading="lazy">
+  <img src="/noticias/{m['slug']}/{'capa' if destaque_ else 'mini'}.webp" alt="{html.escape(m.get('foto_alt', m.get('foto_legenda', '')))}" width="{1600 if destaque_ else 640}" height="{900 if destaque_ else 360}" loading="lazy">
   <div class="txt">
     <span class="tag">{html.escape(m['chapeu'])}</span>
     <h3>{destaque(m['titulo'])}</h3>
@@ -298,7 +304,7 @@ def pagina_materia(m, outras):
     <div class="meta"><span>Por <b>Redação Guabiruba Mil Grau</b></span><time datetime="{m['dt'].isoformat()}">{data_longa(m['dt'])}</time>{atualizado}<span>{minutos_leitura(m)} min de leitura</span></div>
   </div>
   <figure class="capa">
-    <img src="capa.jpg" alt="{html.escape(m.get('foto_alt', m.get('foto_legenda', '')))}" width="1600" height="900">
+    <img src="capa.webp" alt="{html.escape(m.get('foto_alt', m.get('foto_legenda', '')))}" width="1600" height="900">
     {f'<figcaption>{html.escape(legenda)}</figcaption>' if legenda else ''}
   </figure>
   <div class="wrap estreito">
@@ -331,7 +337,7 @@ def pagina_lista(ms):
     url = f"{SITE}/noticias/"
     cards = [cartao(m, i == 0) for i, m in enumerate(ms)]
     imagem = f"{SITE}/noticias/{ms[0]['slug']}/og.jpg" if ms else f"{SITE}/assets/apple-touch-icon.png"
-    return head("Notícias de Guabiruba | Guabiruba Mil Grau", "Matérias completas sobre o que acontece em Guabiruba, SC: serviços, cidade, política, esporte e agenda.", url, imagem) + menu() + f"""<main class="lista-pagina">
+    return head("Notícias de Guabiruba | Guabiruba Mil Grau", "Matérias completas sobre o que acontece em Guabiruba, SC: serviços, cidade, política, esporte e agenda.", url, imagem, tipo="website") + menu() + f"""<main class="lista-pagina">
   <div class="wrap">
     <div class="cab">
       <span class="chapeu">Notícias da Guaba</span>
@@ -355,6 +361,41 @@ def redirecionar(m):
 <meta property="og:image" content="{SITE}{destino}og.jpg"><meta property="og:url" content="{SITE}{destino}">
 <script>location.replace("{destino}")</script></head>
 <body><a href="{destino}">Abrir a matéria</a></body></html>
+"""
+
+
+def pagina_404(ms):
+    """Página de "não encontrada" (o GitHub Pages usa /404.html para qualquer endereço que não existe)."""
+    cards = [cartao(m) for m in ms[:3]]
+    extra = '<meta name="robots" content="noindex">\n'
+    return head("Página não encontrada | Guabiruba Mil Grau", "Essa página não existe ou mudou de endereço.", f"{SITE}/", f"{SITE}/assets/og-home.jpg", extra, tipo="website").replace(f'<link rel="canonical" href="{SITE}/">\n', "") + menu(ativo="") + f"""<main class="lista-pagina">
+  <div class="wrap">
+    <div class="cab">
+      <span class="chapeu">Erro 404</span>
+      <h1>Essa página sumiu no mato</h1>
+      <p>O endereço não existe ou mudou de lugar. Volte para o início ou veja as últimas notícias de Guabiruba.</p>
+      <p><a class="btn btn-vermelho" href="/">Voltar para o início</a> <a class="btn" href="/noticias/">Ver notícias</a></p>
+    </div>
+    <div class="grade">
+{chr(10).join(cards)}
+    </div>
+  </div>
+</main>
+""" + RODAPE
+
+
+def sitemap(ms):
+    """Mapa do site para o Google: home, lista de notícias e cada matéria publicada."""
+    def data(m):
+        return datetime.fromisoformat(m.get("atualizado", m["data"])).date().isoformat()
+    ultima = data(ms[0]) if ms else datetime.now().date().isoformat()
+    urls = [(f"{SITE}/", ultima), (f"{SITE}/noticias/", ultima)]
+    urls += [(f"{SITE}/noticias/{m['slug']}/", data(m)) for m in ms]
+    itens = "\n".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{itens}
+</urlset>
 """
 
 
@@ -390,9 +431,11 @@ def main():
         "id": m["id"], "slug": m["slug"], "url": f"/noticias/{m['slug']}/", "curto": f"/n/{m['id']}",
         "chapeu": m["chapeu"], "titulo": m["titulo"], "linha_fina": m["linha_fina"],
         "data": m["dt"].isoformat(), "dataCurta": m["dt"].strftime("%d/%m"),
-        "mini": f"/noticias/{m['slug']}/mini.jpg",
+        "mini": f"/noticias/{m['slug']}/mini.webp",
     } for m in publicadas]
     (base / "lista.json").write_text(json.dumps(lista, ensure_ascii=False, indent=1), encoding="utf-8")
+    (RAIZ / "sitemap.xml").write_text(sitemap(publicadas), encoding="utf-8")
+    (RAIZ / "404.html").write_text(pagina_404(publicadas), encoding="utf-8")
     print(f"{len(publicadas)} notícia(s) publicada(s), {len(materias) - len(publicadas)} rascunho(s).")
     for m in publicadas[:5]:
         print(f"  /n/{m['id']}  →  /noticias/{m['slug']}/")

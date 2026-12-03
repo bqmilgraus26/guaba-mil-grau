@@ -1,0 +1,14 @@
+# Guabiruba Mil Grau
+
+> Página independente de humor e notícia de Guabiruba, Santa Catarina. Não é perfil oficial da Prefeitura de Guabiruba. Instagram: @guabamilgrau.
+
+## Páginas principais
+
+- [Início](https://guabirubamilgrau.com.br/): clima, rio, serviços, últimas notícias, envio de conteúdo e parcerias.
+- [Notícias de Guabiruba](https://guabirubamilgrau.com.br/noticias/): matérias completas sobre serviços, cidade, política, esporte e agenda.
+- [Mapa do site](https://guabirubamilgrau.com.br/sitemap.xml): lista de todas as matérias publicadas.
+
+## Contato
+
+- Instagram: https://www.instagram.com/guabamilgrau/
+- WhatsApp: https://wa.me/5547988558980
