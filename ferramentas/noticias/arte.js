@@ -10,6 +10,8 @@ const { execFileSync } = require("child_process");
 const { chromium } = require("playwright");
 
 const RAIZ = path.resolve(__dirname, "..", "..");
+// --figurinha: troca o cartão do link por um espaço para a figurinha de link (post pelo app ou Business Suite); só gera o JPG
+const FIG = process.argv.includes("--figurinha");
 const slug = process.argv[2];
 if (!slug) { console.error("Uso: node ferramentas/noticias/arte.js <slug>"); process.exit(1); }
 const dados = JSON.parse(fs.readFileSync(path.join(__dirname, "arte", slug + ".json"), "utf8"));
@@ -49,6 +51,8 @@ p.lf{font-weight:600;font-size:40px;line-height:1.32;color:#eee6d2;text-wrap:pre
 .link b{display:block;font-weight:900;font-size:40px;letter-spacing:-.01em;line-height:1.1}
 .link em{display:block;font-style:normal;font-weight:600;font-size:26px;color:#4a4634;margin-top:8px}
 .oculto{visibility:hidden}
+.fig{font-weight:900;font-size:34px;letter-spacing:.06em;text-transform:uppercase;color:#FFD600;text-align:center;display:grid;gap:26px;justify-items:center}
+.fig span{display:block;width:520px;height:130px;border:4px dashed rgba(255,255,255,.55);border-radius:26px}
 </style></head><body>
 ${camada === "tudo" ? '<div class="foto"></div>' : ""}
 ${camada !== "link" ? '<div class="sombra"></div><img class="logo" src="file://' + path.join(RAIZ, "assets", "logotipo-44.webp") + '">' : ""}
@@ -56,7 +60,8 @@ ${camada !== "link" ? '<div class="sombra"></div><img class="logo" src="file://'
   <div class="selo ${camada === "link" ? "oculto" : ""}"><span class="n">Notícia</span><span class="c">${esc(dados.chapeu)}</span></div>
   <h1 class="${camada === "link" ? "oculto" : ""}" id="t">${marca(dados.titulo)}</h1>
   <p class="lf ${camada === "link" ? "oculto" : ""}">${esc(dados.linha_fina)}</p>
-  <div class="link ${camada === "texto" ? "oculto" : ""}">
+  ${FIG ? `<div class="fig ${camada === "texto" ? "oculto" : ""}">Leia a matéria completa ↓<span></span></div>` : ""}
+  <div class="link ${camada === "texto" ? "oculto" : ""}"${FIG ? ' style="display:none"' : ""}>
     <span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     <span><small>Leia a matéria completa</small><b>${esc(dados.link)}</b><em>ou toque no link da bio</em></span>
   </div>
@@ -91,6 +96,12 @@ while(b.getBoundingClientRect().top<760&&f>64){f-=4;t.style.fontSize=f+"px"}
     await pg.screenshot({ path: path.join(tmp, camada + ".png"), omitBackground: camada !== "tudo" });
   }
   await nav.close();
+  if (FIG) {
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-i", path.join(tmp, "tudo.png"), "-q:v", "2", path.join(saida, "stories-figurinha.jpg")]);
+    fs.rmSync(tmp, { recursive: true, force: true });
+    console.log("Pronto: noticias/" + slug + "/stories-figurinha.jpg");
+    return;
+  }
 
   const D = 7;
   execFileSync("ffmpeg", ["-v", "error", "-y",
