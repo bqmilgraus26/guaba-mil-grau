@@ -5,12 +5,15 @@ figurinha de link no meio) e o link curto da matéria. Roda no GitHub Actions
 Matéria nova = id que está em noticias/lista.json agora e não estava no commit anterior ($ANTES).
 Teste: escreva um id em ferramentas/noticias/telegram-teste.txt e dê push; ele reenvia esse id.
 """
-import json, os, subprocess, sys, urllib.request, uuid
+import json, os, re, subprocess, sys, urllib.error, urllib.request, uuid
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 SITE = "https://guabirubamilgrau.com.br"
-TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+_bruto = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+# aceita o token colado com espaço, aspas, "bot" na frente ou o texto inteiro do BotFather
+_achado = re.search(r"\d{6,}:[A-Za-z0-9_-]{30,}", _bruto)
+TOKEN = _achado.group(0) if _achado else _bruto.strip()
 ARQ_CHAT = RAIZ / "ferramentas/noticias/telegram-chat.txt"
 API = f"https://api.telegram.org/bot{TOKEN}/"
 
@@ -27,8 +30,15 @@ def chamar(metodo, campos=None, arquivo=None):
         req = urllib.request.Request(API + metodo, corpo, {"Content-Type": f"multipart/form-data; boundary={limite}"})
     else:
         req = urllib.request.Request(API + metodo, json.dumps(campos or {}).encode(), {"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        resp = json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            resp = json.load(r)
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 404):
+            sys.exit(f"Telegram recusou o token (HTTP {e.code}). Confira o segredo TELEGRAM_BOT_TOKEN: "
+                     f"precisa ser só o código do BotFather, no formato 123456789:ABC... "
+                     f"(recebido: {len(_bruto)} caracteres, formato {'ok' if _achado else 'diferente'}).")
+        raise
     if not resp.get("ok"):
         raise RuntimeError(f"Telegram {metodo}: {resp}")
     return resp["result"]
