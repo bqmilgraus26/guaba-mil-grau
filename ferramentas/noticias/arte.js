@@ -51,25 +51,28 @@ p.lf{font-weight:600;font-size:40px;line-height:1.32;color:#eee6d2;text-wrap:pre
 .link b{display:block;font-weight:900;font-size:40px;letter-spacing:-.01em;line-height:1.1}
 .link em{display:block;font-style:normal;font-weight:600;font-size:26px;color:#4a4634;margin-top:8px}
 .oculto{visibility:hidden}
-.fig{font-weight:900;font-size:34px;letter-spacing:.06em;text-transform:uppercase;color:#FFD600;text-align:center;display:grid;gap:26px;justify-items:center}
-.fig span{display:block;width:520px;height:130px;border:4px dashed rgba(255,255,255,.55);border-radius:26px}
+/* a figurinha de link entra no centro da tela (960px); o espaço fica lá para ninguém precisar arrastar */
+.fig{position:absolute;left:0;right:0;top:828px;font-weight:900;font-size:34px;letter-spacing:.06em;text-transform:uppercase;color:#FFD600;text-align:center;display:grid;gap:20px;justify-items:center;text-shadow:0 3px 12px rgba(0,0,0,.6)}
+.fig span{display:block;width:600px;height:150px;border:4px dashed rgba(255,255,255,.6);border-radius:30px;background:rgba(17,17,17,.35)}
 </style></head><body>
 ${camada === "tudo" ? '<div class="foto"></div>' : ""}
 ${camada !== "link" ? '<div class="sombra"></div><img class="logo" src="file://' + path.join(RAIZ, "assets", "logotipo-44.webp") + '">' : ""}
-<div class="bloco">
+${FIG ? `<div class="fig">Leia a matéria completa ↓<span></span></div>` : ""}
+<div class="bloco"${FIG ? ' style="top:1080px;bottom:auto"' : ""}>
   <div class="selo ${camada === "link" ? "oculto" : ""}"><span class="n">Notícia</span><span class="c">${esc(dados.chapeu)}</span></div>
   <h1 class="${camada === "link" ? "oculto" : ""}" id="t">${marca(dados.titulo)}</h1>
   <p class="lf ${camada === "link" ? "oculto" : ""}">${esc(dados.linha_fina)}</p>
-  ${FIG ? `<div class="fig ${camada === "texto" ? "oculto" : ""}">Leia a matéria completa ↓<span></span></div>` : ""}
   <div class="link ${camada === "texto" ? "oculto" : ""}"${FIG ? ' style="display:none"' : ""}>
     <span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     <span><small>Leia a matéria completa</small><b>${esc(dados.link)}</b><em>ou toque no link da bio</em></span>
   </div>
 </div>
 <script>
-// título encolhe até caber: o bloco não pode subir além de 760px do topo
-const t=document.getElementById("t"),b=document.querySelector(".bloco");let f=112;
-while(b.getBoundingClientRect().top<760&&f>64){f-=4;t.style.fontSize=f+"px"}
+// título encolhe até caber (roda depois das fontes carregarem):
+// normal: o bloco não pode subir além de 760px do topo; com figurinha: o bloco começa em 1080px e não pode passar de 1800px
+window.ajusta=()=>{const t=document.getElementById("t"),b=document.querySelector(".bloco");let f=112;t.style.fontSize=f+"px";
+  const passou=()=>${FIG ? 'b.getBoundingClientRect().bottom>1800' : 'b.getBoundingClientRect().top<760'};
+  while(passou()&&f>56){f-=4;t.style.fontSize=f+"px"}};
 </script></body></html>`;
 }
 
@@ -91,7 +94,7 @@ while(b.getBoundingClientRect().top<760&&f>64){f-=4;t.style.fontSize=f+"px"}
     const arq = path.join(tmp, camada + ".html");
     fs.writeFileSync(arq, html(camada));
     await pg.goto("file://" + arq);
-    await pg.evaluate(() => document.fonts.ready);
+    await pg.evaluate(async () => { await document.fonts.ready; window.ajusta(); });
     await pg.waitForTimeout(150);
     await pg.screenshot({ path: path.join(tmp, camada + ".png"), omitBackground: camada !== "tudo" });
   }
