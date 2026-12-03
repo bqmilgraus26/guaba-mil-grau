@@ -37,7 +37,7 @@ Texto em markdown: parágrafos, ## intertítulos, > citação (última linha "> 
 listas com "- ", tabelas com "|", **negrito**, [links](https://...).
 Bloco de serviço:
 :::servico
-### Serviço
+### Serviço   (deixe uma linha em branco depois deste título)
 - **Onde:** ...
 :::
 ```
