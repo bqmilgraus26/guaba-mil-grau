@@ -383,7 +383,7 @@ def main():
         (arte / f"{m['slug']}.json").write_text(json.dumps({
             "id": m["id"], "slug": m["slug"], "chapeu": m["chapeu"],
             "titulo": m.get("titulo_arte") or m["titulo"], "linha_fina": m.get("linha_fina_arte") or m["linha_fina"],
-            "foto": str(foto_origem(m).relative_to(RAIZ)), "foco": m.get("foto_foco", "50 50"),
+            "foto": str(foto_origem(m).relative_to(RAIZ)), "foco": m.get("foto_foco", "50 50"), "layout": m.get("foto_layout", ""),
             "link": f"guabirubamilgrau.com.br/n/{m['id']}",
         }, ensure_ascii=False, indent=1), encoding="utf-8")
     lista = [{

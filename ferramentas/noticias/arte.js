@@ -21,8 +21,8 @@ const marca = (t) => esc(t).replace(/\*(.+?)\*/g, "<mark>$1</mark>");
 
 // camada = "texto" (tudo menos o link), "link" (só o cartão do link) ou "tudo" (foto + tudo, para o JPG)
 function html(camada) {
-  const foto = "file://" + path.join(RAIZ, dados.foto);
-  const [fx, fy] = (dados.foco || "50 50").split(" ");
+  const foto = "file://" + path.join(tmp, "foto.png");
+  const [fx, fy] = ["50", "50"];
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:M;font-weight:600;src:url(${fonte("montserrat-latin-700-normal.woff2")})}
 @font-face{font-family:M;font-weight:800;src:url(${fonte("montserrat-latin-800-normal.woff2")})}
@@ -69,6 +69,17 @@ while(b.getBoundingClientRect().top<760&&f>64){f-=4;t.style.fontSize=f+"px"}
 }
 
 (async () => {
+  // foto 2160x3840 (o dobro, para o zoom lento do vídeo ficar nítido).
+  // Foto deitada (paisagem): vai inteira no alto, sobre a mesma foto desfocada e escurecida.
+  const [fx, fy] = (dados.foco || "50 50").split(" ").map(Number);
+  const orig = path.join(RAIZ, dados.foto);
+  const dim = execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", orig]).toString().trim().split(",").map(Number);
+  const deitada = dados.layout === "caixa" || (dados.layout !== "cheia" && dim[0] / dim[1] > 0.8);
+  const vf = deitada
+    ? `split[a][b];[a]scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,boxblur=40:2,eq=brightness=-0.12:saturation=1.1[bg];[b]scale=2160:-2[fg];[bg][fg]overlay=0:400`
+    : `scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840:(iw-2160)*${fx / 100}:(ih-3840)*${fy / 100}`;
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", orig, "-filter_complex", vf, "-frames:v", "1", path.join(tmp, "foto.png")]);
+
   const nav = await chromium.launch();
   const pg = await nav.newPage({ viewport: { width: 1080, height: 1920 } });
   for (const camada of ["texto", "link", "tudo"]) {
@@ -80,12 +91,6 @@ while(b.getBoundingClientRect().top<760&&f>64){f-=4;t.style.fontSize=f+"px"}
     await pg.screenshot({ path: path.join(tmp, camada + ".png"), omitBackground: camada !== "tudo" });
   }
   await nav.close();
-
-  // foto recortada em 1080x1920 (para o zoom lento do vídeo)
-  const [fx, fy] = (dados.foco || "50 50").split(" ").map(Number);
-  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", path.join(RAIZ, dados.foto), "-vf",
-    `scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840:(iw-2160)*${fx / 100}:(ih-3840)*${fy / 100}`,
-    "-frames:v", "1", path.join(tmp, "foto.png")]);
 
   const D = 7;
   execFileSync("ffmpeg", ["-v", "error", "-y",
