@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Template Stories de notícia · Guabiruba Mil Grau</title>
+<style>
+@font-face{font-family:M;font-weight:700;src:url(data:font/woff2;base64,{{F700}}) format("woff2")}
+@font-face{font-family:M;font-weight:800;src:url(data:font/woff2;base64,{{F800}}) format("woff2")}
+@font-face{font-family:M;font-weight:900;src:url(data:font/woff2;base64,{{F900}}) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;background:#FFF6E6;color:#111;font-family:M,Arial,sans-serif;font-weight:700}
+header{background:#FE2A2A;color:#fff;padding:14px 20px;font-weight:900;font-size:18px;letter-spacing:.02em}
+main{display:grid;gap:24px;padding:20px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){main{grid-template-columns:420px minmax(0,1fr);align-items:start}}
+.painel{display:grid;gap:14px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 10px 30px -20px rgba(0,0,0,.4)}
+label{display:grid;gap:6px;font-size:13px;font-weight:800}
+label small{font-weight:700;color:#6b6450}
+input[type=text],textarea,select{font:inherit;font-weight:700;font-size:15px;padding:10px 12px;border:2px solid #dccfb1;border-radius:10px;background:#fff;color:#111;width:100%}
+textarea{resize:vertical;min-height:70px}
+input[type=range]{width:100%;accent-color:#FE2A2A}
+.linha{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;font-weight:900;font-size:15px;padding:12px 16px;border:2px solid #111;border-radius:12px;box-shadow:0 4px 0 #111;cursor:pointer;background:#FE2A2A;color:#fff}
+button.b2{background:#fff;color:#111}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #111}
+.previa{display:grid;justify-items:center;gap:10px}
+canvas{width:min(100%,420px);height:auto;border-radius:18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);background:#222}
+.dica{font-size:12px;color:#6b6450;max-width:420px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>Template de Stories · Notícia · Guabiruba Mil Grau</header>
+<main>
+  <div class="painel">
+    <label>Foto <small>Do Jean ou da prefeitura. Sem fonte e sem "imagem ilustrativa" na arte.</small><input type="file" id="arquivo" accept="image/*"></label>
+    <div class="linha">
+      <label>Posição horizontal<input type="range" id="fx" min="0" max="100" value="50"></label>
+      <label>Posição vertical<input type="range" id="fy" min="0" max="100" value="50"></label>
+    </div>
+    <label>Zoom da foto<input type="range" id="zoom" min="100" max="250" value="100"></label>
+    <label>Editoria <small>Serviço, Cidade, Política, Esporte, Agenda, Trânsito...</small><input type="text" id="chapeu" value="Serviço"></label>
+    <label>Título <small>Até ~45 letras. Coloque *asteriscos* na parte que fica amarela.</small><textarea id="titulo">Sua conta de água *muda em janeiro*</textarea></label>
+    <label>Linha fina <small>Uma frase curta (até ~110 letras). Pode deixar vazio.</small><textarea id="linha">PIS e Cofins saem da tarifa, a CBS vem separada na fatura e a taxa do lixo não muda.</textarea></label>
+    <label>Link
+      <select id="modo">
+        <option value="escrito">Link escrito na arte (para postar pela Publora)</option>
+        <option value="figurinha">Espaço para a figurinha de link (postar pelo app)</option>
+        <option value="nenhum">Sem link</option>
+      </select>
+    </label>
+    <label id="caixa-link">Endereço escrito<input type="text" id="link" value="guabirubamilgrau.com.br/n/1"></label>
+    <div class="btns">
+      <button type="button" id="baixar">Baixar PNG 1080x1920</button>
+      <button type="button" class="b2" id="moldura">Baixar só a moldura</button>
+    </div>
+    <p class="dica">A moldura é um PNG transparente (sombra + logo) para usar no Canva, CapCut ou Photoshop por cima de foto ou vídeo. Na opção da figurinha, cole a figurinha de link do Instagram no espaço marcado com a seta.</p>
+  </div>
+  <div class="previa">
+    <canvas id="c" width="1080" height="1920"></canvas>
+    <p class="dica">Prévia. A parte de cima (barra do Instagram) e a de baixo (campo de resposta) ficam livres de texto.</p>
+  </div>
+</main>
+<script>
+var LOGO = "data:image/webp;base64,{{LOGO}}";
+var FOTO_PADRAO = "data:image/jpeg;base64,{{FOTO}}";
+var W = 1080, H = 1920, M = 72, BASE = 1680, TOPO_MIN = 760;
+var c = document.getElementById("c"), x = c.getContext("2d");
+var foto = new Image(), logo = new Image();
+var $ = function (id) { return document.getElementById(id); };
+
+function rr(x0, y0, w, h, r) { x.beginPath(); x.moveTo(x0 + r, y0); x.arcTo(x0 + w, y0, x0 + w, y0 + h, r); x.arcTo(x0 + w, y0 + h, x0, y0 + h, r); x.arcTo(x0, y0 + h, x0, y0, r); x.arcTo(x0, y0, x0 + w, y0, r); x.closePath(); }
+
+// quebra o texto em linhas; *trecho* fica destacado
+function linhas(texto, fonte, largura) {
+  x.font = fonte;
+  var pal = [], dest = false;
+  texto.replace(/\s+/g, " ").trim().split(" ").forEach(function (p) {
+    var abre = p.charAt(0) === "*", fecha = p.length > 1 && p.charAt(p.length - 1) === "*";
+    if (abre) dest = true;
+    pal.push({ t: p.replace(/\*/g, ""), d: dest || abre });
+    if (fecha || (abre && p.length > 1 && /\*$/.test(p))) dest = false;
+  });
+  var out = [], at = [], w = 0, esp = x.measureText(" ").width;
+  pal.forEach(function (p) {
+    if (!p.t) return;
+    var pw = x.measureText(p.t).width;
+    if (at.length && w + esp + pw > largura) { out.push(at); at = []; w = 0; }
+    w += (at.length ? esp : 0) + pw; at.push(p);
+  });
+  if (at.length) out.push(at);
+  return out;
+}
+
+function desenha(soMoldura) {
+  x.clearRect(0, 0, W, H);
+  // foto (cobre a tela)
+  if (!soMoldura && foto.complete && foto.naturalWidth) {
+    var z = $("zoom").value / 100, esc = Math.max(W / foto.naturalWidth, H / foto.naturalHeight) * z;
+    var fw = foto.naturalWidth * esc, fh = foto.naturalHeight * esc;
+    x.drawImage(foto, (W - fw) * $("fx").value / 100, (H - fh) * $("fy").value / 100, fw, fh);
+  }
+  // sombras
+  var g = x.createLinearGradient(0, 0, 0, H * .22); g.addColorStop(0, "rgba(17,17,17,.72)"); g.addColorStop(1, "rgba(17,17,17,0)");
+  x.fillStyle = g; x.fillRect(0, 0, W, H * .22);
+  g = x.createLinearGradient(0, H * .36, 0, H * .70); g.addColorStop(0, "rgba(17,17,17,0)"); g.addColorStop(.53, "rgba(17,17,17,.78)"); g.addColorStop(1, "#111");
+  x.fillStyle = g; x.fillRect(0, H * .36, W, H * .64);
+  // logo
+  if (logo.complete && logo.naturalWidth) {
+    var lw = 400, lh = lw * logo.naturalHeight / logo.naturalWidth;
+    x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowOffsetY = 8; x.drawImage(logo, (W - lw) / 2, 210, lw, lh); x.restore();
+  }
+  if (soMoldura) return;
+
+  var modo = $("modo").value, largura = W - 2 * M, y = BASE;
+  // cartão do link (de baixo para cima)
+  if (modo === "escrito") {
+    var ch = 190; y -= ch;
+    x.fillStyle = "#FE2A2A"; rr(M, y + 12, largura, ch, 30); x.fill();
+    x.fillStyle = "#fff"; rr(M, y, largura, ch, 30); x.fill();
+    x.fillStyle = "#FE2A2A"; x.beginPath(); x.arc(M + 34 + 46, y + ch / 2, 46, 0, 7); x.fill();
+    x.strokeStyle = "#fff"; x.lineWidth = 9; x.lineCap = "round"; x.lineJoin = "round"; x.beginPath();
+    var cx = M + 80, cy = y + ch / 2; x.moveTo(cx - 20, cy); x.lineTo(cx + 20, cy); x.moveTo(cx + 4, cy - 17); x.lineTo(cx + 21, cy); x.lineTo(cx + 4, cy + 17); x.stroke();
+    var tx = M + 34 + 92 + 26;
+    x.textBaseline = "alphabetic";
+    x.fillStyle = "#FE2A2A"; x.font = "900 26px M"; x.letterSpacing = "2px"; x.fillText("LEIA A MATÉRIA COMPLETA", tx, y + 62); x.letterSpacing = "0px";
+    var lk = $("link").value.trim(), fs = 40; x.font = "900 " + fs + "px M";
+    while (x.measureText(lk).width > largura - (tx - M) - 30 && fs > 26) { fs -= 2; x.font = "900 " + fs + "px M"; }
+    x.fillStyle = "#111"; x.fillText(lk, tx, y + 112);
+    x.fillStyle = "#4a4634"; x.font = "700 26px M"; x.fillText("ou toque no link da bio", tx, y + 152);
+    y -= 34;
+  } else if (modo === "figurinha") {
+    var fh2 = 210; y -= fh2;
+    x.save(); x.setLineDash([18, 14]); x.strokeStyle = "rgba(255,255,255,.55)"; x.lineWidth = 4; rr(M + 140, y + 40, largura - 280, 130, 26); x.stroke(); x.restore();
+    x.fillStyle = "#FFD600"; x.font = "900 34px M"; x.textAlign = "center"; x.letterSpacing = "2px";
+    x.fillText("LEIA A MATÉRIA COMPLETA ↓", W / 2, y + 10); x.letterSpacing = "0px"; x.textAlign = "left";
+    y -= 50;
+  }
+  // linha fina
+  var lf = $("linha").value.trim();
+  if (lf) {
+    var ls = linhas(lf, "700 40px M", largura).slice(0, 4);
+    x.fillStyle = "#eee6d2"; x.font = "700 40px M";
+    for (var i = ls.length - 1; i >= 0; i--) { x.fillText(ls[i].map(function (p) { return p.t; }).join(" "), M, y); y -= 53; }
+    y += 53 - 90;
+  }
+  // título: diminui até caber
+  var t = $("titulo").value, tam = 112, lt;
+  var chapeuAlt = 58 + 34;
+  do { lt = linhas(t, "900 " + tam + "px M", largura); tam -= 4; } while (y - lt.length * (tam + 4) * 1.02 - chapeuAlt < TOPO_MIN && tam > 60);
+  tam += 4; x.font = "900 " + tam + "px M"; x.letterSpacing = (-0.02 * tam) + "px";
+  var esp = x.measureText(" ").width;
+  for (var k = lt.length - 1; k >= 0; k--) {
+    var px = M;
+    lt[k].forEach(function (p) { x.fillStyle = p.d ? "#FFD600" : "#fff"; x.fillText(p.t, px, y); px += x.measureText(p.t).width + esp; });
+    y -= tam * 1.02;
+  }
+  x.letterSpacing = "0px";
+  // selos "Notícia" + editoria
+  y -= 34 + 58 - tam * 1.02 + tam * .78;
+  var sel = [["NOTÍCIA", "#FE2A2A", "#fff"], [$("chapeu").value.trim().toUpperCase(), "#FFD600", "#111"]], sx = M;
+  x.font = "900 30px M"; x.letterSpacing = "2px";
+  sel.forEach(function (s) {
+    if (!s[0]) return;
+    var sw = x.measureText(s[0]).width + 48;
+    x.fillStyle = s[1]; rr(sx, y, sw, 58, 29); x.fill();
+    x.fillStyle = s[2]; x.fillText(s[0], sx + 24, y + 40); sx += sw + 14;
+  });
+  x.letterSpacing = "0px";
+}
+
+function baixar(nome) { c.toBlob(function (b) { var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = nome; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); }, "image/png"); }
+function nomeArq() { return "stories-" + ($("titulo").value.replace(/\*/g, "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "noticia") + ".png"; }
+
+["fx", "fy", "zoom", "chapeu", "titulo", "linha", "link", "modo"].forEach(function (id) { $(id).addEventListener("input", function () { desenha(); }); });
+$("modo").addEventListener("change", function () { $("caixa-link").style.display = $("modo").value === "escrito" ? "" : "none"; desenha(); });
+$("arquivo").addEventListener("change", function (e) { var f = e.target.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { foto.src = r.result; }; r.readAsDataURL(f); });
+$("baixar").addEventListener("click", function () { desenha(); baixar(nomeArq()); });
+$("moldura").addEventListener("click", function () { desenha(true); baixar("moldura-stories-noticia.png"); desenha(); });
+foto.onload = logo.onload = function () { desenha(); };
+document.fonts.load("900 40px M").then(function () { return document.fonts.load("700 40px M"); }).then(function () { desenha(); });
+logo.src = LOGO; foto.src = FOTO_PADRAO;
+</script>
+</body>
+</html>

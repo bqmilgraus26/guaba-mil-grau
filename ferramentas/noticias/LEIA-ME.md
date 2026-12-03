@@ -67,3 +67,7 @@ Precisa de Python com Pillow, Node com Playwright e ffmpeg.
 Por que vídeo: a API do Instagram (via Publora) só publica Stories em vídeo, e não coloca figurinha de link. O link vai escrito na arte (`/n/<id>`) e "link da bio". Se o Jean postar pelo app, ele pode pôr a figurinha de link.
 
 A atualização diária das 8h17 (`/mnt/project-files/guaba/site/ATUALIZACAO-DIARIA.md`) copia o `index.html` de `/mnt/project-files/guaba/site/` para o repositório. Esse index já tem o bloco `<!-- MATERIAS -->`; se ele sumir, rode `patch_home.py` de novo nas duas cópias.
+
+## Template manual dos Stories
+
+`template-stories.src.html` + `montar_template.py` geram um HTML offline (fontes, logo e foto embutidos) para o Jean montar o Stories na mão: escolhe a foto, digita editoria, título (com *destaque*), linha fina e o modo do link (escrito, espaço para a figurinha de link do app, ou sem link) e baixa o PNG 1080x1920 ou só a moldura transparente. Cópia pronta em `/mnt/project-files/guaba/noticias/template-stories/`.
