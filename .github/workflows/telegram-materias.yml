@@ -1,0 +1,42 @@
+# Manda para o Telegram a arte do Stories e o link de cada matéria nova do site.
+# Precisa do segredo TELEGRAM_BOT_TOKEN (Settings > Secrets and variables > Actions).
+# O chat de destino é descoberto sozinho na primeira vez (última conversa que falou com o bot)
+# e fica salvo em ferramentas/noticias/telegram-chat.txt.
+name: Matérias no Telegram
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - noticias/lista.json
+      - ferramentas/noticias/telegram-teste.txt
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-materias
+  cancel-in-progress: false
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Enviar matérias novas
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ANTES: ${{ github.event.before }}
+        run: python3 ferramentas/noticias/telegram.py
+      - name: Guardar o chat descoberto
+        run: |
+          if [ -n "$(git status --porcelain ferramentas/noticias/telegram-chat.txt)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add ferramentas/noticias/telegram-chat.txt
+            git commit -m "Telegram: chat de destino das matérias"
+            git pull --rebase origin main && git push origin HEAD:main
+          fi

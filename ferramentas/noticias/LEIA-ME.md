@@ -48,7 +48,7 @@ Bloco de serviço:
 
 ```
 python3 ferramentas/noticias/gerar.py          # páginas, lista, links curtos, imagens
-node ferramentas/noticias/arte.js <slug>       # Stories: noticias/<slug>/stories.mp4 e stories.jpg
+node ferramentas/noticias/arte.js <slug>       # Stories: stories.mp4, stories.jpg e stories-figurinha.jpg
 python3 ferramentas/noticias/patch_home.py index.html   # liga as matérias à home (pode repetir)
 ```
 
@@ -62,7 +62,8 @@ Precisa de Python com Pillow, Node com Playwright e ffmpeg.
 4. Escrever a matéria no formato acima, rodar `gerar.py` e `arte.js`, conferir prints da página (celular) e do Stories.
 5. Commit e `git push origin main` (o site atualiza em 1 a 2 minutos).
 6. Stories: criar **rascunho** na Publora com o `stories.mp4` (upload por get_upload_url + curl PUT + complete_media), `platformSettings.instagram.videoType = "STORIES"`, plataforma Instagram da página. **Não publicar.**
-7. Mandar no thread "Criar página de notícias com Stories automáticos" o link da matéria e o `stories.jpg` anexado, pedindo o ok. Com o ok do Jean: `update_post` com `publishNow: true`.
+7. O Telegram é automático: o GitHub Actions (`.github/workflows/telegram-materias.yml` + `telegram.py`) manda o `stories-figurinha.jpg` e o link `/n/<id>` de cada matéria nova para a conversa do Jean, a cada push que muda `noticias/lista.json`. Precisa do segredo `TELEGRAM_BOT_TOKEN` no repositório. Depois de um push, se o push seguinte for recusado, faça `git pull --rebase` (a Action pode ter salvo `telegram-chat.txt`).
+8. Mandar no thread "Criar página de notícias com Stories automáticos" o link da matéria e o `stories.jpg` anexado, pedindo o ok. Com o ok do Jean: `update_post` com `publishNow: true`.
 
 Por que vídeo: a API do Instagram (via Publora) só publica Stories em vídeo, e não coloca figurinha de link. O link vai escrito na arte (`/n/<id>`) e "link da bio". Se o Jean postar pelo app, ele pode pôr a figurinha de link.
 

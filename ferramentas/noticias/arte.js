@@ -1,7 +1,7 @@
 // Gera a arte dos Stories de uma notícia: vídeo 1080x1920 (7 s) + imagem estática.
 // Uso (na raiz do repositório, depois de rodar gerar.py):
 //   node ferramentas/noticias/arte.js <slug>
-// Saída: noticias/<slug>/stories.mp4 e noticias/<slug>/stories.jpg
+// Saída: noticias/<slug>/stories.mp4, stories.jpg e stories-figurinha.jpg
 // Por que vídeo: a API do Instagram (via Publora) só publica Stories como vídeo.
 // Precisa de: playwright (Chromium) e ffmpeg.
 const fs = require("fs");
@@ -123,5 +123,7 @@ window.ajusta=()=>{const t=document.getElementById("t"),b=document.querySelector
     path.join(saida, "stories.mp4")]);
   execFileSync("ffmpeg", ["-v", "error", "-y", "-i", path.join(tmp, "tudo.png"), "-q:v", "3", path.join(saida, "stories.jpg")]);
   fs.rmSync(tmp, { recursive: true, force: true });
+  // também gera a versão com o espaço da figurinha de link no meio (vai para o Telegram)
+  execFileSync(process.execPath, [__filename, slug, "--figurinha"], { stdio: "inherit" });
   console.log("Pronto: noticias/" + slug + "/stories.mp4 e stories.jpg");
 })().catch((e) => { console.error(e); process.exit(1); });
