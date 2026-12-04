@@ -2,6 +2,7 @@
 id: 6
 slug: bolsa-atleta-e-bolsa-tecnico-2027-inscricoes-ate-9-de-dezembro
 data: 2026-12-03T13:30:00-03:00
+atualizado: 2026-12-04T09:40:00-03:00
 chapeu: Esporte
 titulo: Bolsa-Atleta e Bolsa-Técnico 2027 têm inscrições *até 9 de dezembro*
 titulo_arte: Bolsa-Atleta 2027: inscrições *até 9/12*
@@ -20,6 +21,7 @@ resumo:
 - O Bolsa-Atleta tem **três categorias**, com idade mínima de **12, 14 e 18 anos**.
 - Uma **Comissão Técnica** vai analisar os documentos, avaliar o mérito e classificar os candidatos.
 fontes:
+- Olhar do Vale: Secretaria de Esportes de Guabiruba abre inscrições para o Bolsa-Atleta e Bolsa-Técnico 2027 (03/12/2026) | https://olhardovale.com.br/secretaria-de-esportes-de-guabiruba-abre-inscricoes-para-o-bolsa-atleta-e-bolsa-tecnico-2027/
 - Prefeitura de Guabiruba: Secretaria de Esportes abre inscrições para o Bolsa-Atleta e Bolsa-Técnico 2027 (texto enviado à redação em 03/12/2026)
 ---
 Quem representa Guabiruba no esporte pode conseguir um reforço no orçamento para a temporada que vem. A Prefeitura, por meio da **Secretaria Municipal de Esportes, Lazer e Assuntos para a Juventude**, abriu as inscrições para o **Bolsa-Atleta** e o **Bolsa-Técnico 2027**. As regras estão no **Edital nº 005/2026**, e o prazo para entregar a documentação termina na **quarta-feira, 9 de dezembro**.
@@ -62,6 +64,12 @@ Cada categoria ainda exige **documentos específicos**, listados no edital.
 
 Depois do prazo, uma **Comissão Técnica** conduz o processo. Ela faz a **análise dos documentos**, a **avaliação de mérito**, **entrevistas**, quando forem necessárias, e a **classificação** dos candidatos.
 
+A **lista preliminar** sai em **10 de dezembro**, e o **resultado final**, depois da análise dos recursos, em **18 de dezembro**.
+
+## Por quanto tempo
+
+Os **atletas e auxiliares técnicos** selecionados recebem o auxílio por **10 meses**, de **março a dezembro de 2027**. Para os **técnicos**, a bolsa é de **12 meses**, de **janeiro a dezembro**. Os repasses são **mensais**, de acordo com a classificação e com o dinheiro disponível na Secretaria. Os valores de cada categoria estão no edital.
+
 :::servico
 ### Serviço
 
@@ -70,4 +78,5 @@ Depois do prazo, uma **Comissão Técnica** conduz o processo. Ela faz a **anál
 - **Onde:** sede da Secretaria Municipal de Esportes, Lazer e Assuntos para a Juventude, presencialmente
 - **Horário:** das 8h30 às 12h e das 14h às 17h
 - **Para quem:** atletas, paratletas, técnicos e auxiliares técnicos que representam Guabiruba
+- **Resultado:** lista preliminar em 10/12 e resultado final em 18/12
 :::
