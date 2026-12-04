@@ -591,6 +591,12 @@ def main():
     ids = [m["id"] for m in materias]
     if len(ids) != len(set(ids)):
         sys.exit("Há duas matérias com o mesmo id")
+    usadas = {}
+    for m in materias:
+        usadas.setdefault(m["foto"], []).append(m["id"])
+    for foto_, ids_ in usadas.items():
+        if len(ids_) > 1:
+            print(f"AVISO: a foto {foto_} está repetida nas matérias {ids_}. Troque por outra (banco, foto do Jean ou imagem da web liberada).")
     publicadas = sorted((m for m in materias if not m.get("rascunho")), key=lambda m: m["dt"], reverse=True)
     base = RAIZ / "noticias"
     for m in materias:
