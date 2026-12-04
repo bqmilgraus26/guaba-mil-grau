@@ -9,7 +9,8 @@ Página: https://guabirubamilgrau.com.br/noticias/ · cada matéria tem link cur
 - **Nunca** pautar a Pelznickelplatz (não patrocina a página).
 - Crime, acidente e tragédia: tom sóbrio, sem humor, sem nome de vítima menor, sem foto de vítima.
 - Na arte dos Stories: **sem** "Fonte: ..." e sem selo de "imagem ilustrativa". No site, o crédito vai na legenda da foto e as fontes no fim da matéria.
-- Fotos: (1) do Jean (drone, em `fotos/`) ou (2) do site da prefeitura (só em notícias, crédito "Foto: Prefeitura de Guabiruba"). **Não** usar fotos de jornais/portais.
+- Fotos, nesta ordem: (1) foto da própria notícia enviada pelo Jean ou pela fonte; (2) do Jean (drone, em `fotos/`); (3) **banco de imagens do Jean** em `fotos/banco/<tema>/` (pedido dele em 04/12), quando o assunto for água, energia, granizo, segurança (Defesa Civil, Bombeiros, Samu, PM) ou tempestade; (4) do site da prefeitura (só em notícias, crédito "Foto: Prefeitura de Guabiruba", nunca foto de banco de imagens de lá). **Não** usar fotos de jornais/portais.
+- Banco de imagens: a lista com descrição de cada foto está em `fotos/banco/banco.json`. Algumas são geradas por IA (`origem: ia`) ou de banco de imagens (`banco`): no site use `foto_credito: Imagem ilustrativa`. Na arte dos Stories não vai selo nenhum. Não repita a mesma imagem em duas matérias seguidas.
 - Tratamento "você/sua", português correto, frases curtas.
 
 ## Formato de uma matéria (`materias/AAAA-MM-DD-assunto.md`)
