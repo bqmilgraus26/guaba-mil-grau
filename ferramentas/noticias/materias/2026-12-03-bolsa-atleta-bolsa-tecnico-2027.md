@@ -11,6 +11,7 @@ foto: fotos/delegacao-guabiruba.jpg
 foto_foco: 50 50
 foto_layout: caixa
 foto_legenda: Atletas e técnicos de Guabiruba com a bandeira do município
+foto_alt: Atletas, técnicos e auxiliares de Guabiruba segurando a bandeira do município
 foto_credito: Foto: Divulgação
 resumo:
 - Estão abertas as inscrições para o **Bolsa-Atleta** e o **Bolsa-Técnico 2027**, regulamentados pelo **Edital nº 005/2026**.
