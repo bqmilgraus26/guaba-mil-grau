@@ -7,10 +7,10 @@ titulo: Árbitro FIFA *Anderson Daronco* apita a final do futebol amador de Guab
 titulo_arte: *Daronco* apita a final do amador
 linha_fina_arte: Dez de Junho x São Pedro, domingo (6), 9h15, no Estádio Carlos Nuss. Ao vivo no EsporteSC.
 linha_fina: Dez de Junho e São Pedro decidem o título no domingo (6), às 9h15, no Estádio Carlos Nuss. O primeiro jogo terminou 2 a 2, e a partida terá transmissão ao vivo do EsporteSC.
-foto: fotos/drone-centro-rio.jpg
-foto_foco: 50 45
-foto_legenda: Guabiruba vista de cima
-foto_credito: Foto: Guabiruba Mil Grau
+foto: fotos/daronco.jpg
+foto_foco: 50 30
+foto_legenda: Anderson Daronco, árbitro FIFA
+foto_credito: Foto: Divulgação
 resumo:
 - O árbitro FIFA **Anderson Daronco** vai apitar a final do **Campeonato Municipal de Futebol Amador**, a Taça Vidraçaria Azaléia.
 - A decisão é **Dez de Junho x São Pedro**, no **domingo (6), às 9h15**, no **Estádio Carlos Nuss**, campo do Dez de Junho.
