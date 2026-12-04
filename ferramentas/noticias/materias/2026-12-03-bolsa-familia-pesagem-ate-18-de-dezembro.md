@@ -8,10 +8,12 @@ titulo: Bolsa Família: pesagem obrigatória vai *até 18 de dezembro* em Guabir
 titulo_arte: Bolsa Família: pesagem *até 18/12*
 linha_fina_arte: Sem agendamento, em qualquer UBS. Quem não fizer pode ter o benefício bloqueado.
 linha_fina: Crianças menores de 7 anos, gestantes e mulheres de 14 a 44 anos que fazem parte do programa precisam passar pela UBS. Não é preciso agendar.
-foto: fotos/drone-portal-chegada.jpg
+foto: fotos/bolsa-familia-logo.jpg
 foto_foco: 50 50
-foto_legenda: Chegada a Guabiruba vista de cima
-foto_credito: Foto: Guabiruba Mil Grau
+foto_layout: caixa
+foto_legenda: Programa Bolsa Família
+foto_alt: Logotipo colorido do Programa Bolsa Família
+foto_credito: Imagem: Governo Federal
 resumo:
 - Quem recebe o **Bolsa Família** tem até **18 de dezembro** para fazer a pesagem do segundo semestre de 2026.
 - A pesagem vale para **crianças menores de 7 anos**, **gestantes** e **mulheres de 14 a 44 anos** do programa.

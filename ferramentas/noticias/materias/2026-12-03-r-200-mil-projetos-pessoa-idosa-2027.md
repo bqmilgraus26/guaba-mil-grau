@@ -8,10 +8,11 @@ titulo: Guabiruba abre edital de *R$ 200 mil* para projetos com idosos em 2027
 titulo_arte: *R$ 200 mil* para projetos com idosos
 linha_fina_arte: Entidades e serviços públicos de Guabiruba podem enviar propostas até 18/12 e de 13 a 15/01.
 linha_fina: O Conselho Municipal dos Direitos da Pessoa Idosa republicou o edital. Organizações da sociedade civil e serviços públicos municipais podem enviar propostas até 18 de dezembro e de 13 a 15 de janeiro.
-foto: fotos/drone-portal.jpg
-foto_foco: 50 55
-foto_legenda: Portal de entrada de Guabiruba
-foto_credito: Foto: Guabiruba Mil Grau
+foto: fotos/idosos-pintura.jpg
+foto_foco: 40 40
+foto_legenda: Oficina de pintura com idosos
+foto_alt: Homem idoso sorrindo enquanto pinta uma tela em uma oficina de arte
+foto_credito: Imagem ilustrativa
 resumo:
 - O **Fundo Municipal dos Direitos da Pessoa Idosa** vai destinar **R$ 200 mil** a projetos para moradores com **60 anos ou mais**.
 - Os projetos serão executados entre **fevereiro e dezembro de 2027**.

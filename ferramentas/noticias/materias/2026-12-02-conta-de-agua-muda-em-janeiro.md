@@ -8,10 +8,11 @@ titulo: Conta de água de Guabiruba *muda em janeiro* com a Reforma Tributária
 titulo_arte: Sua conta de água *muda em janeiro*
 linha_fina_arte: PIS e Cofins saem da tarifa, a CBS vem separada na fatura e a taxa do lixo não muda.
 linha_fina: PIS e Cofins saem da tarifa, a nova CBS aparece separada na fatura e a taxa do lixo continua igual. Veja a tabela que passa a valer em 1º de janeiro.
-foto: fotos/drone-centro-rio.jpg
-foto_foco: 50 45
-foto_legenda: Centro de Guabiruba visto de cima
-foto_credito: Foto: Guabiruba Mil Grau
+foto: fotos/banco/agua/agua-01.jpg
+foto_foco: 50 50
+foto_legenda: Torneira com gota de água
+foto_alt: Mão abrindo uma torneira com uma gota de água caindo
+foto_credito: Imagem ilustrativa
 resumo:
 - A partir de **1º de janeiro de 2027**, a fatura da Guabiruba Saneamento muda por causa da Reforma Tributária.
 - **PIS/Pasep e Cofins deixam de estar embutidos** no preço da água e do esgoto.
