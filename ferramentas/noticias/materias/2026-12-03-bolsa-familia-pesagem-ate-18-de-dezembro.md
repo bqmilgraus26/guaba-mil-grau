@@ -5,6 +5,7 @@ data: 2026-12-03T09:30:00-03:00
 tags: Bolsa Família, Saúde, Serviços públicos, Prefeitura de Guabiruba
 chapeu: Serviço
 titulo: Bolsa Família: pesagem obrigatória vai *até 18 de dezembro* em Guabiruba
+titulo_seo: Bolsa Família em Guabiruba: pesagem até 18 de dezembro
 titulo_arte: Bolsa Família: pesagem *até 18/12*
 linha_fina_arte: Sem agendamento, em qualquer UBS. Quem não fizer pode ter o benefício bloqueado.
 linha_fina: Crianças menores de 7 anos, gestantes e mulheres de 14 a 44 anos que fazem parte do programa precisam passar pela UBS. Não é preciso agendar.

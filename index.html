@@ -425,6 +425,40 @@ p{margin:0}
 @media (max-width:759px){.mt:not(:first-child){flex-direction:row}.mt:not(:first-child) img{width:38%;aspect-ratio:1;flex:none}.mt:not(:first-child) h3{font-size:1rem}}
 .todas{margin:0 0 3rem}
 /* /MATERIAS-CSS */
+
+/* AUDITORIA-CSS: contraste, topo mais leve no celular, manchete, cards com matéria, grupo, rodapé */
+:root{--vermelho-forte:#D0121A;--vermelho-txt:#C8121A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--vermelho-txt:#FF6F63}}
+:root[data-theme="dark"]{--vermelho-txt:#FF6F63}
+.etiqueta,.btn-vermelho,.card.top .selo-plantao,.a1,.op.errada{background:var(--vermelho-forte)}
+.card.top .selo-plantao{color:#fff}
+.chapeu,.painel h3,.card h3 mark,.mt h3 mark,.ev .hora{color:var(--vermelho-txt)}
+.anuncie .chapeu,.feed .chapeu{color:var(--amarelo)}
+.feed .cab p{color:#d9d2c0}
+.topo .wrap{grid-template-areas:"palco" "logo" "lead" "acoes" "manchete" "verif"}
+@media (max-width:859px){.palco{width:min(58vw,270px)}}
+@media (min-width:860px){.topo .wrap{grid-template-areas:"logo palco" "lead palco" "acoes palco" "manchete palco" "verif palco"}}
+.manchete{grid-area:manchete;display:grid;gap:.2rem;max-width:34rem;padding:.75rem 1rem;border-radius:var(--raio);background:rgba(17,17,17,.72);color:#fff;text-decoration:none;border-left:5px solid var(--amarelo);backdrop-filter:blur(4px)}
+.manchete[hidden]{display:none}
+.manchete span{font-family:var(--f-display);font-weight:900;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amarelo)}
+.manchete b{font-weight:800;line-height:1.25}
+.manchete:hover b{text-decoration:underline}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.card .leia{font-weight:800;font-size:.85rem;color:var(--vermelho-txt);text-decoration:none;margin-top:.2rem}
+.card.top .leia{color:var(--amarelo)}
+.card.top h3 mark{color:#FF6F63}
+.card .leia:hover{text-decoration:underline}
+.btn-contorno-claro{background:transparent;color:#fff;border:2px solid #fff}
+.secao.grupo{background:#128C4A;color:#fff}
+.secao.grupo[hidden]{display:none}
+.secao.grupo .chapeu{color:#FFD600}
+.secao.grupo p{max-width:40ch;margin:.5rem 0 1rem}
+.btn-zap{background:#fff;color:#0d6b38}
+.links-rodape{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin:.6rem 0 1rem;font-size:.85rem;font-weight:700}
+.links-rodape a{color:inherit;opacity:.85}
+.redes a[hidden]{display:none}
+/* /AUDITORIA-CSS */
 </style>
 </head>
 <body>
@@ -436,10 +470,10 @@ p{margin:0}
   <div class="wrap">
     <nav aria-label="Seções">
       <ul>
+        <li><a href="/noticias/">Notícias</a></li>
         <li><a href="#flagrante">Enviar conteúdo</a></li>
         <li><a href="#anuncie">Parcerias</a></li>
         <li><a href="#agora">Agora</a></li>
-        <li><a href="/noticias/">Notícias</a></li>
         <li><a href="#feed">Posts</a></li>
       </ul>
     </nav>
@@ -451,7 +485,7 @@ p{margin:0}
 </header>
 
 <section class="topo" id="inicio">
-  <picture><source media="(min-width:860px)" srcset="assets/portal-pc.webp" width="1448" height="1086"><img class="foto" id="foto-topo" src="assets/portal-mobile.webp" width="1080" height="1440" alt="Portal de entrada de Guabiruba ao pôr do sol"></picture>
+  <picture><source media="(min-width:860px)" srcset="assets/portal-pc-1024.webp 1024w, assets/portal-pc.webp 1448w" sizes="100vw" width="1448" height="1086"><img class="foto" id="foto-topo" src="assets/portal-mobile-828.webp" srcset="assets/portal-mobile-640.webp 640w, assets/portal-mobile-828.webp 828w, assets/portal-mobile.webp 1080w" sizes="100vw" fetchpriority="high" width="1080" height="1440" alt="Portal de entrada de Guabiruba ao pôr do sol"></picture>
   <div class="wrap">
     <h1 class="sr">Guabiruba Mil Grau</h1>
     <div class="palco" id="palco">
@@ -459,11 +493,11 @@ p{margin:0}
       <div class="chao"></div>
       <button class="dragao-btn" id="dragao" type="button" aria-label="Fazer o dragão da Guaba cuspir fogo">
         <span class="flutuar">
-          <img class="corpo" src="assets/dragao-corpo.webp" alt="" width="535" height="640">
-          <img class="fogo" src="assets/dragao-fogo.webp" alt="" width="535" height="640">
+          <img class="corpo" src="assets/dragao-corpo.webp" srcset="assets/dragao-corpo-360.webp 360w, assets/dragao-corpo.webp 535w" sizes="(min-width:860px) 440px, 270px" fetchpriority="low" decoding="async" alt="" width="535" height="640">
+          <img class="fogo" src="assets/dragao-fogo.webp" srcset="assets/dragao-fogo-360.webp 360w, assets/dragao-fogo.webp 535w" sizes="(min-width:860px) 440px, 270px" fetchpriority="low" decoding="async" loading="lazy" alt="" width="535" height="640">
         </span>
       </button>
-      <audio id="som-dragao" src="assets/som-dragao-2.mp3" preload="auto"></audio>
+      <audio id="som-dragao" src="assets/som-dragao-2.mp3" preload="none"></audio>
     </div>
     <img class="logo js-logo" src="assets/logotipo-44.webp" alt="Guabiruba Mil Grau" width="720" height="261">
     <p class="lead">Humor e notícia de Guabiruba, SC. O que acontece na Guaba aparece aqui.</p>
@@ -472,6 +506,7 @@ p{margin:0}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
         Seguir @guabamilgrau</a>
     </div>
+    <a class="manchete" id="manchete" href="/noticias/" hidden><span>Agora na Guaba</span><b></b></a>
     <span class="verif">✔ Página verificada · mais de 7 mil seguidores no Instagram</span>
   </div>
 </section>
@@ -513,6 +548,7 @@ p{margin:0}
     </ul>
     <div class="acoes">
       <a class="btn btn-amarelo js-zap" data-msg="Olá! Gostaria de saber mais sobre parcerias com a Guabiruba Mil Grau." href="https://ig.me/m/guabamilgrau" target="_blank" rel="noopener"><span class="js-zap-rotulo">Solicitar proposta</span> →</a>
+      <a class="btn btn-contorno-claro" href="/midia-kit.pdf" target="_blank" rel="noopener" data-evento="baixar_midia_kit">Baixar mídia kit (PDF)</a>
     </div>
   </div>
 </section>
@@ -630,6 +666,15 @@ p{margin:0}
 </section>
 
 
+<section class="secao grupo js-grupo" id="grupo" hidden>
+  <div class="wrap">
+    <span class="chapeu">Grupo no WhatsApp</span>
+    <h2>Fique por dentro de tudo pelo WhatsApp</h2>
+    <p>Notícias, avisos importantes e os memes da página, direto no seu celular. É de graça.</p>
+    <div class="acoes"><a class="btn btn-zap js-grupo-link" href="#" target="_blank" rel="noopener">Entrar no grupo</a></div>
+  </div>
+</section>
+
 <section class="secao feed" id="feed">
   <div class="wrap">
     <div class="cab rev">
@@ -658,7 +703,14 @@ p{margin:0}
     <div class="redes">
       <a href="https://www.instagram.com/guabamilgrau/" target="_blank" rel="noopener">Instagram</a>
       <a class="js-zap" data-msg="Oi Guaba Mil Grau!" href="https://ig.me/m/guabamilgrau" target="_blank" rel="noopener"><span class="js-zap-rotulo">WhatsApp</span></a>
+      <a class="js-grupo-link" href="#" target="_blank" rel="noopener" hidden>Grupo no WhatsApp</a>
     </div>
+    <nav class="links-rodape" aria-label="Institucional">
+      <a href="/noticias/">Notícias</a>
+      <a href="/politica-editorial/">Política editorial</a>
+      <a href="/privacidade/">Privacidade</a>
+      <a href="/midia-kit.pdf" target="_blank" rel="noopener" data-evento="baixar_midia_kit">Mídia kit</a>
+    </nav>
     <p>Guabiruba Mil Grau é uma página independente de humor e notícia. Não é perfil oficial da Prefeitura de Guabiruba.</p>
     <span class="etiqueta">© 2026 · Guabiruba, SC</span>
   </div>
@@ -674,7 +726,8 @@ var CONFIG = {
   WHATSAPP: "5547988558980",
   INSTAGRAM: "guabamilgrau",
   LOGO: "assets/logotipo-44.webp",
-  FEED_JSON: ""
+  FEED_JSON: "",
+  GRUPO_WHATSAPP: ""   /* link de convite do grupo (https://chat.whatsapp.com/...). Vazio = botões do grupo escondidos */
 };
 
 (function () {
@@ -753,6 +806,55 @@ var CONFIG = {
   })();
 
 
+  /* AUDITORIA-JS: manchete no topo, cards levando para a matéria própria, "Agora" sem dado velho, grupo, cliques medidos */
+  (function () {
+    var esc = function (s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; };
+    var norm = function (u) { return String(u || "").replace(/^https?:\/\/(www\.)?/, "").replace(/[?#].*$/, "").replace(/\/$/, ""); };
+    fetch("/noticias/lista.json").then(function (r) { return r.json(); }).then(function (l) {
+      if (!l.length) return;
+      var m = $("#manchete");
+      if (m) { m.href = l[0].url; $("b", m).textContent = l[0].titulo.replace(/\*/g, ""); m.hidden = false; }
+      var porFonte = {};
+      l.forEach(function (x) { (x.fontes || []).forEach(function (f) { porFonte[norm(f)] = x.url; }); });
+      $$("#news .card").forEach(function (c) {
+        var a = $(".fonte a", c), url = c.getAttribute("data-materia") || (a && porFonte[norm(a.href)]);
+        if (!url) return;
+        var h = $("h3", c); if (h) h.innerHTML = '<a href="' + esc(url) + '">' + h.innerHTML + "</a>";
+        c.classList.add("tem-materia");
+        c.insertAdjacentHTML("beforeend", '<a class="leia" href="' + esc(url) + '">Leia a matéria completa →</a>');
+      });
+    }).catch(function () {});
+
+    /* "Agora em Guabiruba": se rio, energia e ocorrências tiverem mais de 12 horas, some com eles (o clima continua ao vivo) */
+    var at = $(".agora-box .atualizado"), mt = at && at.textContent.match(/(\d{2})\/(\d{2}),\s*(\d{1,2})h(\d{2})/);
+    if (mt) {
+      var agora = new Date(), d = new Date(agora.getFullYear(), +mt[2] - 1, +mt[1], +mt[3], +mt[4]);
+      if (d - agora > 864e5) d.setFullYear(d.getFullYear() - 1);
+      if (agora - d > 12 * 36e5) {
+        $$(".painel.rio, .painel.energia, .painel.ocorrencias").forEach(function (p) { p.hidden = true; });
+        at.textContent = "Clima ao vivo. Rio, energia e ocorrências voltam na próxima atualização.";
+      }
+    }
+
+    /* grupo de WhatsApp */
+    if (/^https:\/\/chat\.whatsapp\.com\//.test(CONFIG.GRUPO_WHATSAPP)) {
+      $$(".js-grupo-link").forEach(function (a) { a.href = CONFIG.GRUPO_WHATSAPP; a.hidden = false; });
+      $$(".js-grupo").forEach(function (s) { s.hidden = false; });
+    }
+
+    /* cliques importantes vão para o Google Analytics (pelo Tag Manager) como eventos */
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a,button"); if (!a) return;
+      var h = a.href || "", ev = a.getAttribute("data-evento");
+      if (!ev) {
+        if (/chat\.whatsapp\.com/.test(h)) ev = "clique_grupo_whatsapp";
+        else if (/wa\.me\/\d/.test(h)) ev = /parceria/i.test(decodeURIComponent(h)) ? "clique_solicitar_proposta" : /enviar um conte/i.test(decodeURIComponent(h)) ? "clique_enviar_conteudo" : "clique_whatsapp";
+        else if (/instagram\.com|ig\.me/.test(h)) ev = "clique_instagram";
+        else if (/wa\.me\/\?text/.test(h) || a.id === "copiar") ev = "compartilhar";
+      }
+      if (ev) { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: ev, link_url: h || location.href }); }
+    }, true);
+  })();
 
   /* parcerias: toque no formato mostra o valor */
   $$(".formato").forEach(function (b) {

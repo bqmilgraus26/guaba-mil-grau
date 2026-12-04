@@ -127,3 +127,20 @@ p{margin:0}
 .redes a{color:var(--branco);font-weight:800;text-decoration:none;border:2px solid #444;border-radius:999px;padding:.45rem .9rem}
 .redes a:hover{border-color:var(--vermelho)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* AUDITORIA-CSS: contraste, chamada no fim da matéria, rodapé, páginas fixas */
+:root{--vermelho-forte:#D0121A;--vermelho-txt:#C8121A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--vermelho-txt:#FF6F63}}
+:root[data-theme="dark"]{--vermelho-txt:#FF6F63}
+.etiqueta,.btn-vermelho{background:var(--vermelho-forte)}
+.chapeu,.resumo h2,.materia h1 mark,.nc h3 mark{color:var(--vermelho-txt)}
+.nc.destaque h3 mark{color:#FF6F63}
+.siga{margin-top:2rem;padding:1.1rem 1.2rem;border-radius:var(--raio);background:var(--bg2);display:grid;gap:.5rem}
+.siga b{font-weight:900;font-size:1.05rem}
+.siga p{margin:0;color:var(--suave)}
+.siga .botoes{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.3rem}
+.links-rodape{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-size:.85rem;font-weight:700}
+.links-rodape a{color:inherit;opacity:.85}
+.pagina-fixa{padding-block:2rem 3rem}
+.pagina-fixa h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.1;margin:.4rem 0 1.2rem}
+.pagina-fixa .atualizada{margin-top:2rem;color:var(--suave);font-size:.85rem}

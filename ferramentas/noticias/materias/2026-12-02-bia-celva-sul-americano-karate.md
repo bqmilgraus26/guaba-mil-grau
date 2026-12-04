@@ -5,6 +5,7 @@ data: 2026-12-02T20:45:00-03:00
 tags: Karatê, Bia Celva, Sul-Americano, Atletas de Guabiruba
 chapeu: Esporte
 titulo: Campeã brasileira de karatê, *Bia Celva* leva Guabiruba ao Sul-Americano no Chile
+titulo_seo: Bia Celva leva Guabiruba ao Sul-Americano de karatê
 titulo_arte: *Bia Celva* leva a Guaba ao Sul-Americano
 linha_fina_arte: Campeã brasileira e agora na Seleção, ela disputa o torneio no Chile de 4 a 6 de dezembro.
 linha_fina: Homenageada pela Câmara de Vereadores nesta semana, a atleta da Associação Guabirubense de Karatê disputa o torneio de 4 a 6 de dezembro e já garantiu vaga na Seleção Brasileira em 2027.

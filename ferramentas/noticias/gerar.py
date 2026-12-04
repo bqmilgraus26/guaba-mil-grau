@@ -205,24 +205,38 @@ ICONE_SOL = '<svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentCol
 ICONE_LUA = '<svg class="lua" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>'
 
 
+# Link de convite do grupo de WhatsApp (https://chat.whatsapp.com/...). Vazio = o convite não aparece nas matérias.
+# Na home, o mesmo link vai em CONFIG.GRUPO_WHATSAPP (index.html).
+GRUPO_WHATSAPP = ""
+
 GTM_ID = "GTM-KC8LBFZ4"  # Google Tag Manager (Analytics configurado dentro do GTM)
 GTM_HEAD = "<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KC8LBFZ4');</script>\n<!-- End Google Tag Manager -->\n"
 GTM_BODY = '<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KC8LBFZ4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n<!-- End Google Tag Manager (noscript) -->\n'
 
 
-def head(titulo, descricao, url, imagem, extra="", tipo="article", robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"):
+def resumir(texto, limite=155):
+    """Corta a descrição para o Google (até ~155 caracteres) sem quebrar palavra."""
+    texto = " ".join(texto.split())
+    if len(texto) <= limite:
+        return texto
+    return texto[:limite - 1].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
+
+
+def head(titulo, descricao, url, imagem, extra="", tipo="article", robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", titulo_social=None):
     t, d = html.escape(titulo), html.escape(descricao)
+    ts = html.escape(titulo_social or titulo)
+    dg = html.escape(resumir(descricao))
     return f"""<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {GTM_HEAD}<title>{t}</title>
-<meta name="description" content="{d}">
+<meta name="description" content="{dg}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{tipo}">
 <meta property="og:site_name" content="Guabiruba Mil Grau">
-<meta property="og:title" content="{t}">
+<meta property="og:title" content="{ts}">
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{url}">
 <meta name="robots" content="{robots}">
@@ -231,7 +245,7 @@ def head(titulo, descricao, url, imagem, extra="", tipo="article", robots="index
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{t}">
+<meta name="twitter:title" content="{ts}">
 <meta name="twitter:description" content="{d}">
 <meta name="twitter:image" content="{imagem}">
 <link rel="alternate" type="application/rss+xml" title="Notícias de Guabiruba" href="/noticias/feed.xml">
@@ -263,24 +277,34 @@ def menu(ativo="noticias"):
 """
 
 
-RODAPE = """<footer class="rodape">
+RODAPE_MODELO = """<footer class="rodape">
   <div class="wrap">
     <a href="/"><img class="selo" src="/assets/logotipo-44.webp" alt="Guabiruba Mil Grau" width="720" height="261" loading="lazy"></a>
     <div class="redes">
       <a href="/noticias/">Todas as notícias</a>
       <a href="https://www.instagram.com/guabamilgrau/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://wa.me/5547988558980?text=Oi%20Guaba%20Mil%20Grau!" target="_blank" rel="noopener">WhatsApp</a>
+      {grupo}
     </div>
+    <nav class="links-rodape" aria-label="Institucional">
+      <a href="/politica-editorial/">Política editorial</a>
+      <a href="/privacidade/">Privacidade</a>
+      <a href="/midia-kit.pdf" target="_blank" rel="noopener" data-evento="baixar_midia_kit">Mídia kit</a>
+    </nav>
     <p>Guabiruba Mil Grau é uma página independente de humor e notícia. Não é perfil oficial da Prefeitura de Guabiruba.</p>
     <span class="etiqueta">© 2026 · Guabiruba, SC</span>
   </div>
 </footer>
 <script>
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a,button");if(!a)return;var h=a.href||"",ev=a.getAttribute("data-evento");if(!ev){if(/chat\\.whatsapp\\.com/.test(h))ev="clique_grupo_whatsapp";else if(/wa\\.me\\/\\?text/.test(h)||a.id==="copiar")ev="compartilhar";else if(/wa\\.me\\/\\d/.test(h))ev=/erro na mat/i.test(decodeURIComponent(h))?"clique_avisar_erro":"clique_whatsapp";else if(/instagram\\.com|ig\\.me/.test(h))ev="clique_instagram"}if(ev){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:ev,link_url:h||location.href})}},true);
 document.getElementById("tema").addEventListener("click",function(){var r=document.documentElement,a=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=a==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("guaba-tema",n)}catch(e){}});
 </script>
 </body>
 </html>
 """
+
+
+RODAPE = RODAPE_MODELO.replace("{grupo}", f'<a href="{GRUPO_WHATSAPP}" target="_blank" rel="noopener">Grupo no WhatsApp</a>' if GRUPO_WHATSAPP else "")
 
 
 def cartao(m, destaque_=False):
@@ -350,8 +374,16 @@ def pagina_materia(m, outras):
   </div>
 </section>
 """
+    grupo = f'<a class="btn btn-zap" href="{GRUPO_WHATSAPP}" target="_blank" rel="noopener">Entrar no grupo do WhatsApp</a>' if GRUPO_WHATSAPP else ""
+    siga = f"""<aside class="siga">
+      <b>Receba as notícias de Guabiruba</b>
+      <p>{'Entre no grupo da Guaba no WhatsApp ou siga' if GRUPO_WHATSAPP else 'Siga'} a @guabamilgrau no Instagram para não perder nada.</p>
+      <div class="botoes">{grupo}<a class="btn" href="https://www.instagram.com/guabamilgrau/" target="_blank" rel="noopener">Seguir no Instagram</a></div>
+    </aside>"""
     robots = {"robots": "noindex"} if m.get("rascunho") else {}
-    return head(f"{titulo_txt} | Guabiruba Mil Grau", m["linha_fina"], url, f"{url}og.jpg", extra, **robots) + menu() + f"""<main>
+    # título para o Google: campo titulo_seo (até ~60 caracteres); sem ele, o título com a marca só se couber
+    titulo_google = m.get("titulo_seo") or (f"{titulo_txt} | Guabiruba Mil Grau" if len(titulo_txt) <= 42 else titulo_txt)
+    return head(titulo_google, m["linha_fina"], url, f"{url}og.jpg", extra, titulo_social=f"{titulo_txt} | Guabiruba Mil Grau", **robots) + menu() + f"""<main>
 <article class="materia">
   <div class="wrap estreito">
     <p class="trilha"><a href="/">Início</a> › <a href="/noticias/">Notícias</a> › <a href="/noticias/tag/{slugify(m['chapeu'])}/">{html.escape(m['chapeu'])}</a></p>
@@ -377,6 +409,7 @@ def pagina_materia(m, outras):
       <button class="btn" type="button" id="copiar" data-url="{url}">Copiar link</button>
       <span class="ok" id="copiado" hidden>Link copiado!</span>
     </div>
+    {siga}
   </div>
 </article>
 {mais}</main>
@@ -448,6 +481,41 @@ def pagina_404(ms):
 """ + RODAPE
 
 
+PAGINAS = AQUI / "paginas"  # páginas fixas em markdown (privacidade, política editorial...)
+
+
+def pagina_fixa(arq):
+    """Gera /<nome>/index.html a partir de ferramentas/noticias/paginas/<nome>.md (mesmo cabeçalho das matérias, só titulo e descricao)."""
+    txt = arq.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", txt, re.S)
+    meta = dict(l.split(":", 1) for l in m.group(1).splitlines() if ":" in l)
+    meta = {k.strip(): v.strip() for k, v in meta.items()}
+    url = f"{SITE}/{arq.stem}/"
+    robots = {"robots": "noindex"} if meta.get("publicar", "sim").lower() in ("nao", "não", "false") else {}
+    return head(f"{meta['titulo']} | Guabiruba Mil Grau", meta["descricao"], url, f"{SITE}/assets/og-home.jpg", tipo="website", **robots) + menu(ativo="") + f"""<main>
+<article class="materia pagina-fixa">
+  <div class="wrap estreito">
+    <p class="trilha"><a href="/">Início</a> › {html.escape(meta['titulo'])}</p>
+    <h1>{html.escape(meta['titulo'])}</h1>
+    <div class="corpo">
+{md(m.group(2).strip())}
+    </div>
+    <p class="atualizada">Atualizada em {html.escape(meta.get('atualizada', ''))}.</p>
+  </div>
+</article>
+</main>
+""" + RODAPE
+
+
+def paginas_fixas():
+    """Lista (nome, publicar?) das páginas fixas."""
+    saida = []
+    for arq in sorted(PAGINAS.glob("*.md")) if PAGINAS.exists() else []:
+        publicar = not re.search(r"^publicar:\s*(nao|não|false)\s*$", arq.read_text(encoding="utf-8"), re.M | re.I)
+        saida.append((arq, publicar))
+    return saida
+
+
 def todas_tags(ms):
     tags = {}
     for m in ms:
@@ -490,6 +558,7 @@ def sitemap(ms):
         return datetime.fromisoformat(m.get("atualizado", m["data"])).date().isoformat()
     ultima = data(ms[0]) if ms else datetime.now().date().isoformat()
     urls = [(f"{SITE}/", ultima), (f"{SITE}/noticias/", ultima)]
+    urls += [(f"{SITE}/{arq.stem}/", datetime.fromtimestamp(arq.stat().st_mtime).date().isoformat()) for arq, pub in paginas_fixas() if pub]
     urls += [(f"{SITE}/noticias/{m['slug']}/", data(m)) for m in ms]
     urls += [(f"{SITE}/noticias/tag/{s}/", data(lst[0])) for s, (_, lst) in todas_tags(ms).items()]
     itens = "\n".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
@@ -563,10 +632,18 @@ def main():
         "chapeu": m["chapeu"], "titulo": m["titulo"], "linha_fina": m["linha_fina"],
         "data": m["dt"].isoformat(), "dataCurta": m["dt"].strftime("%d/%m"),
         "mini": f"/noticias/{m['slug']}/mini.webp",
+        "fontes": [f.partition("|")[2].strip() for f in m["fontes"] if f.partition("|")[2].strip()],
     } for m in publicadas]
     (base / "lista.json").write_text(json.dumps(lista, ensure_ascii=False, indent=1), encoding="utf-8")
     (RAIZ / "sitemap.xml").write_text(sitemap(publicadas), encoding="utf-8")
     (RAIZ / "404.html").write_text(pagina_404(publicadas), encoding="utf-8")
+    for arq, publicar in paginas_fixas():
+        destino = RAIZ / arq.stem
+        if publicar:
+            destino.mkdir(exist_ok=True)
+            (destino / "index.html").write_text(pagina_fixa(arq), encoding="utf-8")
+        else:
+            shutil.rmtree(destino, ignore_errors=True)  # rascunho: não vai para o site
     limpar(materias, publicadas)
     print(f"{len(publicadas)} notícia(s) publicada(s), {len(materias) - len(publicadas)} rascunho(s).")
     for m in publicadas[:5]:

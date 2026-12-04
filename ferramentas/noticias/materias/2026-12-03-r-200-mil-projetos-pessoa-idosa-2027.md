@@ -5,6 +5,7 @@ data: 2026-12-03T09:40:00-03:00
 tags: Pessoa idosa, Edital, Prefeitura de Guabiruba
 chapeu: Cidade
 titulo: Guabiruba abre edital de *R$ 200 mil* para projetos com idosos em 2027
+titulo_seo: Guabiruba tem edital de R$ 200 mil para projetos com idosos
 titulo_arte: *R$ 200 mil* para projetos com idosos
 linha_fina_arte: Entidades e serviços públicos de Guabiruba podem enviar propostas até 18/12 e de 13 a 15/01.
 linha_fina: O Conselho Municipal dos Direitos da Pessoa Idosa republicou o edital. Organizações da sociedade civil e serviços públicos municipais podem enviar propostas até 18 de dezembro e de 13 a 15 de janeiro.

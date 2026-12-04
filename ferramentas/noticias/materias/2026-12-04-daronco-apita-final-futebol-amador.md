@@ -5,6 +5,7 @@ data: 2026-12-04T09:30:00-03:00
 tags: Futebol amador, Anderson Daronco, Dez de Junho, São Pedro, Campeonato Municipal
 chapeu: Esporte
 titulo: Árbitro FIFA *Anderson Daronco* apita a final do futebol amador de Guabiruba
+titulo_seo: Daronco apita a final do futebol amador de Guabiruba
 titulo_arte: *Daronco* apita a final do amador
 linha_fina_arte: Dez de Junho x São Pedro, domingo (6), 9h15, no Estádio Carlos Nuss. Ao vivo no EsporteSC.
 linha_fina: Dez de Junho e São Pedro decidem o título no domingo (6), às 9h15, no Estádio Carlos Nuss. O primeiro jogo terminou 2 a 2, e a partida terá transmissão ao vivo do EsporteSC.
