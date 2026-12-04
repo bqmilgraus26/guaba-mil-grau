@@ -347,7 +347,7 @@ def pagina_lista(ms):
     <div class="cab">
       <span class="chapeu">Notícias da Guaba</span>
       <h1>O que acontece em Guabiruba</h1>
-      <p>Matérias completas, com contexto e serviço, sobre o que acontece na cidade. Cada notícia também vai para os Stories da @guabamilgrau.</p>
+      <p>Matérias completas, com contexto e serviço, sobre o que acontece na cidade.</p>
     </div>
     <div class="grade">
 {chr(10).join(cards) if cards else '<p>Nenhuma notícia publicada ainda.</p>'}
