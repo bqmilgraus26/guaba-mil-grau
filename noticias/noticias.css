@@ -78,6 +78,9 @@ p{margin:0}
 .servico{background:var(--musgo);color:var(--branco);border-radius:var(--raio);padding:1.1rem 1.2rem}
 .servico h2,.servico h3{color:var(--creme);margin-top:0!important;font-size:1.05rem;text-transform:uppercase;letter-spacing:.06em}
 .servico a{color:var(--creme)}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
+.tags a{font-size:.8rem;font-weight:800;text-decoration:none;padding:.4em .8em;border-radius:999px;border:2px solid var(--linha);color:inherit}
+.tags a:hover{border-color:var(--vermelho);color:var(--vermelho)}
 .fontes{margin-top:2.4rem;padding:1.1rem 1.2rem;border:2px dashed var(--linha);border-radius:var(--raio);font-size:.86rem}
 .fontes h2{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem}
 .fontes ul{margin:0;padding-left:1.1rem}

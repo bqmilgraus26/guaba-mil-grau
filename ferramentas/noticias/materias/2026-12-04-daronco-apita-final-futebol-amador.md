@@ -2,6 +2,7 @@
 id: 7
 slug: anderson-daronco-apita-final-do-futebol-amador-de-guabiruba
 data: 2026-12-04T09:30:00-03:00
+tags: Futebol amador, Anderson Daronco, Dez de Junho, São Pedro, Campeonato Municipal
 chapeu: Esporte
 titulo: Árbitro FIFA *Anderson Daronco* apita a final do futebol amador de Guabiruba
 titulo_arte: *Daronco* apita a final do amador

@@ -3,6 +3,7 @@ id: 6
 slug: bolsa-atleta-e-bolsa-tecnico-2027-inscricoes-ate-9-de-dezembro
 data: 2026-12-03T13:30:00-03:00
 atualizado: 2026-12-04T09:40:00-03:00
+tags: Bolsa-Atleta, Bolsa-Técnico, Atletas de Guabiruba, Prefeitura de Guabiruba
 chapeu: Esporte
 titulo: Bolsa-Atleta e Bolsa-Técnico 2027 têm inscrições *até 9 de dezembro*
 titulo_arte: Bolsa-Atleta 2027: inscrições *até 9/12*

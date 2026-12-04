@@ -97,7 +97,7 @@ a{color:var(--azul)}
 const REPO = "bqmilgraus26/guaba-mil-grau", API = "https://api.github.com/repos/" + REPO;
 const RAW = "https://raw.githubusercontent.com/" + REPO + "/main/";
 const DIR = "ferramentas/noticias/";
-const ORDEM = ["id","slug","data","atualizado","chapeu","titulo","titulo_arte","linha_fina_arte","linha_fina","foto","foto_foco","foto_recorte","foto_layout","foto_legenda","foto_alt","foto_credito","publicar","resumo","fontes"];
+const ORDEM = ["id","slug","data","atualizado","tags","chapeu","titulo","titulo_arte","linha_fina_arte","linha_fina","foto","foto_foco","foto_recorte","foto_layout","foto_legenda","foto_alt","foto_credito","publicar","resumo","fontes"];
 const LISTAS = ["resumo","fontes"];
 const CHAPEUS = ["Serviço","Cidade","Política","Esporte","Agenda","Trânsito","Saúde","Educação","Segurança","Cultura","Tempo"];
 const $ = (s, el = document) => el.querySelector(s);
@@ -225,6 +225,7 @@ function telaEditar(mt) {
     <label>Título <small>— coloque *asteriscos* na parte que fica em destaque</small></label><input type="text" id="f_titulo" value="${esc(m.titulo)}">
     <label>Linha fina <small>— o subtítulo, 1 ou 2 frases</small></label><textarea id="f_linha_fina">${esc(m.linha_fina)}</textarea>
     <label>Editoria</label><select id="f_chapeu">${[...new Set([m.chapeu, ...CHAPEUS])].filter(Boolean).map((c) => `<option ${c === m.chapeu ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+    <label>Tags <small>— assuntos separados por vírgula, ajudam no Google (ex.: Futebol amador, Daronco)</small></label><input type="text" id="f_tags" value="${esc(m.tags || "")}">
     <label>Data e hora</label><input type="datetime-local" id="f_data" value="${esc(dataLocal)}">
     <label class="check"><input type="checkbox" id="f_publicar" ${rasc ? "" : "checked"}> Publicada no site <small>(desmarque para tirar do ar sem apagar)</small></label>
   </div>
@@ -345,7 +346,7 @@ document.querySelectorAll("[data-fechar]").forEach((b) => (b.onclick = () => b.c
 
 async function salvar() {
   const m = atual.meta, v = (id) => $("#f_" + id).value.trim();
-  m.titulo = v("titulo"); m.linha_fina = v("linha_fina").replace(/\n+/g, " "); m.chapeu = v("chapeu");
+  m.titulo = v("titulo"); m.linha_fina = v("linha_fina").replace(/\n+/g, " "); m.chapeu = v("chapeu"); m.tags = v("tags").replace(/\n+/g, " ");
   m.foto_legenda = v("foto_legenda"); m.foto_credito = v("foto_credito");
   m.titulo_arte = v("titulo_arte"); m.linha_fina_arte = v("linha_fina_arte");
   m.resumo = v("resumo").split("\n").map((x) => x.replace(/^[-•]\s*/, "").trim()).filter(Boolean);

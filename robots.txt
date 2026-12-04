@@ -4,3 +4,4 @@ Disallow: /ferramentas/
 Disallow: /admin/
 
 Sitemap: https://guabirubamilgrau.com.br/sitemap.xml
+Sitemap: https://guabirubamilgrau.com.br/sitemap-noticias.xml

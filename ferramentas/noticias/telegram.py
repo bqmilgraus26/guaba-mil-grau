@@ -97,10 +97,10 @@ def main():
         img = pasta / "stories-figurinha.jpg"
         if not img.exists():
             img = pasta / "stories.jpg"
-        link = f"{SITE}/n/{m['id']}"
+        link = f"{SITE}{m['url']}"
         titulo = m["titulo"].replace("*", "")
         legenda = (f"📰 Nova matéria no site\n\n{titulo}\n\n🔗 Link para a figurinha:\n{link}\n\n"
-                   f"A arte já tem o espaço da figurinha de link no meio da tela.")
+                   f"A arte já tem o espaço da figurinha de link embaixo, logo depois do texto.")
         if img.exists():
             chamar("sendDocument", {"chat_id": chat, "caption": legenda}, (f"stories-n{m['id']}.jpg", img.read_bytes()))
         else:

@@ -20,6 +20,7 @@ Página: https://guabirubamilgrau.com.br/noticias/ · cada matéria tem link cur
 id: 3                         # número seguinte ao maior já usado (vira o link /n/3)
 slug: assunto-em-minusculas-com-hifens
 data: 2026-12-03T09:30:00-03:00
+tags: Futebol amador, Daronco # assuntos para o Google (vírgula); editoria e "Guabiruba" entram sozinhas. Cada tag vira /noticias/tag/<tag>/
 chapeu: Cidade                # Serviço, Cidade, Política, Esporte, Agenda, Trânsito, Saúde, Educação, Segurança...
 titulo: Título com *uma expressão* em destaque
 titulo_arte: Título curto para o Stories, com *destaque* (até ~45 caracteres)

@@ -2,6 +2,7 @@
 id: 3
 slug: noite-de-natal-ebm-ervin-schumacher
 data: 2026-12-02T22:45:00-03:00
+tags: Natal, Escolas, EBM Ervin Schumacher, Eventos
 chapeu: Agenda
 titulo: EBM Ervin Schumacher convida famílias para a *Noite de Natal* nesta quinta
 titulo_arte: *Noite de Natal* na Ervin Schumacher é hoje

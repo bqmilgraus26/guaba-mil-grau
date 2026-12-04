@@ -2,6 +2,7 @@
 id: 5
 slug: r-200-mil-para-projetos-da-pessoa-idosa-em-2027
 data: 2026-12-03T09:40:00-03:00
+tags: Pessoa idosa, Edital, Prefeitura de Guabiruba
 chapeu: Cidade
 titulo: Guabiruba abre edital de *R$ 200 mil* para projetos com idosos em 2027
 titulo_arte: *R$ 200 mil* para projetos com idosos

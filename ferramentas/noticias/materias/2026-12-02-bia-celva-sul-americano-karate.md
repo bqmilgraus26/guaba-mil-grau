@@ -2,6 +2,7 @@
 id: 2
 slug: bia-celva-campea-brasileira-karate-sul-americano
 data: 2026-12-02T20:45:00-03:00
+tags: Karatê, Bia Celva, Sul-Americano, Atletas de Guabiruba
 chapeu: Esporte
 titulo: Campeã brasileira de karatê, *Bia Celva* leva Guabiruba ao Sul-Americano no Chile
 titulo_arte: *Bia Celva* leva a Guaba ao Sul-Americano

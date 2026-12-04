@@ -2,6 +2,7 @@
 id: 1
 slug: conta-de-agua-muda-em-janeiro-reforma-tributaria
 data: 2026-12-02T20:30:00-03:00
+tags: Conta de água, Samae, Reforma Tributária, Serviços públicos
 chapeu: Serviço
 titulo: Conta de água de Guabiruba *muda em janeiro* com a Reforma Tributária
 titulo_arte: Sua conta de água *muda em janeiro*

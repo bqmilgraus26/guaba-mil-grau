@@ -17,7 +17,7 @@ Lê ferramentas/noticias/materias/*.md e escreve:
 
 Formato de cada matéria: veja ferramentas/noticias/LEIA-ME.md.
 """
-import html, json, os, re, shutil, sys
+import html, json, os, re, shutil, sys, unicodedata
 from datetime import datetime
 from pathlib import Path
 from PIL import Image, ImageOps
@@ -55,9 +55,19 @@ def ler_materia(caminho):
     meta["corpo_md"] = m.group(2).strip()
     meta["resumo"] = meta.get("resumo") or []
     meta["fontes"] = meta.get("fontes") or []
+    tags = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()] if isinstance(meta.get("tags"), str) else (meta.get("tags") or [])
+    for t in (meta["chapeu"], "Guabiruba"):
+        if t.lower() not in (x.lower() for x in tags):
+            tags.append(t)
+    meta["tags"] = tags
     if meta.get("publicar", "sim").lower() in ("nao", "não", "false"):
         meta["rascunho"] = True
     return meta
+
+
+def slugify(t):
+    t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
 
 # ---------------- markdown simples ----------------
@@ -200,7 +210,7 @@ GTM_HEAD = "<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]|
 GTM_BODY = '<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KC8LBFZ4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n<!-- End Google Tag Manager (noscript) -->\n'
 
 
-def head(titulo, descricao, url, imagem, extra="", tipo="article"):
+def head(titulo, descricao, url, imagem, extra="", tipo="article", robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"):
     t, d = html.escape(titulo), html.escape(descricao)
     return f"""<!doctype html>
 <html lang="pt-BR">
@@ -215,9 +225,16 @@ def head(titulo, descricao, url, imagem, extra="", tipo="article"):
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{url}">
+<meta name="robots" content="{robots}">
 <meta property="og:image" content="{imagem}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{t}">
+<meta name="twitter:description" content="{d}">
+<meta name="twitter:image" content="{imagem}">
+<link rel="alternate" type="application/rss+xml" title="Notícias de Guabiruba" href="/noticias/feed.xml">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-dragao.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -280,17 +297,30 @@ def cartao(m, destaque_=False):
 
 def pagina_materia(m, outras):
     url = f"{SITE}/noticias/{m['slug']}/"
-    curto = f"{SITE}/n/{m['id']}"
     titulo_txt = sem_destaque(m["titulo"])
+    modificado = datetime.fromisoformat(m.get("atualizado", m["data"])).isoformat()
     ld = {
         "@context": "https://schema.org", "@type": "NewsArticle", "headline": titulo_txt[:110],
         "description": m["linha_fina"], "image": [f"{url}og.jpg", f"{url}capa.jpg"],
-        "datePublished": m["dt"].isoformat(), "dateModified": datetime.fromisoformat(m.get("atualizado", m["data"])).isoformat(),
+        "datePublished": m["dt"].isoformat(), "dateModified": modificado,
+        "articleSection": m["chapeu"], "keywords": m["tags"], "inLanguage": "pt-BR", "isAccessibleForFree": True,
+        "contentLocation": {"@type": "Place", "name": "Guabiruba, SC", "address": {"@type": "PostalAddress", "addressLocality": "Guabiruba", "addressRegion": "SC", "addressCountry": "BR"}},
         "author": {"@type": "Organization", "name": "Redação Guabiruba Mil Grau", "url": SITE},
         "publisher": {"@type": "Organization", "name": "Guabiruba Mil Grau", "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/favicon-44.png"}},
         "mainEntityOfPage": url,
     }
-    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+    trilha = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Início", "item": f"{SITE}/"},
+        {"@type": "ListItem", "position": 2, "name": "Notícias", "item": f"{SITE}/noticias/"},
+        {"@type": "ListItem", "position": 3, "name": titulo_txt, "item": url}]}
+    extra = (f'<meta name="keywords" content="{html.escape(", ".join(m["tags"]))}">\n'
+             f'<meta property="article:published_time" content="{m["dt"].isoformat()}">\n'
+             f'<meta property="article:modified_time" content="{modificado}">\n'
+             f'<meta property="article:section" content="{html.escape(m["chapeu"])}">\n'
+             + "".join(f'<meta property="article:tag" content="{html.escape(t)}">\n' for t in m["tags"])
+             + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+             + f'<script type="application/ld+json">{json.dumps(trilha, ensure_ascii=False)}</script>\n')
+    tags_html = '<nav class="tags" aria-label="Assuntos">' + "".join(f'<a href="/noticias/tag/{slugify(t)}/">#{html.escape(t)}</a>' for t in m["tags"]) + "</nav>"
     resumo = ""
     if m["resumo"]:
         resumo = '<aside class="resumo"><h2>Em resumo</h2><ul>' + "".join(f"<li>{inline(r)}</li>" for r in m["resumo"]) + "</ul></aside>"
@@ -320,10 +350,11 @@ def pagina_materia(m, outras):
   </div>
 </section>
 """
-    return head(f"{titulo_txt} | Guabiruba Mil Grau", m["linha_fina"], url, f"{url}og.jpg", extra) + menu() + f"""<main>
+    robots = {"robots": "noindex"} if m.get("rascunho") else {}
+    return head(f"{titulo_txt} | Guabiruba Mil Grau", m["linha_fina"], url, f"{url}og.jpg", extra, **robots) + menu() + f"""<main>
 <article class="materia">
   <div class="wrap estreito">
-    <p class="trilha"><a href="/">Início</a> › <a href="/noticias/">Notícias</a> › {html.escape(m['chapeu'])}</p>
+    <p class="trilha"><a href="/">Início</a> › <a href="/noticias/">Notícias</a> › <a href="/noticias/tag/{slugify(m['chapeu'])}/">{html.escape(m['chapeu'])}</a></p>
     <span class="etiqueta">{html.escape(m['chapeu'])}</span>
     <h1>{destaque(m['titulo'])}</h1>
     <p class="linha-fina">{html.escape(m['linha_fina'])}</p>
@@ -338,11 +369,12 @@ def pagina_materia(m, outras):
     <div class="corpo">
 {md(m['corpo_md'])}
     </div>
+    {tags_html}
     {fontes}
     <div class="compartilhar">
       <span>Compartilhe:</span>
       <a class="btn btn-zap" href="{zap}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>WhatsApp</a>
-      <button class="btn" type="button" id="copiar" data-url="{curto}">Copiar link</button>
+      <button class="btn" type="button" id="copiar" data-url="{url}">Copiar link</button>
       <span class="ok" id="copiado" hidden>Link copiado!</span>
     </div>
   </div>
@@ -359,16 +391,22 @@ def quote_txt(t):
     return quote(t, safe="")
 
 
-def pagina_lista(ms):
-    url = f"{SITE}/noticias/"
+def pagina_lista(ms, tag=None):
+    url = f"{SITE}/noticias/" + (f"tag/{slugify(tag)}/" if tag else "")
     cards = [cartao(m, i == 0) for i, m in enumerate(ms)]
     imagem = f"{SITE}/noticias/{ms[0]['slug']}/og.jpg" if ms else f"{SITE}/assets/apple-touch-icon.png"
-    return head("Notícias de Guabiruba | Guabiruba Mil Grau", "Matérias completas sobre o que acontece em Guabiruba, SC: serviços, cidade, política, esporte e agenda.", url, imagem, tipo="website") + menu() + f"""<main class="lista-pagina">
+    if tag:
+        titulo, desc = f"{tag}: notícias de Guabiruba | Guabiruba Mil Grau", f"Todas as matérias sobre {tag} em Guabiruba, SC, na Guabiruba Mil Grau."
+        chapeu, h1, p = "Assunto", f"#{html.escape(tag)}", f'Matérias da Guabiruba Mil Grau sobre {html.escape(tag)}. <a href="/noticias/">Ver todas as notícias</a>.'
+    else:
+        titulo, desc = "Notícias de Guabiruba | Guabiruba Mil Grau", "Matérias completas sobre o que acontece em Guabiruba, SC: serviços, cidade, política, esporte e agenda."
+        chapeu, h1, p = "Notícias da Guaba", "O que acontece em Guabiruba", "Matérias completas, com contexto e serviço, sobre o que acontece na cidade."
+    return head(titulo, desc, url, imagem, tipo="website") + menu() + f"""<main class="lista-pagina">
   <div class="wrap">
     <div class="cab">
-      <span class="chapeu">Notícias da Guaba</span>
-      <h1>O que acontece em Guabiruba</h1>
-      <p>Matérias completas, com contexto e serviço, sobre o que acontece na cidade.</p>
+      <span class="chapeu">{chapeu}</span>
+      <h1>{h1}</h1>
+      <p>{p}</p>
     </div>
     <div class="grade">
 {chr(10).join(cards) if cards else '<p>Nenhuma notícia publicada ainda.</p>'}
@@ -382,7 +420,7 @@ def redirecionar(m):
     destino = f"/noticias/{m['slug']}/"
     return f"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>{html.escape(sem_destaque(m['titulo']))}</title>
-<link rel="canonical" href="{SITE}{destino}"><meta http-equiv="refresh" content="0; url={destino}">
+<meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{destino}"><meta http-equiv="refresh" content="0; url={destino}">
 <meta property="og:title" content="{html.escape(sem_destaque(m['titulo']))}"><meta property="og:description" content="{html.escape(m['linha_fina'])}">
 <meta property="og:image" content="{SITE}{destino}og.jpg"><meta property="og:url" content="{SITE}{destino}">
 <script>location.replace("{destino}")</script></head>
@@ -410,6 +448,42 @@ def pagina_404(ms):
 """ + RODAPE
 
 
+def todas_tags(ms):
+    tags = {}
+    for m in ms:
+        for t in m["tags"]:
+            tags.setdefault(slugify(t), (t, []))[1].append(m)
+    return tags
+
+
+def sitemap_noticias(ms):
+    """Sitemap do Google Notícias: só matérias dos últimos 2 dias."""
+    itens = []
+    for m in ms:
+        if (datetime.now(m["dt"].tzinfo) - m["dt"]).days >= 2:
+            continue
+        itens.append(f"""  <url><loc>{SITE}/noticias/{m['slug']}/</loc><news:news><news:publication><news:name>Guabiruba Mil Grau</news:name><news:language>pt</news:language></news:publication><news:publication_date>{m['dt'].isoformat()}</news:publication_date><news:title>{html.escape(sem_destaque(m['titulo']))}</news:title></news:news></url>""")
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+{chr(10).join(itens)}
+</urlset>
+"""
+
+
+def feed(ms):
+    """RSS das últimas matérias (/noticias/feed.xml)."""
+    from email.utils import format_datetime
+    itens = "\n".join(f"""<item><title>{html.escape(sem_destaque(m['titulo']))}</title><link>{SITE}/noticias/{m['slug']}/</link><guid isPermaLink="true">{SITE}/noticias/{m['slug']}/</guid><pubDate>{format_datetime(m['dt'])}</pubDate><category>{html.escape(m['chapeu'])}</category><description>{html.escape(m['linha_fina'])}</description></item>""" for m in ms[:20])
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>Notícias de Guabiruba | Guabiruba Mil Grau</title><link>{SITE}/noticias/</link><language>pt-BR</language>
+<description>Matérias completas sobre o que acontece em Guabiruba, SC.</description>
+<atom:link href="{SITE}/noticias/feed.xml" rel="self" type="application/rss+xml"/>
+{itens}
+</channel></rss>
+"""
+
+
 def sitemap(ms):
     """Mapa do site para o Google: home, lista de notícias e cada matéria publicada."""
     def data(m):
@@ -417,6 +491,7 @@ def sitemap(ms):
     ultima = data(ms[0]) if ms else datetime.now().date().isoformat()
     urls = [(f"{SITE}/", ultima), (f"{SITE}/noticias/", ultima)]
     urls += [(f"{SITE}/noticias/{m['slug']}/", data(m)) for m in ms]
+    urls += [(f"{SITE}/noticias/tag/{s}/", data(lst[0])) for s, (_, lst) in todas_tags(ms).items()]
     itens = "\n".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -429,7 +504,7 @@ def limpar(materias, publicadas):
     """Apaga o que sobrou de matérias excluídas (pasta da matéria, link curto e dados da arte)."""
     slugs = {m["slug"] for m in materias}
     for pasta in (RAIZ / "noticias").iterdir():
-        if pasta.is_dir() and pasta.name not in slugs and (pasta / "index.html").exists():
+        if pasta.is_dir() and pasta.name not in slugs and pasta.name != "tag" and (pasta / "index.html").exists():
             shutil.rmtree(pasta)
             print("Removida:", pasta.name)
     ids = {str(m["id"]) for m in publicadas}
@@ -460,6 +535,13 @@ def main():
             curto.mkdir(parents=True, exist_ok=True)
             (curto / "index.html").write_text(redirecionar(m), encoding="utf-8")
     (base / "index.html").write_text(pagina_lista(publicadas), encoding="utf-8")
+    pasta_tags = base / "tag"
+    shutil.rmtree(pasta_tags, ignore_errors=True)
+    for s_, (nome, lst) in todas_tags(publicadas).items():
+        (pasta_tags / s_).mkdir(parents=True, exist_ok=True)
+        (pasta_tags / s_ / "index.html").write_text(pagina_lista(lst, nome), encoding="utf-8")
+    (base / "feed.xml").write_text(feed(publicadas), encoding="utf-8")
+    (RAIZ / "sitemap-noticias.xml").write_text(sitemap_noticias(publicadas), encoding="utf-8")
     # dados para a arte dos Stories (ferramentas/noticias/arte.js)
     arte = AQUI / "arte"
     arte.mkdir(exist_ok=True)

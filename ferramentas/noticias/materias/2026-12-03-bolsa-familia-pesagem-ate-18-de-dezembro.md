@@ -2,6 +2,7 @@
 id: 4
 slug: bolsa-familia-pesagem-obrigatoria-ate-18-de-dezembro
 data: 2026-12-03T09:30:00-03:00
+tags: Bolsa Família, Saúde, Serviços públicos, Prefeitura de Guabiruba
 chapeu: Serviço
 titulo: Bolsa Família: pesagem obrigatória vai *até 18 de dezembro* em Guabiruba
 titulo_arte: Bolsa Família: pesagem *até 18/12*
