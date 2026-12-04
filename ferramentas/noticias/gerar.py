@@ -207,7 +207,7 @@ ICONE_LUA = '<svg class="lua" viewBox="0 0 24 24" fill="currentColor" aria-hidde
 
 # Link de convite do grupo de WhatsApp (https://chat.whatsapp.com/...). Vazio = o convite não aparece nas matérias.
 # Na home, o mesmo link vai em CONFIG.GRUPO_WHATSAPP (index.html).
-GRUPO_WHATSAPP = ""
+GRUPO_WHATSAPP = "https://chat.whatsapp.com/BGWITb777mz1Egghoya5Zi"
 
 GTM_ID = "GTM-KC8LBFZ4"  # Google Tag Manager (Analytics configurado dentro do GTM)
 GTM_HEAD = "<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KC8LBFZ4');</script>\n<!-- End Google Tag Manager -->\n"
@@ -287,6 +287,7 @@ RODAPE_MODELO = """<footer class="rodape">
       {grupo}
     </div>
     <nav class="links-rodape" aria-label="Institucional">
+      <a href="/sobre/">Sobre</a>
       <a href="/politica-editorial/">Política editorial</a>
       <a href="/privacidade/">Privacidade</a>
       <a href="/midia-kit.pdf" target="_blank" rel="noopener" data-evento="baixar_midia_kit">Mídia kit</a>
@@ -492,6 +493,8 @@ def pagina_fixa(arq):
     meta = {k.strip(): v.strip() for k, v in meta.items()}
     url = f"{SITE}/{arq.stem}/"
     robots = {"robots": "noindex"} if meta.get("publicar", "sim").lower() in ("nao", "não", "false") else {}
+    if meta.get("layout") == "sobre":
+        return head(f"{meta['titulo']} | Guabiruba Mil Grau", meta["descricao"], url, f"{SITE}/assets/og-home.jpg", SOBRE_CSS, tipo="website", **robots) + menu(ativo="") + pagina_sobre(meta, md(m.group(2).strip())) + RODAPE
     return head(f"{meta['titulo']} | Guabiruba Mil Grau", meta["descricao"], url, f"{SITE}/assets/og-home.jpg", tipo="website", **robots) + menu(ativo="") + f"""<main>
 <article class="materia pagina-fixa">
   <div class="wrap estreito">
@@ -505,6 +508,115 @@ def pagina_fixa(arq):
 </article>
 </main>
 """ + RODAPE
+
+
+SOBRE_CSS = """<style>
+.sobre-topo{background:linear-gradient(180deg,#1F5FC8 0%,#163f8a 100%);color:#fff;overflow:hidden;position:relative}
+.sobre-topo .wrap{display:grid;gap:1rem;padding-block:2rem 2.4rem;grid-template-columns:minmax(0,1fr);align-items:center}
+@media (min-width:820px){.sobre-topo .wrap{grid-template-columns:1.1fr .9fr}}
+.sobre-topo .chapeu{color:#FFD600}
+.sobre-topo h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.02;text-transform:uppercase;letter-spacing:-.015em;margin:.5rem 0 .8rem}
+.sobre-topo p.dica{font-weight:700;opacity:.92}
+.palco-s{position:relative;justify-self:center;width:min(70vw,320px);aspect-ratio:535/640;perspective:800px}
+.palco-s .chao{position:absolute;left:12%;right:12%;bottom:2%;height:8%;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(6px)}
+.dragao-s{position:absolute;inset:0;border:0;background:none;padding:0;cursor:pointer;transition:transform .25s ease-out;-webkit-tap-highlight-color:transparent}
+.dragao-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4));animation:flutua-s 4s ease-in-out infinite}
+.dragao-s .fogo{opacity:0}
+.dragao-s.cuspindo .fogo{opacity:1}.dragao-s.cuspindo .corpo{opacity:0}
+.dragao-s:focus-visible{outline:3px solid #FFD600;outline-offset:6px;border-radius:20px}
+@keyframes flutua-s{50%{transform:translateY(-10px)}}
+.balao{position:absolute;left:50%;top:-4%;transform:translate(-50%,-100%);width:max-content;max-width:min(78vw,300px);background:#fff;color:#111;font-weight:800;font-size:.95rem;line-height:1.3;padding:.7rem .9rem;border-radius:16px;box-shadow:0 6px 0 rgba(0,0,0,.25);text-align:center;transition:opacity .2s,transform .2s;z-index:3}
+.balao::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:#fff}
+.balao.some{opacity:0;transform:translate(-50%,-90%)}
+.palco-s{margin-top:4.2rem}
+.faisca{position:absolute;width:10px;height:10px;border-radius:50%;pointer-events:none;animation:faisca .9s ease-out forwards}
+@keyframes faisca{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.assuntos{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 .4rem}
+.assuntos button{font:800 .9rem/1 Montserrat,Arial,sans-serif;border:2px solid var(--fg);background:var(--card);color:var(--fg);padding:.6rem .9rem;border-radius:999px;cursor:pointer}
+.assuntos button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.sobre-corpo{padding-block:2rem 1rem}
+.sobre-corpo .corpo p{font-size:1.08rem}
+.manda{margin:1.4rem 0 2.6rem;padding:1.3rem;border-radius:18px;background:#FFD600;color:#111;display:grid;gap:.7rem}
+.manda b{font-weight:900;font-size:1.25rem;text-transform:uppercase}
+.manda .botoes{display:flex;flex-wrap:wrap;gap:.6rem}
+@media (prefers-reduced-motion:reduce){.dragao-s img{animation:none}}
+</style>
+"""
+
+SOBRE_FALAS = [
+    ("Trânsito", "Rua fechada, desvio novo, semáforo piscando? Conta pra gente que a cidade inteira fica sabendo."),
+    ("Pedido de ajuda", "Bicho perdido, documento achado, alguém precisando de uma mão: aqui tem espaço pra isso."),
+    ("Festa de comunidade", "Festa da igreja, bailão, torneio no campo do bairro. Manda a data que a gente divulga!"),
+    ("Pelznickel", "Em dezembro ele sai do mato. E a gente conta tudo sobre a tradição mais guabirubense que existe."),
+    ("História antiga", "Foto da época do teu avô? Lembrança de como era o centro? Guabiruba tem muita história pra contar."),
+]
+
+
+def pagina_sobre(meta, corpo_html):
+    import json as _j
+    falas = _j.dumps([f for _, f in SOBRE_FALAS], ensure_ascii=False)
+    botoes = "".join(f'<button type="button" data-i="{i}" aria-pressed="false">{html.escape(r)}</button>' for i, (r, _) in enumerate(SOBRE_FALAS))
+    grupo = f'<a class="btn btn-zap" href="{GRUPO_WHATSAPP}" target="_blank" rel="noopener">Entrar no grupo</a>' if GRUPO_WHATSAPP else ""
+    return f"""<main>
+<section class="sobre-topo">
+  <div class="wrap">
+    <div>
+      <p class="trilha" style="color:#dfe8fb"><a href="/" style="color:#fff">Início</a> › Sobre</p>
+      <span class="chapeu">Família Mil Grau</span>
+      <h1>{html.escape(meta['titulo'])}</h1>
+      <p class="dica">Toque no dragão da Guaba. Ou escolha um assunto aqui embaixo.</p>
+    </div>
+    <div class="palco-s" id="palco-s">
+      <div class="balao" id="balao" aria-live="polite">Oi! Eu sou o dragão da Guaba. Me toca!</div>
+      <div class="chao"></div>
+      <button class="dragao-s" id="dragao-s" type="button" aria-label="Fazer o dragão da Guaba falar">
+        <img class="corpo" src="/assets/dragao-corpo.webp" srcset="/assets/dragao-corpo-360.webp 360w, /assets/dragao-corpo.webp 535w" sizes="320px" alt="" width="535" height="640">
+        <img class="fogo" src="/assets/dragao-fogo.webp" srcset="/assets/dragao-fogo-360.webp 360w, /assets/dragao-fogo.webp 535w" sizes="320px" alt="" width="535" height="640" loading="lazy">
+      </button>
+      <audio id="som-s" src="/assets/som-dragao-2.mp3" preload="none"></audio>
+    </div>
+  </div>
+</section>
+<section class="sobre-corpo">
+  <div class="wrap estreito">
+    <div class="corpo">
+{corpo_html}
+    </div>
+    <div class="assuntos" id="assuntos" aria-label="Assuntos">{botoes}</div>
+    <div class="manda">
+      <b>Manda pra gente</b>
+      <span>Foto, vídeo, informação ou história. A identidade de quem envia é preservada, salvo autorização.</span>
+      <div class="botoes">
+        <a class="btn btn-vermelho" href="https://wa.me/5547988558980?text={quote_txt('Olá! Gostaria de enviar um conteúdo para a Guabiruba Mil Grau:')}" target="_blank" rel="noopener" data-evento="clique_enviar_conteudo">Enviar pelo WhatsApp</a>
+        {grupo}
+        <a class="btn" href="https://www.instagram.com/guabamilgrau/" target="_blank" rel="noopener">Seguir no Instagram</a>
+      </div>
+    </div>
+    <p class="atualizada">Veja também a nossa <a href="/politica-editorial/">política editorial</a> e a <a href="/privacidade/">política de privacidade</a>.</p>
+  </div>
+</section>
+</main>
+<script>
+(function(){{
+  var falas={falas}, dg=document.getElementById("dragao-s"), palco=document.getElementById("palco-s"), balao=document.getElementById("balao"), som=document.getElementById("som-s"), k=-1;
+  var reduz=matchMedia("(prefers-reduced-motion: reduce)").matches, bts=[].slice.call(document.querySelectorAll("#assuntos button"));
+  function fala(i, fogo){{
+    balao.classList.add("some");
+    setTimeout(function(){{balao.textContent=falas[i];balao.classList.remove("some")}},160);
+    bts.forEach(function(b){{b.setAttribute("aria-pressed", String(+b.getAttribute("data-i")===i))}});
+    if(!fogo)return;
+    dg.classList.remove("cuspindo");void dg.offsetWidth;dg.classList.add("cuspindo");
+    try{{som.currentTime=0;var p=som.play();if(p&&p.catch)p.catch(function(){{}})}}catch(e){{}}
+    clearTimeout(dg._t);dg._t=setTimeout(function(){{dg.classList.remove("cuspindo")}},1200);
+    if(reduz)return;
+    for(var n=0;n<12;n++){{var f=document.createElement("span");f.className="faisca";f.style.left=(20+Math.random()*20)+"%";f.style.top=(60+Math.random()*14)+"%";f.style.setProperty("--x",(-40-Math.random()*110)+"px");f.style.setProperty("--y",(-30+Math.random()*80)+"px");f.style.background=Math.random()>.5?"#FFD600":"#FE2A2A";palco.appendChild(f);setTimeout(f.remove.bind(f),950)}}
+  }}
+  dg.addEventListener("click",function(){{k=(k+1)%falas.length;fala(k,true)}});
+  bts.forEach(function(b){{b.addEventListener("click",function(){{k=+b.getAttribute("data-i");fala(k,true);palco.scrollIntoView({{behavior:reduz?"auto":"smooth",block:"center"}})}})}});
+  if(!reduz){{palco.addEventListener("pointermove",function(e){{var r=palco.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;dg.style.transform="rotateY("+(x*18)+"deg) rotateX("+(-y*12)+"deg)"}});palco.addEventListener("pointerleave",function(){{dg.style.transform=""}})}}
+}})();
+</script>
+"""
 
 
 def paginas_fixas():
