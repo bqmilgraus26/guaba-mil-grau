@@ -174,6 +174,11 @@ ICONE_SOL = '<svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentCol
 ICONE_LUA = '<svg class="lua" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>'
 
 
+GTM_ID = "GTM-KC8LBFZ4"  # Google Tag Manager (Analytics configurado dentro do GTM)
+GTM_HEAD = "<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KC8LBFZ4');</script>\n<!-- End Google Tag Manager -->\n"
+GTM_BODY = '<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KC8LBFZ4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n<!-- End Google Tag Manager (noscript) -->\n'
+
+
 def head(titulo, descricao, url, imagem, extra="", tipo="article"):
     t, d = html.escape(titulo), html.escape(descricao)
     return f"""<!doctype html>
@@ -181,7 +186,7 @@ def head(titulo, descricao, url, imagem, extra="", tipo="article"):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{t}</title>
+{GTM_HEAD}<title>{t}</title>
 <meta name="description" content="{d}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{tipo}">
@@ -199,7 +204,7 @@ def head(titulo, descricao, url, imagem, extra="", tipo="article"):
 <script>try{{var t=localStorage.getItem("guaba-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
 {extra}</head>
 <body>
-"""
+{GTM_BODY}"""
 
 
 def menu(ativo="noticias"):
