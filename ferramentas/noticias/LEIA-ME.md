@@ -73,3 +73,9 @@ A atualização diária das 8h17 (`/mnt/project-files/guaba/site/ATUALIZACAO-DIA
 ## Template manual dos Stories
 
 `template-stories.src.html` + `montar_template.py` geram um HTML offline (fontes, logo e foto embutidos) para o Jean montar o Stories na mão: escolhe a foto, digita editoria, título (com *destaque*), linha fina e o modo do link (escrito, espaço para a figurinha de link do app, ou sem link) e baixa o PNG 1080x1920 ou só a moldura transparente. Cópia pronta em `/mnt/project-files/guaba/noticias/template-stories/`.
+
+## Painel do Jean (/admin/)
+
+`https://guabirubamilgrau.com.br/admin/` (pedido do Jean em 04/12). Ele entra com uma chave fine-grained do GitHub (conta bqmilgraus26, só o repositório, Contents: Read and write), que fica salva no aparelho dele. O painel lista as matérias, cria, edita, tira do ar (`publicar: não`), exclui (apaga o `.md`), troca a foto (sobe em `fotos/`), escolhe do banco e recorta a capa (`foto_recorte: x y largura altura`, em % da foto; vale também para a arte dos Stories).
+
+O painel só grava o `.md` e a foto, num commit que começa com "Painel:". O GitHub Actions `.github/workflows/gerar-site.yml` roda `gerar.py`, faz a arte das matérias alteradas, publica e manda as matérias novas para o Telegram (2 a 4 minutos). Commits do Claude não começam com "Painel:" e não disparam esse fluxo. Antes de mexer numa matéria, dê `git pull`: o Jean pode ter editado pelo painel.

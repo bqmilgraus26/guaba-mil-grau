@@ -17,7 +17,7 @@ Lê ferramentas/noticias/materias/*.md e escreve:
 
 Formato de cada matéria: veja ferramentas/noticias/LEIA-ME.md.
 """
-import html, json, os, re, sys
+import html, json, os, re, shutil, sys
 from datetime import datetime
 from pathlib import Path
 from PIL import Image, ImageOps
@@ -156,11 +156,32 @@ def foco(m):
         return (0.5, 0.5)
 
 
-def gerar_imagens(m, pasta):
+def recorte(m):
+    """foto_recorte: x y largura altura, em % da foto original (vem do painel /admin/)."""
+    try:
+        v = [float(x) for x in m.get("foto_recorte", "").split()]
+        return v if len(v) == 4 and v[2] > 0 and v[3] > 0 else None
+    except ValueError:
+        return None
+
+
+def abrir_foto(m):
     origem = foto_origem(m)
     if not origem.exists():
         sys.exit(f"Foto não encontrada: {origem}")
     img = ImageOps.exif_transpose(Image.open(origem)).convert("RGB")
+    r = recorte(m)
+    if r:
+        W, H = img.size
+        x, y, w, h = r
+        img = img.crop((round(W * x / 100), round(H * y / 100), round(W * (x + w) / 100), round(H * (y + h) / 100)))
+    return img
+
+
+def gerar_imagens(m, pasta):
+    img = abrir_foto(m)
+    if recorte(m):
+        m = dict(m, foto_foco="50 50")
     cortar(img, 1600, 900, foco(m)).save(pasta / "capa.jpg", quality=82, optimize=True, progressive=True)
     cortar(img, 1200, 630, foco(m)).save(pasta / "og.jpg", quality=82, optimize=True)
     cortar(img, 640, 360, foco(m)).save(pasta / "mini.jpg", quality=78, optimize=True)
@@ -404,6 +425,23 @@ def sitemap(ms):
 """
 
 
+def limpar(materias, publicadas):
+    """Apaga o que sobrou de matérias excluídas (pasta da matéria, link curto e dados da arte)."""
+    slugs = {m["slug"] for m in materias}
+    for pasta in (RAIZ / "noticias").iterdir():
+        if pasta.is_dir() and pasta.name not in slugs and (pasta / "index.html").exists():
+            shutil.rmtree(pasta)
+            print("Removida:", pasta.name)
+    ids = {str(m["id"]) for m in publicadas}
+    for pasta in (RAIZ / "n").iterdir():
+        if pasta.is_dir() and pasta.name.isdigit() and pasta.name not in ids:
+            shutil.rmtree(pasta)
+    for arq in (AQUI / "arte").glob("*"):
+        base = arq.name.removesuffix(".json").removesuffix("-foto.jpg")
+        if base not in slugs:
+            arq.unlink()
+
+
 def main():
     materias = [ler_materia(p) for p in sorted((AQUI / "materias").glob("*.md"))]
     ids = [m["id"] for m in materias]
@@ -426,10 +464,16 @@ def main():
     arte = AQUI / "arte"
     arte.mkdir(exist_ok=True)
     for m in materias:
+        foto_arte = foto_origem(m)
+        if recorte(m):  # a arte dos Stories usa a mesma foto recortada da capa
+            foto_arte = arte / f"{m['slug']}-foto.jpg"
+            abrir_foto(m).save(foto_arte, quality=90)
+        else:
+            (arte / f"{m['slug']}-foto.jpg").unlink(missing_ok=True)
         (arte / f"{m['slug']}.json").write_text(json.dumps({
             "id": m["id"], "slug": m["slug"], "chapeu": m["chapeu"],
             "titulo": m.get("titulo_arte") or m["titulo"], "linha_fina": m.get("linha_fina_arte") or m["linha_fina"],
-            "foto": str(foto_origem(m).relative_to(RAIZ)), "foco": m.get("foto_foco", "50 50"), "layout": m.get("foto_layout", ""),
+            "foto": str(foto_arte.relative_to(RAIZ)), "foco": "50 50" if recorte(m) else m.get("foto_foco", "50 50"), "layout": m.get("foto_layout", ""),
             "link": f"guabirubamilgrau.com.br/n/{m['id']}",
         }, ensure_ascii=False, indent=1), encoding="utf-8")
     lista = [{
@@ -441,6 +485,7 @@ def main():
     (base / "lista.json").write_text(json.dumps(lista, ensure_ascii=False, indent=1), encoding="utf-8")
     (RAIZ / "sitemap.xml").write_text(sitemap(publicadas), encoding="utf-8")
     (RAIZ / "404.html").write_text(pagina_404(publicadas), encoding="utf-8")
+    limpar(materias, publicadas)
     print(f"{len(publicadas)} notícia(s) publicada(s), {len(materias) - len(publicadas)} rascunho(s).")
     for m in publicadas[:5]:
         print(f"  /n/{m['id']}  →  /noticias/{m['slug']}/")

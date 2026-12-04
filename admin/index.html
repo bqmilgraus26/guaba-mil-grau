@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel Guaba</title>
+<link rel="icon" href="/assets/favicon-44.png">
+<link rel="stylesheet" href="/admin/vendor/cropper.min.css">
+<style>
+@font-face{font-family:M;font-weight:500;src:url(/assets/fonts/montserrat-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:M;font-weight:700;src:url(/assets/fonts/montserrat-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:M;font-weight:900;src:url(/assets/fonts/montserrat-latin-900-normal.woff2) format("woff2")}
+:root{--vermelho:#FE2A2A;--amarelo:#FFD600;--azul:#1F5FC8;--bg:#FFF6E6;--card:#fff;--fg:#111;--suave:#5b5543;--linha:#dccfb1;--ok:#2e7d32;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14130e;--card:#23211a;--fg:#f4ecd8;--suave:#bdb39b;--linha:#3a3628;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14130e;--card:#23211a;--fg:#f4ecd8;--suave:#bdb39b;--linha:#3a3628;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 16px/1.5 M,Arial,sans-serif}
+header{position:sticky;top:0;z-index:20;background:var(--vermelho);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px}
+header img{height:34px;width:auto}
+header b{font-weight:900;font-size:1.05rem}
+header .esp{flex:1}
+header button{background:rgba(0,0,0,.18);border:0;color:#fff;border-radius:999px;padding:6px 12px;font:700 .85rem M,Arial}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-weight:900;font-size:1.5rem;margin:8px 0 14px;line-height:1.15}
+h2{font-weight:900;font-size:1.1rem;margin:22px 0 8px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:14px}
+.lista{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;cursor:pointer}
+.item img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--linha)}
+.item b{display:block;font-weight:900;line-height:1.2}
+.item small{color:var(--suave)}
+.chip{display:inline-block;font:900 .68rem M;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:999px;background:var(--amarelo);color:#111;margin-right:6px}
+.chip.rasc{background:var(--linha);color:var(--fg)}
+label{display:block;font-weight:700;margin:14px 0 4px}
+label small{font-weight:500;color:var(--suave)}
+input[type=text],input[type=password],input[type=datetime-local],textarea,select{width:100%;font:500 16px/1.45 M,Arial;padding:10px 12px;border:1px solid var(--linha);border-radius:10px;background:var(--card);color:var(--fg)}
+textarea{min-height:90px;resize:vertical}
+textarea.corpo{min-height:380px;font-size:15px}
+.botoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{border:0;border-radius:999px;padding:11px 18px;font:900 .9rem M,Arial;cursor:pointer;background:var(--fg);color:var(--bg)}
+.btn.prim{background:var(--vermelho);color:#fff}
+.btn.sec{background:transparent;color:var(--fg);border:2px solid var(--fg)}
+.btn.perigo{background:transparent;color:var(--vermelho);border:2px solid var(--vermelho)}
+.btn[disabled]{opacity:.5;cursor:wait}
+.foto{position:relative;border-radius:12px;overflow:hidden;background:#000}
+.foto img{display:block;width:100%;max-height:420px;object-fit:contain}
+.capa-prev{width:100%;aspect-ratio:16/9;border-radius:12px;background:#222 center/cover no-repeat;margin-top:8px}
+.aviso{padding:12px 14px;border-radius:12px;margin:12px 0;font-weight:700}
+.aviso.ok{background:#e3f4e4;color:#1b5e20}
+.aviso.erro{background:#fde4e4;color:#8a1010}
+.aviso.info{background:#e6efff;color:#173c86}
+.check{display:flex;gap:10px;align-items:center;font-weight:700;margin-top:14px}
+.check input{width:22px;height:22px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:16px}
+.modal.aberto{display:flex}
+.modal .card{max-width:900px;width:100%}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.grade button{border:2px solid transparent;border-radius:10px;padding:0;background:none;text-align:left;cursor:pointer;color:var(--fg)}
+.grade button:hover{border-color:var(--vermelho)}
+.grade img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.grade span{display:block;font-size:.75rem;padding:2px 4px;line-height:1.25}
+.recorte-area{max-height:65vh}
+.recorte-area img{max-width:100%;display:block}
+.ajuda{font-size:.85rem;color:var(--suave)}
+.oculto{display:none!important}
+a{color:var(--azul)}
+@media (prefers-color-scheme:dark){a{color:#73C4E9}}
+</style>
+</head>
+<body>
+<header>
+  <img src="/assets/logotipo-44.webp" alt="">
+  <b>Painel</b>
+  <span class="esp"></span>
+  <button id="btnSair" class="oculto">Sair</button>
+</header>
+<main id="app"></main>
+
+<div class="modal" id="modalBanco"><div class="card">
+  <div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;flex:1">Escolher foto</h2><button class="btn sec" data-fechar>Fechar</button></div>
+  <div id="bancoConteudo" style="margin-top:12px">Carregando...</div>
+</div></div>
+
+<div class="modal" id="modalRecorte"><div class="card">
+  <h2 style="margin-top:0">Recortar a capa</h2>
+  <p class="ajuda">Arraste e ajuste o quadro. A capa fica sempre no formato da página (16:9). O mesmo recorte vai para a arte dos Stories.</p>
+  <div class="recorte-area"><img id="imgRecorte" alt=""></div>
+  <div class="botoes"><button class="btn prim" id="aplicarRecorte">Usar este recorte</button><button class="btn sec" id="semRecorte">Sem recorte</button><button class="btn sec" data-fechar>Cancelar</button></div>
+</div></div>
+
+<script src="/admin/vendor/cropper.min.js"></script>
+<script>
+// Painel da Guabiruba Mil Grau: edita as matérias direto no GitHub (repositório do site).
+// O painel grava só o texto (ferramentas/noticias/materias/*.md) e as fotos; o GitHub Actions
+// (.github/workflows/gerar-site.yml) gera as páginas e publica em 2 a 4 minutos.
+const REPO = "bqmilgraus26/guaba-mil-grau", API = "https://api.github.com/repos/" + REPO;
+const RAW = "https://raw.githubusercontent.com/" + REPO + "/main/";
+const DIR = "ferramentas/noticias/";
+const ORDEM = ["id","slug","data","atualizado","chapeu","titulo","titulo_arte","linha_fina_arte","linha_fina","foto","foto_foco","foto_recorte","foto_layout","foto_legenda","foto_alt","foto_credito","publicar","resumo","fontes"];
+const LISTAS = ["resumo","fontes"];
+const CHAPEUS = ["Serviço","Cidade","Política","Esporte","Agenda","Trânsito","Saúde","Educação","Segurança","Cultura","Tempo"];
+const $ = (s, el = document) => el.querySelector(s);
+const app = $("#app");
+let token = ""; try { token = localStorage.getItem("guaba_token") || ""; } catch (e) {}
+let materias = [], atual = null, novaFoto = null, cropper = null;
+
+// ---------- utilidades ----------
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const b64 = (txt) => { const by = new TextEncoder().encode(txt); let s = ""; for (let i = 0; i < by.length; i += 8192) s += String.fromCharCode(...by.subarray(i, i + 8192)); return btoa(s); };
+const deB64 = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, "")), (c) => c.charCodeAt(0)));
+const semAcento = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "");
+const fazSlug = (t) => semAcento(t.replace(/\*/g, "")).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70).replace(/-+$/, "");
+const agoraISO = () => { const d = new Date(Date.now() - 3 * 3600e3); return d.toISOString().slice(0, 16); };
+function aviso(tipo, msg) { const a = $("#aviso"); if (a) { a.className = "aviso " + tipo; a.innerHTML = msg; a.scrollIntoView({ block: "nearest", behavior: "smooth" }); } }
+
+async function gh(caminho, op = {}) {
+  const r = await fetch(API + caminho, { ...op, headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "Content-Type": "application/json", ...(op.headers || {}) } });
+  if (!r.ok) { const t = await r.text(); const e = new Error(r.status + " " + t.slice(0, 200)); e.status = r.status; throw e; }
+  return r.status === 204 ? null : r.json();
+}
+
+// grava vários arquivos num commit só (Git Data API)
+async function gravar(arquivos, mensagem) {
+  for (let tentativa = 0; tentativa < 3; tentativa++) {
+    const ref = await gh("/git/ref/heads/main");
+    const base = await gh("/git/commits/" + ref.object.sha);
+    const arvore = [];
+    for (const a of arquivos) {
+      if (a.apagar) { arvore.push({ path: a.path, mode: "100644", type: "blob", sha: null }); continue; }
+      const blob = await gh("/git/blobs", { method: "POST", body: JSON.stringify({ content: a.b64, encoding: "base64" }) });
+      arvore.push({ path: a.path, mode: "100644", type: "blob", sha: blob.sha });
+    }
+    const tree = await gh("/git/trees", { method: "POST", body: JSON.stringify({ base_tree: base.tree.sha, tree: arvore }) });
+    const commit = await gh("/git/commits", { method: "POST", body: JSON.stringify({ message: "Painel: " + mensagem, tree: tree.sha, parents: [ref.object.sha] }) });
+    try { await gh("/git/refs/heads/main", { method: "PATCH", body: JSON.stringify({ sha: commit.sha }) }); return; }
+    catch (e) { if (e.status !== 422) throw e; }
+  }
+  throw new Error("O site mudou enquanto você salvava. Tente de novo.");
+}
+
+// ---------- matéria: ler e escrever o cabeçalho ----------
+function ler(txt, caminho, sha) {
+  const m = txt.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const meta = {}, ordem = []; let chave = null;
+  if (m) for (const linha of m[1].split("\n")) {
+    if (!linha.trim()) continue;
+    if (linha.startsWith("- ") && chave) { if (!Array.isArray(meta[chave])) meta[chave] = []; meta[chave].push(linha.slice(2).trim()); continue; }
+    const i = linha.indexOf(":"); chave = linha.slice(0, i).trim(); meta[chave] = linha.slice(i + 1).trim(); ordem.push(chave);
+  }
+  for (const l of LISTAS) if (!Array.isArray(meta[l])) meta[l] = meta[l] ? [meta[l]] : [];
+  return { meta, ordem, corpo: m ? m[2].trim() : txt, caminho, sha };
+}
+function escrever(mt) {
+  const chaves = [...mt.ordem.filter((k) => k in mt.meta), ...ORDEM.filter((k) => !mt.ordem.includes(k) && k in mt.meta)];
+  const linhas = [];
+  for (const k of chaves) {
+    const v = mt.meta[k];
+    if (Array.isArray(v)) { if (v.length) { linhas.push(k + ":"); v.forEach((x) => linhas.push("- " + x)); } }
+    else if (v !== "" && v != null) linhas.push(k + ": " + String(v).replace(/\n/g, " "));
+  }
+  return "---\n" + linhas.join("\n") + "\n---\n" + mt.corpo.trim() + "\n";
+}
+
+// ---------- telas ----------
+function telaLogin(erro) {
+  $("#btnSair").classList.add("oculto");
+  app.innerHTML = `<h1>Entrar no painel</h1>
+  <div class="card">
+    <p>O painel grava as mudanças direto no GitHub do site. Para entrar, cole uma <b>chave de acesso</b> da sua conta GitHub <b>bqmilgraus26</b>. Ela fica salva só neste aparelho.</p>
+    <label>Chave de acesso <small>(começa com github_pat_)</small></label>
+    <input type="password" id="tk" autocomplete="off" placeholder="github_pat_...">
+    <div class="botoes"><button class="btn prim" id="entrar">Entrar</button></div>
+    ${erro ? `<div class="aviso erro">${esc(erro)}</div>` : ""}
+    <h2>Como criar a chave (uma vez só)</h2>
+    <ol class="ajuda">
+      <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> logado na conta <b>bqmilgraus26</b>.</li>
+      <li>Em <b>Token name</b> escreva <i>Painel Guaba</i>. Em <b>Expiration</b> escolha <i>No expiration</i> (ou 1 ano).</li>
+      <li>Em <b>Repository access</b> marque <i>Only select repositories</i> e escolha <b>guaba-mil-grau</b>.</li>
+      <li>Em <b>Permissions</b>, procure <b>Contents</b> e mude para <i>Read and write</i>.</li>
+      <li>Toque em <b>Generate token</b>, copie o código e cole aqui.</li>
+    </ol>
+  </div>`;
+  $("#entrar").onclick = async () => {
+    token = $("#tk").value.trim();
+    try { const r = await gh(""); if (!r.permissions || !r.permissions.push) throw new Error("Essa chave não tem permissão para gravar no site (Contents: Read and write)."); }
+    catch (e) { token = ""; return telaLogin(e.status === 401 ? "Chave inválida." : e.message); }
+    try { localStorage.setItem("guaba_token", token); } catch (e) {}
+    telaLista();
+  };
+}
+
+async function carregar() {
+  const arqs = (await gh("/contents/" + DIR + "materias?ref=main&t=" + Date.now())).filter((a) => a.name.endsWith(".md"));
+  materias = await Promise.all(arqs.map(async (a) => { const c = await gh("/contents/" + a.path + "?ref=main"); return ler(deB64(c.content), a.path, c.sha); }));
+  materias.sort((a, b) => String(b.meta.data).localeCompare(String(a.meta.data)));
+}
+
+async function telaLista(msg) {
+  $("#btnSair").classList.remove("oculto");
+  app.innerHTML = `<h1>Matérias</h1><div id="aviso"></div><div class="botoes" style="margin:0 0 14px"><button class="btn prim" id="nova">+ Nova matéria</button><a class="btn sec" style="text-decoration:none" href="https://github.com/${REPO}/actions" target="_blank" rel="noopener">Ver publicação</a></div><div class="lista" id="lista">Carregando...</div>`;
+  if (msg) aviso("ok", msg);
+  $("#nova").onclick = () => telaEditar(null);
+  try { await carregar(); } catch (e) { if (e.status === 401) return telaLogin("A chave expirou ou foi apagada. Crie outra."); $("#lista").textContent = "Erro ao carregar: " + e.message; return; }
+  $("#lista").innerHTML = materias.map((mt, i) => {
+    const m = mt.meta, rasc = /^n[aã]o$|^false$/i.test(m.publicar || "");
+    return `<div class="card item" data-i="${i}"><img src="/noticias/${esc(m.slug)}/mini.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+      <div><span class="chip ${rasc ? "rasc" : ""}">${rasc ? "Rascunho" : "No ar"}</span><small>/n/${esc(m.id)} · ${esc((m.data || "").slice(8, 10) + "/" + (m.data || "").slice(5, 7))} · ${esc(m.chapeu)}</small><b>${esc((m.titulo || "").replace(/\*/g, ""))}</b></div></div>`;
+  }).join("") || "<p>Nenhuma matéria ainda.</p>";
+  app.querySelectorAll(".item").forEach((el) => (el.onclick = () => telaEditar(materias[+el.dataset.i])));
+}
+
+function telaEditar(mt) {
+  const nova = !mt;
+  if (nova) {
+    const prox = Math.max(0, ...materias.map((x) => +x.meta.id || 0)) + 1;
+    mt = { meta: { id: String(prox), slug: "", data: "", chapeu: "Cidade", titulo: "", titulo_arte: "", linha_fina_arte: "", linha_fina: "", foto: "", foto_legenda: "", foto_credito: "", resumo: [], fontes: [] }, ordem: [], corpo: "", caminho: null, sha: null };
+  }
+  atual = JSON.parse(JSON.stringify(mt)); novaFoto = null;
+  const m = atual.meta, rasc = /^n[aã]o$|^false$/i.test(m.publicar || "");
+  const dataLocal = m.data ? m.data.slice(0, 16) : agoraISO();
+  app.innerHTML = `<div class="botoes" style="margin:0"><button class="btn sec" id="voltar">← Matérias</button>${!nova && !rasc ? `<a class="btn sec" style="text-decoration:none" href="/n/${esc(m.id)}" target="_blank" rel="noopener">Ver no site</a>` : ""}</div>
+  <h1>${nova ? "Nova matéria" : "Editar matéria"}</h1><div id="aviso"></div>
+  <div class="card">
+    <label>Título <small>— coloque *asteriscos* na parte que fica em destaque</small></label><input type="text" id="f_titulo" value="${esc(m.titulo)}">
+    <label>Linha fina <small>— o subtítulo, 1 ou 2 frases</small></label><textarea id="f_linha_fina">${esc(m.linha_fina)}</textarea>
+    <label>Editoria</label><select id="f_chapeu">${[...new Set([m.chapeu, ...CHAPEUS])].filter(Boolean).map((c) => `<option ${c === m.chapeu ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+    <label>Data e hora</label><input type="datetime-local" id="f_data" value="${esc(dataLocal)}">
+    <label class="check"><input type="checkbox" id="f_publicar" ${rasc ? "" : "checked"}> Publicada no site <small>(desmarque para tirar do ar sem apagar)</small></label>
+  </div>
+  <h2>Foto e capa</h2>
+  <div class="card">
+    <div class="capa-prev" id="capaPrev"></div>
+    <p class="ajuda" id="fotoInfo"></p>
+    <div class="botoes">
+      <label class="btn sec" style="margin:0">Trocar foto<input type="file" id="arquivo" accept="image/*" hidden></label>
+      <button class="btn sec" id="banco">Escolher do banco</button>
+      <button class="btn sec" id="recortar">Recortar capa</button>
+    </div>
+    <label>Legenda da foto</label><input type="text" id="f_foto_legenda" value="${esc(m.foto_legenda)}">
+    <label>Crédito <small>— ex.: Foto: Divulgação, Imagem ilustrativa</small></label><input type="text" id="f_foto_credito" value="${esc(m.foto_credito)}">
+  </div>
+  <h2>Texto</h2>
+  <div class="card">
+    <label>Em resumo <small>— um ponto por linha; **negrito** com dois asteriscos</small></label><textarea id="f_resumo">${esc(m.resumo.join("\n"))}</textarea>
+    <label>Matéria <small>— parágrafos separados por linha em branco; ## para intertítulo; - para lista</small></label><textarea class="corpo" id="f_corpo">${esc(atual.corpo)}</textarea>
+    <label>Fontes <small>— uma por linha: Nome | link</small></label><textarea id="f_fontes">${esc(m.fontes.join("\n"))}</textarea>
+  </div>
+  <h2>Arte dos Stories</h2>
+  <div class="card">
+    <label>Título da arte <small>— curto, até ~45 letras, com *destaque*</small></label><input type="text" id="f_titulo_arte" value="${esc(m.titulo_arte)}">
+    <label>Frase da arte <small>— até ~110 letras</small></label><input type="text" id="f_linha_fina_arte" value="${esc(m.linha_fina_arte)}">
+  </div>
+  <div class="botoes" style="margin:18px 0 40px">
+    <button class="btn prim" id="salvar">Salvar e publicar</button>
+    ${nova ? "" : `<button class="btn perigo" id="excluir">Excluir matéria</button>`}
+  </div>`;
+  $("#voltar").onclick = () => telaLista();
+  $("#arquivo").onchange = (e) => escolherArquivo(e.target.files[0]);
+  $("#banco").onclick = abrirBanco;
+  $("#recortar").onclick = abrirRecorte;
+  $("#salvar").onclick = salvar;
+  if (!nova) $("#excluir").onclick = excluir;
+  mostrarFoto();
+}
+
+function urlFoto() {
+  if (novaFoto) return novaFoto.url;
+  return atual.meta.foto ? RAW + DIR + atual.meta.foto : "";
+}
+function mostrarFoto() {
+  const u = urlFoto(), prev = $("#capaPrev"), r = (atual.meta.foto_recorte || "").split(" ").map(Number);
+  $("#fotoInfo").textContent = u ? (atual.meta.foto_recorte ? "Capa recortada." : "Sem recorte: a capa usa o centro da foto.") : "Nenhuma foto escolhida.";
+  if (!u) { prev.style.backgroundImage = ""; return; }
+  const img = new Image(); img.crossOrigin = "anonymous";
+  img.onload = () => {
+    const c = document.createElement("canvas"); c.width = 800; c.height = 450; const g = c.getContext("2d");
+    let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+    if (r.length === 4 && r[2] > 0) { sx = sw * r[0] / 100; sy = sh * r[1] / 100; sw = sw * r[2] / 100; sh = sh * r[3] / 100; }
+    const k = Math.max(800 / sw, 450 / sh), w = 800 / k, h = 450 / k;
+    g.drawImage(img, sx + (sw - w) / 2, sy + (sh - h) / 2, w, h, 0, 0, 800, 450);
+    try { prev.style.backgroundImage = `url(${c.toDataURL("image/jpeg", .8)})`; } catch (e) { prev.style.backgroundImage = `url(${u})`; }
+  };
+  img.src = u;
+}
+
+function escolherArquivo(f) {
+  if (!f) return;
+  const img = new Image();
+  img.onload = () => {
+    const k = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    const url = c.toDataURL("image/jpeg", .88);
+    novaFoto = { url, b64: url.split(",")[1] };
+    atual.meta.foto_recorte = ""; atual.meta.foto_foco = ""; atual.meta.foto_layout = "";
+    mostrarFoto(); abrirRecorte();
+  };
+  img.src = URL.createObjectURL(f);
+}
+
+async function abrirBanco() {
+  const modal = $("#modalBanco"); modal.classList.add("aberto");
+  const cont = $("#bancoConteudo");
+  try {
+    const banco = await (await fetch(RAW + DIR + "fotos/banco/banco.json?t=" + Date.now())).json();
+    const outras = (await gh("/contents/" + DIR + "fotos?ref=main")).filter((a) => /\.(jpe?g|png|webp)$/i.test(a.name));
+    const nomes = { agua: "Água", energia: "Energia", granizo: "Granizo", seguranca: "Segurança", tempestade: "Tempestade" };
+    let h = `<h2>Fotos do site</h2><div class="grade">` + outras.map((a) => `<button data-foto="fotos/${esc(a.name)}"><img src="${RAW + DIR}fotos/${esc(a.name)}" loading="lazy" alt=""><span>${esc(a.name)}</span></button>`).join("") + "</div>";
+    for (const t of Object.keys(nomes)) {
+      const fs = banco.filter((b) => b.tema === t); if (!fs.length) continue;
+      h += `<h2>${nomes[t]}</h2><div class="grade">` + fs.map((b) => `<button data-foto="${esc(b.arquivo)}" data-ilustr="${b.origem !== "foto" ? 1 : ""}" data-desc="${esc(b.descricao)}"><img src="${RAW + DIR + esc(b.arquivo)}" loading="lazy" alt=""><span>${esc(b.descricao)}</span></button>`).join("") + "</div>";
+    }
+    cont.innerHTML = h;
+    cont.querySelectorAll("[data-foto]").forEach((b) => (b.onclick = () => {
+      novaFoto = null; atual.meta.foto = b.dataset.foto; atual.meta.foto_recorte = ""; atual.meta.foto_foco = ""; atual.meta.foto_layout = "";
+      if (b.dataset.ilustr) $("#f_foto_credito").value = "Imagem ilustrativa";
+      if (b.dataset.desc && !$("#f_foto_legenda").value) $("#f_foto_legenda").value = b.dataset.desc;
+      modal.classList.remove("aberto"); mostrarFoto();
+    }));
+  } catch (e) { cont.textContent = "Erro ao carregar as fotos: " + e.message; }
+}
+
+function abrirRecorte() {
+  const u = urlFoto(); if (!u) return aviso("erro", "Escolha uma foto primeiro.");
+  $("#modalRecorte").classList.add("aberto");
+  const img = $("#imgRecorte");
+  if (cropper) { cropper.destroy(); cropper = null; }
+  img.crossOrigin = "anonymous";
+  img.onload = () => {
+    const r = (atual.meta.foto_recorte || "").split(" ").map(Number);
+    cropper = new Cropper(img, { aspectRatio: 16 / 9, viewMode: 1, autoCropArea: 1, checkCrossOrigin: false, background: false,
+      ready() { if (r.length === 4 && r[2] > 0) { const W = img.naturalWidth, H = img.naturalHeight; cropper.setData({ x: W * r[0] / 100, y: H * r[1] / 100, width: W * r[2] / 100, height: H * r[3] / 100 }); } } });
+  };
+  img.src = u;
+}
+$("#aplicarRecorte").onclick = () => {
+  const d = cropper.getData(true), img = $("#imgRecorte"), W = img.naturalWidth, H = img.naturalHeight, f = (v) => (+v).toFixed(2);
+  atual.meta.foto_recorte = [f(d.x / W * 100), f(d.y / H * 100), f(d.width / W * 100), f(d.height / H * 100)].join(" ");
+  atual.meta.foto_layout = "caixa";
+  $("#modalRecorte").classList.remove("aberto"); mostrarFoto();
+};
+$("#semRecorte").onclick = () => { atual.meta.foto_recorte = ""; $("#modalRecorte").classList.remove("aberto"); mostrarFoto(); };
+document.querySelectorAll("[data-fechar]").forEach((b) => (b.onclick = () => b.closest(".modal").classList.remove("aberto")));
+
+async function salvar() {
+  const m = atual.meta, v = (id) => $("#f_" + id).value.trim();
+  m.titulo = v("titulo"); m.linha_fina = v("linha_fina").replace(/\n+/g, " "); m.chapeu = v("chapeu");
+  m.foto_legenda = v("foto_legenda"); m.foto_credito = v("foto_credito");
+  m.titulo_arte = v("titulo_arte"); m.linha_fina_arte = v("linha_fina_arte");
+  m.resumo = v("resumo").split("\n").map((x) => x.replace(/^[-•]\s*/, "").trim()).filter(Boolean);
+  m.fontes = v("fontes").split("\n").map((x) => x.replace(/^[-•]\s*/, "").trim()).filter(Boolean);
+  const dl = v("data"); if (dl) m.data = dl.slice(0, 16) + ":00-03:00";
+  if ($("#f_publicar").checked) delete m.publicar; else m.publicar = "não";
+  atual.corpo = $("#f_corpo").value;
+  if (!m.titulo || !m.linha_fina) return aviso("erro", "Preencha pelo menos o título e a linha fina.");
+  if (!m.foto && !novaFoto) return aviso("erro", "Escolha uma foto.");
+  if (!atual.corpo.trim()) return aviso("erro", "Escreva o texto da matéria.");
+  if (!m.slug) {
+    m.slug = fazSlug(m.titulo);
+    if (materias.some((x) => x.meta.slug === m.slug)) m.slug += "-" + m.id;
+  }
+  const arquivos = [];
+  if (novaFoto) { const p = "fotos/" + m.slug + "-" + Date.now().toString(36) + ".jpg"; arquivos.push({ path: DIR + p, b64: novaFoto.b64 }); m.foto = p; }
+  const caminho = atual.caminho || DIR + "materias/" + m.data.slice(0, 10) + "-" + m.slug + ".md";
+  arquivos.push({ path: caminho, b64: b64(escrever(atual)) });
+  const btn = $("#salvar"); btn.disabled = true; btn.textContent = "Salvando...";
+  try {
+    await gravar(arquivos, (atual.caminho ? "edita " : "nova matéria ") + m.slug);
+    telaLista(`Salvo! A matéria ${atual.caminho ? "atualizada" : "nova"} aparece no site em uns 3 minutos.`);
+  } catch (e) { aviso("erro", "Não salvou: " + esc(e.message)); btn.disabled = false; btn.textContent = "Salvar e publicar"; }
+}
+
+async function excluir() {
+  const t = (atual.meta.titulo || "").replace(/\*/g, "");
+  if (!confirm(`Excluir de vez a matéria "${t}"? Ela sai do site e o link /n/${atual.meta.id} para de funcionar.`)) return;
+  try { await gravar([{ path: atual.caminho, apagar: true }], "exclui " + atual.meta.slug); telaLista("Matéria excluída. Ela some do site em uns 3 minutos."); }
+  catch (e) { aviso("erro", "Não excluiu: " + esc(e.message)); }
+}
+
+$("#btnSair").onclick = () => { try { localStorage.removeItem("guaba_token"); } catch (e) {} token = ""; telaLogin(); };
+token ? telaLista() : telaLogin();
+</script>
+</body>
+</html>
