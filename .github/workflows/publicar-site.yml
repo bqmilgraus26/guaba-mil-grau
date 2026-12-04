@@ -1,0 +1,44 @@
+# Publica o site no GitHub Pages SEM a pasta ferramentas/ (bastidores: regras, scripts, fotos originais).
+# Só funciona depois que, em Settings > Pages, "Source" estiver em "GitHub Actions"
+# e a variável PAGES_VIA_ACTIONS = true existir em Settings > Secrets and variables > Actions > Variables.
+# Enquanto isso não for feito, o site continua sendo publicado direto da branch main (como antes).
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Gerar site (painel)", "Matérias no Telegram"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    if: vars.PAGES_VIA_ACTIONS == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Montar o site sem os bastidores
+        run: |
+          mkdir _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'ferramentas' --exclude '_site' --exclude '.gitignore' ./ _site/
+          test -f _site/index.html && test -f _site/CNAME
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

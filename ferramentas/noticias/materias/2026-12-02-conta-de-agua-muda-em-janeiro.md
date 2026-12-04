@@ -5,6 +5,7 @@ data: 2026-12-02T20:30:00-03:00
 tags: Conta de água, Samae, Reforma Tributária, Serviços públicos
 chapeu: Serviço
 titulo: Conta de água de Guabiruba *muda em janeiro* com a Reforma Tributária
+titulo_seo: Conta de água de Guabiruba muda em janeiro
 titulo_arte: Sua conta de água *muda em janeiro*
 linha_fina_arte: PIS e Cofins saem da tarifa, a CBS vem separada na fatura e a taxa do lixo não muda.
 linha_fina: PIS e Cofins saem da tarifa, a nova CBS aparece separada na fatura e a taxa do lixo continua igual. Veja a tabela que passa a valer em 1º de janeiro.

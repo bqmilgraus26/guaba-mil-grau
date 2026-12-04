@@ -205,24 +205,38 @@ ICONE_SOL = '<svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentCol
 ICONE_LUA = '<svg class="lua" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>'
 
 
+# Link de convite do grupo de WhatsApp (https://chat.whatsapp.com/...). Vazio = o convite não aparece nas matérias.
+# Na home, o mesmo link vai em CONFIG.GRUPO_WHATSAPP (index.html).
+GRUPO_WHATSAPP = "https://chat.whatsapp.com/BGWITb777mz1Egghoya5Zi"
+
 GTM_ID = "GTM-KC8LBFZ4"  # Google Tag Manager (Analytics configurado dentro do GTM)
 GTM_HEAD = "<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KC8LBFZ4');</script>\n<!-- End Google Tag Manager -->\n"
 GTM_BODY = '<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KC8LBFZ4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n<!-- End Google Tag Manager (noscript) -->\n'
 
 
-def head(titulo, descricao, url, imagem, extra="", tipo="article", robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"):
+def resumir(texto, limite=155):
+    """Corta a descrição para o Google (até ~155 caracteres) sem quebrar palavra."""
+    texto = " ".join(texto.split())
+    if len(texto) <= limite:
+        return texto
+    return texto[:limite - 1].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
+
+
+def head(titulo, descricao, url, imagem, extra="", tipo="article", robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", titulo_social=None):
     t, d = html.escape(titulo), html.escape(descricao)
+    ts = html.escape(titulo_social or titulo)
+    dg = html.escape(resumir(descricao))
     return f"""<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {GTM_HEAD}<title>{t}</title>
-<meta name="description" content="{d}">
+<meta name="description" content="{dg}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{tipo}">
 <meta property="og:site_name" content="Guabiruba Mil Grau">
-<meta property="og:title" content="{t}">
+<meta property="og:title" content="{ts}">
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{url}">
 <meta name="robots" content="{robots}">
@@ -231,7 +245,7 @@ def head(titulo, descricao, url, imagem, extra="", tipo="article", robots="index
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{t}">
+<meta name="twitter:title" content="{ts}">
 <meta name="twitter:description" content="{d}">
 <meta name="twitter:image" content="{imagem}">
 <link rel="alternate" type="application/rss+xml" title="Notícias de Guabiruba" href="/noticias/feed.xml">
@@ -263,24 +277,35 @@ def menu(ativo="noticias"):
 """
 
 
-RODAPE = """<footer class="rodape">
+RODAPE_MODELO = """<footer class="rodape">
   <div class="wrap">
     <a href="/"><img class="selo" src="/assets/logotipo-44.webp" alt="Guabiruba Mil Grau" width="720" height="261" loading="lazy"></a>
     <div class="redes">
       <a href="/noticias/">Todas as notícias</a>
       <a href="https://www.instagram.com/guabamilgrau/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://wa.me/5547988558980?text=Oi%20Guaba%20Mil%20Grau!" target="_blank" rel="noopener">WhatsApp</a>
+      {grupo}
     </div>
+    <nav class="links-rodape" aria-label="Institucional">
+      <a href="/sobre/">Sobre</a>
+      <a href="/politica-editorial/">Política editorial</a>
+      <a href="/privacidade/">Privacidade</a>
+      <a href="/midia-kit.pdf" target="_blank" rel="noopener" data-evento="baixar_midia_kit">Mídia kit</a>
+    </nav>
     <p>Guabiruba Mil Grau é uma página independente de humor e notícia. Não é perfil oficial da Prefeitura de Guabiruba.</p>
     <span class="etiqueta">© 2026 · Guabiruba, SC</span>
   </div>
 </footer>
 <script>
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a,button");if(!a)return;var h=a.href||"",ev=a.getAttribute("data-evento");if(!ev){if(/chat\\.whatsapp\\.com/.test(h))ev="clique_grupo_whatsapp";else if(/wa\\.me\\/\\?text/.test(h)||a.id==="copiar")ev="compartilhar";else if(/wa\\.me\\/\\d/.test(h))ev=/erro na mat/i.test(decodeURIComponent(h))?"clique_avisar_erro":"clique_whatsapp";else if(/instagram\\.com|ig\\.me/.test(h))ev="clique_instagram"}if(ev){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:ev,link_url:h||location.href})}},true);
 document.getElementById("tema").addEventListener("click",function(){var r=document.documentElement,a=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=a==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("guaba-tema",n)}catch(e){}});
 </script>
 </body>
 </html>
 """
+
+
+RODAPE = RODAPE_MODELO.replace("{grupo}", f'<a href="{GRUPO_WHATSAPP}" target="_blank" rel="noopener">Grupo no WhatsApp</a>' if GRUPO_WHATSAPP else "")
 
 
 def cartao(m, destaque_=False):
@@ -350,8 +375,16 @@ def pagina_materia(m, outras):
   </div>
 </section>
 """
+    grupo = f'<a class="btn btn-zap" href="{GRUPO_WHATSAPP}" target="_blank" rel="noopener">Entrar no grupo do WhatsApp</a>' if GRUPO_WHATSAPP else ""
+    siga = f"""<aside class="siga">
+      <b>Receba as notícias de Guabiruba</b>
+      <p>{'Entre no grupo da Guaba no WhatsApp ou siga' if GRUPO_WHATSAPP else 'Siga'} a @guabamilgrau no Instagram para não perder nada.</p>
+      <div class="botoes">{grupo}<a class="btn" href="https://www.instagram.com/guabamilgrau/" target="_blank" rel="noopener">Seguir no Instagram</a></div>
+    </aside>"""
     robots = {"robots": "noindex"} if m.get("rascunho") else {}
-    return head(f"{titulo_txt} | Guabiruba Mil Grau", m["linha_fina"], url, f"{url}og.jpg", extra, **robots) + menu() + f"""<main>
+    # título para o Google: campo titulo_seo (até ~60 caracteres); sem ele, o título com a marca só se couber
+    titulo_google = m.get("titulo_seo") or (f"{titulo_txt} | Guabiruba Mil Grau" if len(titulo_txt) <= 42 else titulo_txt)
+    return head(titulo_google, m["linha_fina"], url, f"{url}og.jpg", extra, titulo_social=f"{titulo_txt} | Guabiruba Mil Grau", **robots) + menu() + f"""<main>
 <article class="materia">
   <div class="wrap estreito">
     <p class="trilha"><a href="/">Início</a> › <a href="/noticias/">Notícias</a> › <a href="/noticias/tag/{slugify(m['chapeu'])}/">{html.escape(m['chapeu'])}</a></p>
@@ -377,6 +410,7 @@ def pagina_materia(m, outras):
       <button class="btn" type="button" id="copiar" data-url="{url}">Copiar link</button>
       <span class="ok" id="copiado" hidden>Link copiado!</span>
     </div>
+    {siga}
   </div>
 </article>
 {mais}</main>
@@ -448,6 +482,152 @@ def pagina_404(ms):
 """ + RODAPE
 
 
+PAGINAS = AQUI / "paginas"  # páginas fixas em markdown (privacidade, política editorial...)
+
+
+def pagina_fixa(arq):
+    """Gera /<nome>/index.html a partir de ferramentas/noticias/paginas/<nome>.md (mesmo cabeçalho das matérias, só titulo e descricao)."""
+    txt = arq.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", txt, re.S)
+    meta = dict(l.split(":", 1) for l in m.group(1).splitlines() if ":" in l)
+    meta = {k.strip(): v.strip() for k, v in meta.items()}
+    url = f"{SITE}/{arq.stem}/"
+    robots = {"robots": "noindex"} if meta.get("publicar", "sim").lower() in ("nao", "não", "false") else {}
+    if meta.get("layout") == "sobre":
+        return head(f"{meta['titulo']} | Guabiruba Mil Grau", meta["descricao"], url, f"{SITE}/assets/og-home.jpg", SOBRE_CSS, tipo="website", **robots) + menu(ativo="") + pagina_sobre(meta, md(m.group(2).strip())) + RODAPE
+    return head(f"{meta['titulo']} | Guabiruba Mil Grau", meta["descricao"], url, f"{SITE}/assets/og-home.jpg", tipo="website", **robots) + menu(ativo="") + f"""<main>
+<article class="materia pagina-fixa">
+  <div class="wrap estreito">
+    <p class="trilha"><a href="/">Início</a> › {html.escape(meta['titulo'])}</p>
+    <h1>{html.escape(meta['titulo'])}</h1>
+    <div class="corpo">
+{md(m.group(2).strip())}
+    </div>
+    <p class="atualizada">Atualizada em {html.escape(meta.get('atualizada', ''))}.</p>
+  </div>
+</article>
+</main>
+""" + RODAPE
+
+
+SOBRE_CSS = """<style>
+.sobre-topo{background:linear-gradient(180deg,#1F5FC8 0%,#163f8a 100%);color:#fff;overflow:hidden;position:relative}
+.sobre-topo .wrap{display:grid;gap:1rem;padding-block:2rem 2.4rem;grid-template-columns:minmax(0,1fr);align-items:center}
+@media (min-width:820px){.sobre-topo .wrap{grid-template-columns:1.1fr .9fr}}
+.sobre-topo .chapeu{color:#FFD600}
+.sobre-topo h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.02;text-transform:uppercase;letter-spacing:-.015em;margin:.5rem 0 .8rem}
+.sobre-topo p.dica{font-weight:700;opacity:.92}
+.palco-s{position:relative;justify-self:center;width:min(70vw,320px);aspect-ratio:535/640;perspective:800px}
+.palco-s .chao{position:absolute;left:12%;right:12%;bottom:2%;height:8%;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(6px)}
+.dragao-s{position:absolute;inset:0;border:0;background:none;padding:0;cursor:pointer;transition:transform .25s ease-out;-webkit-tap-highlight-color:transparent}
+.dragao-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4));animation:flutua-s 4s ease-in-out infinite}
+.dragao-s .fogo{opacity:0}
+.dragao-s.cuspindo .fogo{opacity:1}.dragao-s.cuspindo .corpo{opacity:0}
+.dragao-s:focus-visible{outline:3px solid #FFD600;outline-offset:6px;border-radius:20px}
+@keyframes flutua-s{50%{transform:translateY(-10px)}}
+.balao{position:absolute;left:50%;top:-4%;transform:translate(-50%,-100%);width:max-content;max-width:min(78vw,300px);background:#fff;color:#111;font-weight:800;font-size:.95rem;line-height:1.3;padding:.7rem .9rem;border-radius:16px;box-shadow:0 6px 0 rgba(0,0,0,.25);text-align:center;transition:opacity .2s,transform .2s;z-index:3}
+.balao::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:#fff}
+.balao.some{opacity:0;transform:translate(-50%,-90%)}
+.palco-s{margin-top:4.2rem}
+.faisca{position:absolute;width:10px;height:10px;border-radius:50%;pointer-events:none;animation:faisca .9s ease-out forwards}
+@keyframes faisca{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.assuntos{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 .4rem}
+.assuntos button{font:800 .9rem/1 Montserrat,Arial,sans-serif;border:2px solid var(--fg);background:var(--card);color:var(--fg);padding:.6rem .9rem;border-radius:999px;cursor:pointer}
+.assuntos button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.sobre-corpo{padding-block:2rem 1rem}
+.sobre-corpo .corpo p{font-size:1.08rem}
+.manda{margin:1.4rem 0 2.6rem;padding:1.3rem;border-radius:18px;background:#FFD600;color:#111;display:grid;gap:.7rem}
+.manda b{font-weight:900;font-size:1.25rem;text-transform:uppercase}
+.manda .botoes{display:flex;flex-wrap:wrap;gap:.6rem}
+@media (prefers-reduced-motion:reduce){.dragao-s img{animation:none}}
+</style>
+"""
+
+SOBRE_FALAS = [
+    ("Trânsito", "Rua fechada, desvio novo, semáforo piscando? Conta pra gente que a cidade inteira fica sabendo."),
+    ("Pedido de ajuda", "Bicho perdido, documento achado, alguém precisando de uma mão: aqui tem espaço pra isso."),
+    ("Festa de comunidade", "Festa da igreja, bailão, torneio no campo do bairro. Manda a data que a gente divulga!"),
+    ("Pelznickel", "Em dezembro ele sai do mato. E a gente conta tudo sobre a tradição mais guabirubense que existe."),
+    ("História antiga", "Foto da época do teu avô? Lembrança de como era o centro? Guabiruba tem muita história pra contar."),
+]
+
+
+def pagina_sobre(meta, corpo_html):
+    import json as _j
+    falas = _j.dumps([f for _, f in SOBRE_FALAS], ensure_ascii=False)
+    botoes = "".join(f'<button type="button" data-i="{i}" aria-pressed="false">{html.escape(r)}</button>' for i, (r, _) in enumerate(SOBRE_FALAS))
+    grupo = f'<a class="btn btn-zap" href="{GRUPO_WHATSAPP}" target="_blank" rel="noopener">Entrar no grupo</a>' if GRUPO_WHATSAPP else ""
+    return f"""<main>
+<section class="sobre-topo">
+  <div class="wrap">
+    <div>
+      <p class="trilha" style="color:#dfe8fb"><a href="/" style="color:#fff">Início</a> › Sobre</p>
+      <span class="chapeu">Família Mil Grau</span>
+      <h1>{html.escape(meta['titulo'])}</h1>
+      <p class="dica">Toque no dragão da Guaba. Ou escolha um assunto aqui embaixo.</p>
+    </div>
+    <div class="palco-s" id="palco-s">
+      <div class="balao" id="balao" aria-live="polite">Oi! Eu sou o dragão da Guaba. Me toca!</div>
+      <div class="chao"></div>
+      <button class="dragao-s" id="dragao-s" type="button" aria-label="Fazer o dragão da Guaba falar">
+        <img class="corpo" src="/assets/dragao-corpo.webp" srcset="/assets/dragao-corpo-360.webp 360w, /assets/dragao-corpo.webp 535w" sizes="320px" alt="" width="535" height="640">
+        <img class="fogo" src="/assets/dragao-fogo.webp" srcset="/assets/dragao-fogo-360.webp 360w, /assets/dragao-fogo.webp 535w" sizes="320px" alt="" width="535" height="640" loading="lazy">
+      </button>
+      <audio id="som-s" src="/assets/som-dragao-2.mp3" preload="none"></audio>
+    </div>
+  </div>
+</section>
+<section class="sobre-corpo">
+  <div class="wrap estreito">
+    <div class="corpo">
+{corpo_html}
+    </div>
+    <div class="assuntos" id="assuntos" aria-label="Assuntos">{botoes}</div>
+    <div class="manda">
+      <b>Manda pra gente</b>
+      <span>Foto, vídeo, informação ou história. A identidade de quem envia é preservada, salvo autorização.</span>
+      <div class="botoes">
+        <a class="btn btn-vermelho" href="https://wa.me/5547988558980?text={quote_txt('Olá! Gostaria de enviar um conteúdo para a Guabiruba Mil Grau:')}" target="_blank" rel="noopener" data-evento="clique_enviar_conteudo">Enviar pelo WhatsApp</a>
+        {grupo}
+        <a class="btn" href="https://www.instagram.com/guabamilgrau/" target="_blank" rel="noopener">Seguir no Instagram</a>
+      </div>
+    </div>
+    <p class="atualizada">Veja também a nossa <a href="/politica-editorial/">política editorial</a> e a <a href="/privacidade/">política de privacidade</a>.</p>
+  </div>
+</section>
+</main>
+<script>
+(function(){{
+  var falas={falas}, dg=document.getElementById("dragao-s"), palco=document.getElementById("palco-s"), balao=document.getElementById("balao"), som=document.getElementById("som-s"), k=-1;
+  var reduz=matchMedia("(prefers-reduced-motion: reduce)").matches, bts=[].slice.call(document.querySelectorAll("#assuntos button"));
+  function fala(i, fogo){{
+    balao.classList.add("some");
+    setTimeout(function(){{balao.textContent=falas[i];balao.classList.remove("some")}},160);
+    bts.forEach(function(b){{b.setAttribute("aria-pressed", String(+b.getAttribute("data-i")===i))}});
+    if(!fogo)return;
+    dg.classList.remove("cuspindo");void dg.offsetWidth;dg.classList.add("cuspindo");
+    try{{som.currentTime=0;var p=som.play();if(p&&p.catch)p.catch(function(){{}})}}catch(e){{}}
+    clearTimeout(dg._t);dg._t=setTimeout(function(){{dg.classList.remove("cuspindo")}},1200);
+    if(reduz)return;
+    for(var n=0;n<12;n++){{var f=document.createElement("span");f.className="faisca";f.style.left=(20+Math.random()*20)+"%";f.style.top=(60+Math.random()*14)+"%";f.style.setProperty("--x",(-40-Math.random()*110)+"px");f.style.setProperty("--y",(-30+Math.random()*80)+"px");f.style.background=Math.random()>.5?"#FFD600":"#FE2A2A";palco.appendChild(f);setTimeout(f.remove.bind(f),950)}}
+  }}
+  dg.addEventListener("click",function(){{k=(k+1)%falas.length;fala(k,true)}});
+  bts.forEach(function(b){{b.addEventListener("click",function(){{k=+b.getAttribute("data-i");fala(k,true);palco.scrollIntoView({{behavior:reduz?"auto":"smooth",block:"center"}})}})}});
+  if(!reduz){{palco.addEventListener("pointermove",function(e){{var r=palco.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;dg.style.transform="rotateY("+(x*18)+"deg) rotateX("+(-y*12)+"deg)"}});palco.addEventListener("pointerleave",function(){{dg.style.transform=""}})}}
+}})();
+</script>
+"""
+
+
+def paginas_fixas():
+    """Lista (nome, publicar?) das páginas fixas."""
+    saida = []
+    for arq in sorted(PAGINAS.glob("*.md")) if PAGINAS.exists() else []:
+        publicar = not re.search(r"^publicar:\s*(nao|não|false)\s*$", arq.read_text(encoding="utf-8"), re.M | re.I)
+        saida.append((arq, publicar))
+    return saida
+
+
 def todas_tags(ms):
     tags = {}
     for m in ms:
@@ -490,6 +670,7 @@ def sitemap(ms):
         return datetime.fromisoformat(m.get("atualizado", m["data"])).date().isoformat()
     ultima = data(ms[0]) if ms else datetime.now().date().isoformat()
     urls = [(f"{SITE}/", ultima), (f"{SITE}/noticias/", ultima)]
+    urls += [(f"{SITE}/{arq.stem}/", datetime.fromtimestamp(arq.stat().st_mtime).date().isoformat()) for arq, pub in paginas_fixas() if pub]
     urls += [(f"{SITE}/noticias/{m['slug']}/", data(m)) for m in ms]
     urls += [(f"{SITE}/noticias/tag/{s}/", data(lst[0])) for s, (_, lst) in todas_tags(ms).items()]
     itens = "\n".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
@@ -569,10 +750,18 @@ def main():
         "chapeu": m["chapeu"], "titulo": m["titulo"], "linha_fina": m["linha_fina"],
         "data": m["dt"].isoformat(), "dataCurta": m["dt"].strftime("%d/%m"),
         "mini": f"/noticias/{m['slug']}/mini.webp",
+        "fontes": [f.partition("|")[2].strip() for f in m["fontes"] if f.partition("|")[2].strip()],
     } for m in publicadas]
     (base / "lista.json").write_text(json.dumps(lista, ensure_ascii=False, indent=1), encoding="utf-8")
     (RAIZ / "sitemap.xml").write_text(sitemap(publicadas), encoding="utf-8")
     (RAIZ / "404.html").write_text(pagina_404(publicadas), encoding="utf-8")
+    for arq, publicar in paginas_fixas():
+        destino = RAIZ / arq.stem
+        if publicar:
+            destino.mkdir(exist_ok=True)
+            (destino / "index.html").write_text(pagina_fixa(arq), encoding="utf-8")
+        else:
+            shutil.rmtree(destino, ignore_errors=True)  # rascunho: não vai para o site
     limpar(materias, publicadas)
     print(f"{len(publicadas)} notícia(s) publicada(s), {len(materias) - len(publicadas)} rascunho(s).")
     for m in publicadas[:5]:

@@ -6,6 +6,7 @@ atualizado: 2026-12-04T09:40:00-03:00
 tags: Bolsa-Atleta, Bolsa-Técnico, Atletas de Guabiruba, Prefeitura de Guabiruba
 chapeu: Esporte
 titulo: Bolsa-Atleta e Bolsa-Técnico 2027 têm inscrições *até 9 de dezembro*
+titulo_seo: Bolsa-Atleta 2027 em Guabiruba: inscrições até 9/12
 titulo_arte: Bolsa-Atleta 2027: inscrições *até 9/12*
 linha_fina_arte: Auxílio para atletas, paratletas e técnicos que representam Guabiruba. Entrega na Secretaria de Esportes.
 linha_fina: Os programas dão auxílio financeiro a atletas, paratletas, técnicos e auxiliares técnicos que representam Guabiruba. A documentação é entregue na Secretaria de Esportes, até quarta-feira.

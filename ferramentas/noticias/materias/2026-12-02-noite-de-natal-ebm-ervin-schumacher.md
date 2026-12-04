@@ -5,6 +5,7 @@ data: 2026-12-02T22:45:00-03:00
 tags: Natal, Escolas, EBM Ervin Schumacher, Eventos
 chapeu: Agenda
 titulo: EBM Ervin Schumacher convida famílias para a *Noite de Natal* nesta quinta
+titulo_seo: Noite de Natal na EBM Ervin Schumacher, em Guabiruba
 titulo_arte: *Noite de Natal* na Ervin Schumacher é hoje
 linha_fina_arte: Orquestra Municipal, cantata dos alunos e Papai Noel, a partir das 18h30.
 linha_fina: O encontro começa às 18h30 de quinta-feira (3), com abertura da Orquestra Municipal, Cantata de Natal de alunos e professores e a visita do Papai Noel.

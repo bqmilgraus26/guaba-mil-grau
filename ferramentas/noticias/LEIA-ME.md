@@ -23,6 +23,7 @@ data: 2026-12-03T09:30:00-03:00
 tags: Futebol amador, Daronco # assuntos para o Google (vírgula); editoria e "Guabiruba" entram sozinhas. Cada tag vira /noticias/tag/<tag>/
 chapeu: Cidade                # Serviço, Cidade, Política, Esporte, Agenda, Trânsito, Saúde, Educação, Segurança...
 titulo: Título com *uma expressão* em destaque
+titulo_seo: Título curto para o Google, até 60 caracteres, sem asteriscos (opcional, mas recomendado)
 titulo_arte: Título curto para o Stories, com *destaque* (até ~45 caracteres)
 linha_fina_arte: Uma frase curta para o Stories (até ~110 caracteres)
 linha_fina: Subtítulo da matéria, 1 a 2 frases.
@@ -80,3 +81,14 @@ A atualização diária das 8h17 (`/mnt/project-files/guaba/site/ATUALIZACAO-DIA
 `https://guabirubamilgrau.com.br/admin/` (pedido do Jean em 04/12). Ele entra com uma chave fine-grained do GitHub (conta bqmilgraus26, só o repositório, Contents: Read and write), que fica salva no aparelho dele. O painel lista as matérias, cria, edita, tira do ar (`publicar: não`), exclui (apaga o `.md`), troca a foto (sobe em `fotos/`), escolhe do banco e recorta a capa (`foto_recorte: x y largura altura`, em % da foto; vale também para a arte dos Stories).
 
 O painel só grava o `.md` e a foto, num commit que começa com "Painel:". O GitHub Actions `.github/workflows/gerar-site.yml` roda `gerar.py`, faz a arte das matérias alteradas, publica e manda as matérias novas para o Telegram (2 a 4 minutos). Commits do Claude não começam com "Painel:" e não disparam esse fluxo. Antes de mexer numa matéria, dê `git pull`: o Jean pode ter editado pelo painel.
+
+## Novidades da auditoria (04/12/2026)
+
+- **titulo_seo**: título curto (até 60 caracteres) que vai para o Google. O título completo continua na página e no compartilhamento.
+- A descrição do Google é cortada sozinha em ~155 caracteres; a linha fina continua inteira na página.
+- `lista.json` agora leva as `fontes` de cada matéria. A home usa isso: card de "O que deu o que falar" cuja fonte é a mesma de uma matéria nossa ganha o link "Leia a matéria completa". Para ligar um card a uma matéria sem fonte igual, ponha `data-materia="/n/<id>"` no `<article class="card">`.
+- Páginas fixas em `paginas/*.md` (privacidade, política editorial, sobre). `publicar: não` mantém fora do site. **Sobre** está como rascunho até o Jean aprovar o texto.
+- Grupo de WhatsApp: quando houver link, preencher `GRUPO_WHATSAPP` aqui no gerar.py e `CONFIG.GRUPO_WHATSAPP` na home.
+- Mídia kit: `/midia-kit.pdf`, feito a partir de `ferramentas/midia-kit/midia-kit.html`. Atualizar os números todo mês.
+- Cliques medidos (eventos no dataLayer do Tag Manager): clique_whatsapp, clique_enviar_conteudo, clique_solicitar_proposta, clique_instagram, clique_grupo_whatsapp, compartilhar, clique_avisar_erro, baixar_midia_kit.
+- Home: a atualização diária deve sempre partir do `index.html` do repositório e mexer só entre os marcadores `<!-- NOTICIAS -->` e `<!-- AGORA -->`. Os blocos `AUDITORIA-CSS` e `AUDITORIA-JS` não podem sumir.
