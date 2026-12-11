@@ -793,16 +793,7 @@ var CONFIG = {
       });
     }).catch(function () {});
 
-    /* "Agora em Guabiruba": se rio, energia e ocorrências tiverem mais de 12 horas, some com eles (o clima continua ao vivo) */
-    var at = $(".agora-box .atualizado"), mt = at && at.textContent.match(/(\d{2})\/(\d{2}),\s*(\d{1,2})h(\d{2})/);
-    if (mt) {
-      var agora = new Date(), d = new Date(agora.getFullYear(), +mt[2] - 1, +mt[1], +mt[3], +mt[4]);
-      if (d - agora > 864e5) d.setFullYear(d.getFullYear() - 1);
-      if (agora - d > 12 * 36e5) {
-        $$(".painel.rio, .painel.energia, #ocorrencias").forEach(function (p) { p.hidden = true; });
-        at.textContent = "Clima ao vivo. Rio e energia voltam na próxima atualização.";
-      }
-    }
+    /* "Agora em Guabiruba": rio, energia e ocorrências ficam sempre visíveis, com a data da última atualização (pedido do Jean, 11/12) */
 
     /* grupo de WhatsApp */
     if (/^https:\/\/chat\.whatsapp\.com\//.test(CONFIG.GRUPO_WHATSAPP)) {
