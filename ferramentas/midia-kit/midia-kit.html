@@ -77,6 +77,27 @@ p.t{font-size:12.5pt;line-height:1.6;font-weight:500;color:#2b2a22}
 .f b{font-weight:900;font-size:13.5pt;display:block}
 .f span{display:block;font-size:9.8pt;line-height:1.45;margin-top:1.5mm;color:#4a4634;font-weight:500}
 .f em{display:block;font-style:normal;font-weight:900;font-size:17pt;color:#C8121A;margin-top:3mm}
+.fmts.tres{grid-template-columns:repeat(3,1fr)}
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:4mm}
+.pr{background:#111;color:#fff;border-radius:5mm;padding:5mm 6mm}
+.pr b{display:block;font-weight:900;font-size:12pt}
+.pr span{display:block;font-size:9.5pt;opacity:.8;margin-top:1mm;font-weight:500}
+.pr em{display:block;font-style:normal;font-weight:900;font-size:16pt;color:#FFD600;margin-top:2mm}
+h3.sub{font-weight:900;font-size:13pt;text-transform:uppercase;margin:8mm 0 1mm}
+h3.sub small{font-weight:700;font-size:9.5pt;text-transform:none;color:#8a836f;margin-left:2mm}
+.pks{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:3mm}
+.pk{position:relative;background:#fff;border:.6mm solid #111;border-radius:5mm;padding:5mm 6mm;box-shadow:0 1.5mm 0 #111}
+.pk.az{background:#1F5FC8;color:#fff;border-color:#0d3a85;box-shadow:0 1.5mm 0 #0d3a85}
+.pk .off{position:absolute;top:4mm;right:4mm;background:#FFD600;color:#111;font-weight:900;font-size:10pt;padding:1mm 3mm;border-radius:99px}
+.pk b{display:block;font-weight:900;font-size:13.5pt}
+.pk p{font-size:9.3pt;margin-top:1mm;font-weight:500;opacity:.85}
+.pk ul{list-style:none;margin:3mm 0;font-size:10pt;font-weight:700;line-height:1.6}
+.pk ul li::before{content:"✓ ";color:#FE2A2A}
+.pk.az ul li::before{color:#FFD600}
+.pk s{display:block;font-size:9.5pt;font-weight:600;opacity:.6}
+.pk em{display:block;font-style:normal;font-weight:900;font-size:19pt;color:#C8121A;line-height:1.1}
+.pk.az em{color:#FFD600}
+.pk em small{font-size:10pt;font-weight:800}
 .extras{margin-top:5mm;font-size:10.5pt;line-height:1.55;font-weight:500}
 .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:6mm}
 .passo b{display:inline-flex;align-items:center;justify-content:center;width:9mm;height:9mm;border-radius:50%;background:#111;color:#FFD600;font-weight:900;font-size:11pt;margin-bottom:2mm}
@@ -156,15 +177,31 @@ p.t{font-size:12.5pt;line-height:1.6;font-weight:500;color:#2b2a22}
 
 <section class="pg">
 <div class="pad">
-<span class="etq v">Formatos</span>
+<span class="etq v">Formatos avulsos</span>
 <h2>Como divulgar<br>com a Guaba</h2>
-<div class="fmts"><div class="f"><b>Post no feed</b><span>Arte ou carrossel no estilo da página. Fica permanente no perfil.</span></div><div class="f"><b>Stories</b><span>Divulgação rápida, com link direto para o seu WhatsApp ou site.</span></div><div class="f"><b>Reels</b><span>Vídeo gravado no seu negócio, com o humor e a linguagem da página.</span></div><div class="f"><b>Sorteio ou collab</b><span>Publicação em parceria, exibida no seu perfil e no nosso.</span></div></div>
-<p class="extras">Os valores variam conforme o formato e o período. <b>Chame no WhatsApp</b> e receba uma proposta sob medida para o seu negócio.</p>
-<div class="passos">
+<p class="t">Valores por publicação, com o material pronto enviado por você (arte ou vídeo).</p>
+<div class="fmts tres"><div class="f"><b>Stories</b><span>Divulgação rápida, com link direto para o seu WhatsApp ou site. Fica 24 horas no ar.</span><em>R$ 99,90</em></div><div class="f"><b>Post no feed</b><span>Arte ou carrossel publicado no perfil. Fica permanente na página.</span><em>R$ 299,90</em></div><div class="f"><b>Reels</b><span>Vídeo no feed e na aba Reels, o formato que mais alcança gente nova.</span><em>R$ 299,90</em></div></div>
+<h3 class="sub">Produção pela página <small>quando você não tem o material pronto</small></h3>
+<div class="prod"><div class="pr"><b>Criação da arte</b><span>Feed ou Stories feito pela página</span><em>+ R$ 100,00</em></div><div class="pr"><b>Produção do vídeo</b><span>Gravação e edição do Reels pela página</span><em>+ R$ 300,00</em></div></div>
+<h3 class="sub">Como funciona</h3>
+<div class="passos" style="margin-top:3mm">
 <div class="passo"><b>1</b><span>Você chama no WhatsApp e conta o que quer divulgar.</span></div>
 <div class="passo"><b>2</b><span>A gente monta a ideia na linguagem da página e envia para aprovação.</span></div>
 <div class="passo"><b>3</b><span>Publicamos na data combinada, no perfil e nos canais acertados.</span></div>
 </div>
+</div>
+<div class="rod"><span>Guabiruba Mil Grau</span><span>Mídia kit 2026</span></div>
+</section>
+
+<section class="pg">
+<div class="pad">
+<span class="etq a">Combos e planos</span>
+<h2>Mais divulgação,<br>menos investimento</h2>
+<h3 class="sub" style="margin-top:4mm">Combos <small>15% de desconto sobre os avulsos</small></h3>
+<div class="pks"><div class="pk"><span class="off">-15%</span><b>Combo Divulgação</b><p>Para anunciar uma promoção ou novidade.</p><ul><li>1x Post no feed</li><li>3x Stories</li></ul><s>R$ 599,60</s><em>R$ 509,66</em></div><div class="pk"><span class="off">-15%</span><b>Combo Lançamento</b><p>Para inaugurar, lançar produto ou evento.</p><ul><li>1x Reels</li><li>1x Post no feed</li><li>3x Stories</li></ul><s>R$ 899,50</s><em>R$ 764,57</em></div></div>
+<h3 class="sub">Planos mensais <small>20% de desconto sobre os avulsos</small></h3>
+<div class="pks"><div class="pk az"><span class="off">-20%</span><b>Plano Presença</b><p>Sua marca aparecendo todo mês.</p><ul><li>2x Post no feed</li><li>4x Stories</li></ul><s>R$ 999,40</s><em>R$ 799,52<small>/mês</small></em></div><div class="pk az"><span class="off">-20%</span><b>Plano Destaque</b><p>Para ser lembrado na cidade o mês inteiro.</p><ul><li>2x Reels</li><li>2x Post no feed</li><li>8x Stories</li></ul><s>R$ 1.998,80</s><em>R$ 1.599,04<small>/mês</small></em></div></div>
+<p class="extras" style="font-size:9.5pt">Valores sem produção. Criação da arte (+ R$ 100,00) e produção de vídeo (+ R$ 300,00) são cobradas à parte.</p>
 </div>
 <div class="contato">
 <div><h3>Vamos conversar?</h3>

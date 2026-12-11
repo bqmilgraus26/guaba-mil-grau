@@ -2,8 +2,8 @@
 
 Precisa de: pip install qrcode pillow; Chrome/Chromium (ou variável CHROME com o caminho).
 Uso (na raiz do repo):
-  python3 ferramentas/midia-kit/gerar_midia_kit.py            # sem preços (padrão) -> midia-kit.pdf
-  python3 ferramentas/midia-kit/gerar_midia_kit.py --precos   # com tabela de preços
+  python3 ferramentas/midia-kit/gerar_midia_kit.py   # -> midia-kit.pdf na raiz
+Preços em AVULSOS/PRODUCAO; combos e planos são calculados com o desconto de cada um.
 
 Os números de audiência ficam em DADOS, logo abaixo. Atualize lá.
 """
@@ -29,12 +29,37 @@ WHATSAPP = "5547988558980"
 WHATS_TXT = "(47) 98855-8980"
 LINK_WHATS = f"https://wa.me/{WHATSAPP}?text=Ol%C3%A1!%20Vi%20o%20m%C3%ADdia%20kit%20e%20quero%20uma%20proposta%20de%20parceria."
 
-FORMATOS = [
-    ("Post no feed", "Arte ou carrossel no estilo da página. Fica permanente no perfil.", "R$ 399,99"),
-    ("Stories", "Divulgação rápida, com link direto para o seu WhatsApp ou site.", "R$ 149,90"),
-    ("Reels", "Vídeo gravado no seu negócio, com o humor e a linguagem da página.", "R$ 499,90"),
-    ("Sorteio ou collab", "Publicação em parceria, exibida no seu perfil e no nosso.", "R$ 599,90"),
+# Valores avulsos SEM produção (o cliente manda a arte ou o vídeo pronto). Definidos pelo Jean em 11/12/2026.
+AVULSOS = [
+    ("Stories", "Divulgação rápida, com link direto para o seu WhatsApp ou site. Fica 24 horas no ar.", 99.90),
+    ("Post no feed", "Arte ou carrossel publicado no perfil. Fica permanente na página.", 299.90),
+    ("Reels", "Vídeo no feed e na aba Reels, o formato que mais alcança gente nova.", 299.90),
 ]
+PRODUCAO = [("Criação da arte", "Feed ou Stories feito pela página", 100.00),
+            ("Produção do vídeo", "Gravação e edição do Reels pela página", 300.00)]
+PRECO = {n: v for n, _, v in AVULSOS}
+# (nome, descrição, itens {formato: quantidade}, desconto)
+COMBOS = [
+    ("Combo Divulgação", "Para anunciar uma promoção ou novidade.", {"Post no feed": 1, "Stories": 3}, 0.15),
+    ("Combo Lançamento", "Para inaugurar, lançar produto ou evento.", {"Reels": 1, "Post no feed": 1, "Stories": 3}, 0.15),
+]
+PLANOS = [
+    ("Plano Presença", "Sua marca aparecendo todo mês.", {"Post no feed": 2, "Stories": 4}, 0.20),
+    ("Plano Destaque", "Para ser lembrado na cidade o mês inteiro.", {"Reels": 2, "Post no feed": 2, "Stories": 8}, 0.20),
+]
+
+
+def brl(v):
+    return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def pacote(nome, desc, itens, desc_pct, mensal=False):
+    cheio = round(sum(PRECO[k] * q for k, q in itens.items()), 2)
+    final = round(cheio * (1 - desc_pct), 2)
+    lista = "".join(f"<li>{q}x {k}</li>" for k, q in itens.items())
+    suf = "<small>/mês</small>" if mensal else ""
+    return (f'<div class="pk"><span class="off">-{int(desc_pct*100)}%</span><b>{nome}</b><p>{desc}</p><ul>{lista}</ul>'
+            f'<s>{brl(cheio)}</s><em>{brl(final)}{suf}</em></div>')
 
 
 def qr_data_uri(url):
@@ -50,7 +75,7 @@ def rel(p):
     return os.path.relpath(RAIZ / p, AQUI).replace(os.sep, "/")
 
 
-def html(precos):
+def html():
     d = DADOS
     fonts = "".join(
         f"@font-face{{font-family:M;font-weight:{w};src:url({rel(f'assets/fonts/montserrat-latin-{w}-normal.woff2')})}}"
@@ -61,14 +86,10 @@ def html(precos):
         for n, v in d["idades"]
     )
     posts = "".join(f'<img src="{rel(f"ferramentas/midia-kit/img/post-{i}.jpg")}">' for i in range(1, 9))
-    fmts = "".join(
-        f'<div class="f"><b>{t}</b><span>{s}</span>' + (f"<em>{p}</em>" if precos else "") + "</div>"
-        for t, s, p in FORMATOS
-    )
-    if precos:
-        extra = '<p class="extras"><b>Adicionais:</b> criação da arte pela página, + R$ 100,00 · produção do vídeo pela página, + R$ 300,00.</p>'
-    else:
-        extra = '<p class="extras">Os valores variam conforme o formato e o período. <b>Chame no WhatsApp</b> e receba uma proposta sob medida para o seu negócio.</p>'
+    fmts = "".join(f'<div class="f"><b>{t}</b><span>{d_}</span><em>{brl(v)}</em></div>' for t, d_, v in AVULSOS)
+    prod = "".join(f'<div class="pr"><b>{t}</b><span>{d_}</span><em>+ {brl(v)}</em></div>' for t, d_, v in PRODUCAO)
+    combos = "".join(pacote(*c) for c in COMBOS)
+    planos = "".join(pacote(*c, mensal=True) for c in PLANOS)
     qr = qr_data_uri(LINK_WHATS)
     mulheres = str(d["mulheres"]).replace(".", ",")
     homens = str(round(100 - d["mulheres"], 1)).replace(".", ",")
@@ -152,6 +173,27 @@ p.t{{font-size:12.5pt;line-height:1.6;font-weight:500;color:#2b2a22}}
 .f b{{font-weight:900;font-size:13.5pt;display:block}}
 .f span{{display:block;font-size:9.8pt;line-height:1.45;margin-top:1.5mm;color:#4a4634;font-weight:500}}
 .f em{{display:block;font-style:normal;font-weight:900;font-size:17pt;color:#C8121A;margin-top:3mm}}
+.fmts.tres{{grid-template-columns:repeat(3,1fr)}}
+.prod{{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:4mm}}
+.pr{{background:#111;color:#fff;border-radius:5mm;padding:5mm 6mm}}
+.pr b{{display:block;font-weight:900;font-size:12pt}}
+.pr span{{display:block;font-size:9.5pt;opacity:.8;margin-top:1mm;font-weight:500}}
+.pr em{{display:block;font-style:normal;font-weight:900;font-size:16pt;color:#FFD600;margin-top:2mm}}
+h3.sub{{font-weight:900;font-size:13pt;text-transform:uppercase;margin:8mm 0 1mm}}
+h3.sub small{{font-weight:700;font-size:9.5pt;text-transform:none;color:#8a836f;margin-left:2mm}}
+.pks{{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:3mm}}
+.pk{{position:relative;background:#fff;border:.6mm solid #111;border-radius:5mm;padding:5mm 6mm;box-shadow:0 1.5mm 0 #111}}
+.pk.az{{background:#1F5FC8;color:#fff;border-color:#0d3a85;box-shadow:0 1.5mm 0 #0d3a85}}
+.pk .off{{position:absolute;top:4mm;right:4mm;background:#FFD600;color:#111;font-weight:900;font-size:10pt;padding:1mm 3mm;border-radius:99px}}
+.pk b{{display:block;font-weight:900;font-size:13.5pt}}
+.pk p{{font-size:9.3pt;margin-top:1mm;font-weight:500;opacity:.85}}
+.pk ul{{list-style:none;margin:3mm 0;font-size:10pt;font-weight:700;line-height:1.6}}
+.pk ul li::before{{content:"✓ ";color:#FE2A2A}}
+.pk.az ul li::before{{color:#FFD600}}
+.pk s{{display:block;font-size:9.5pt;font-weight:600;opacity:.6}}
+.pk em{{display:block;font-style:normal;font-weight:900;font-size:19pt;color:#C8121A;line-height:1.1}}
+.pk.az em{{color:#FFD600}}
+.pk em small{{font-size:10pt;font-weight:800}}
 .extras{{margin-top:5mm;font-size:10.5pt;line-height:1.55;font-weight:500}}
 .passos{{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:6mm}}
 .passo b{{display:inline-flex;align-items:center;justify-content:center;width:9mm;height:9mm;border-radius:50%;background:#111;color:#FFD600;font-weight:900;font-size:11pt;margin-bottom:2mm}}
@@ -231,15 +273,31 @@ p.t{{font-size:12.5pt;line-height:1.6;font-weight:500;color:#2b2a22}}
 
 <section class="pg">
 <div class="pad">
-<span class="etq v">Formatos</span>
+<span class="etq v">Formatos avulsos</span>
 <h2>Como divulgar<br>com a Guaba</h2>
-<div class="fmts">{fmts}</div>
-{extra}
-<div class="passos">
+<p class="t">Valores por publicação, com o material pronto enviado por você (arte ou vídeo).</p>
+<div class="fmts tres">{fmts}</div>
+<h3 class="sub">Produção pela página <small>quando você não tem o material pronto</small></h3>
+<div class="prod">{prod}</div>
+<h3 class="sub">Como funciona</h3>
+<div class="passos" style="margin-top:3mm">
 <div class="passo"><b>1</b><span>Você chama no WhatsApp e conta o que quer divulgar.</span></div>
 <div class="passo"><b>2</b><span>A gente monta a ideia na linguagem da página e envia para aprovação.</span></div>
 <div class="passo"><b>3</b><span>Publicamos na data combinada, no perfil e nos canais acertados.</span></div>
 </div>
+</div>
+<div class="rod"><span>Guabiruba Mil Grau</span><span>Mídia kit 2026</span></div>
+</section>
+
+<section class="pg">
+<div class="pad">
+<span class="etq a">Combos e planos</span>
+<h2>Mais divulgação,<br>menos investimento</h2>
+<h3 class="sub" style="margin-top:4mm">Combos <small>15% de desconto sobre os avulsos</small></h3>
+<div class="pks">{combos}</div>
+<h3 class="sub">Planos mensais <small>20% de desconto sobre os avulsos</small></h3>
+<div class="pks">{planos.replace('class="pk"', 'class="pk az"')}</div>
+<p class="extras" style="font-size:9.5pt">Valores sem produção. Criação da arte (+ R$ 100,00) e produção de vídeo (+ R$ 300,00) são cobradas à parte.</p>
 </div>
 <div class="contato">
 <div><h3>Vamos conversar?</h3>
@@ -253,11 +311,9 @@ p.t{{font-size:12.5pt;line-height:1.6;font-weight:500;color:#2b2a22}}
 
 
 def main():
-    precos = "--precos" in sys.argv
-    nome = "midia-kit-com-precos" if precos else "midia-kit"
-    out_html = AQUI / f"{nome}.html"
-    out_html.write_text(html(precos), encoding="utf-8")
-    out_pdf = (RAIZ / f"{nome}.pdf") if not precos else (AQUI / f"{nome}.pdf")
+    out_html = AQUI / "midia-kit.html"
+    out_html.write_text(html(), encoding="utf-8")
+    out_pdf = RAIZ / "midia-kit.pdf"
     chrome = os.environ.get("CHROME") or shutil.which("chromium") or shutil.which("google-chrome") or "/opt/pw-browsers/chromium"
     subprocess.run([chrome, "--headless", "--no-sandbox", "--disable-gpu", "--allow-file-access-from-files",
                     "--no-pdf-header-footer", "--virtual-time-budget=5000",
