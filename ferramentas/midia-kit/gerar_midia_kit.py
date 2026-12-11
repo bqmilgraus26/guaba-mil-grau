@@ -32,20 +32,19 @@ LINK_WHATS = f"https://wa.me/{WHATSAPP}?text=Ol%C3%A1!%20Vi%20o%20m%C3%ADdia%20k
 # Valores avulsos SEM produção (o cliente manda a arte ou o vídeo pronto). Definidos pelo Jean em 11/12/2026.
 AVULSOS = [
     ("Stories", "Divulgação rápida, com link direto para o seu WhatsApp ou site. Fica 24 horas no ar.", 99.90),
-    ("Post no feed", "Arte ou carrossel publicado no perfil. Fica permanente na página.", 299.90),
-    ("Reels", "Vídeo no feed e na aba Reels, o formato que mais alcança gente nova.", 299.90),
+    ("Feed ou Reels", "Arte, carrossel ou vídeo publicado no perfil. Fica permanente na página, e o Reels ainda aparece na aba de vídeos.", 299.90),
 ]
 PRODUCAO = [("Criação da arte", "Feed ou Stories feito pela página", 100.00),
             ("Produção do vídeo", "Gravação e edição do Reels pela página", 300.00)]
 PRECO = {n: v for n, _, v in AVULSOS}
 # (nome, descrição, itens {formato: quantidade}, desconto)
 COMBOS = [
-    ("Combo Divulgação", "Para anunciar uma promoção ou novidade.", {"Post no feed": 1, "Stories": 3}, 0.15),
-    ("Combo Lançamento", "Para inaugurar, lançar produto ou evento.", {"Reels": 1, "Post no feed": 1, "Stories": 3}, 0.15),
+    ("Combo Divulgação", "Para anunciar uma promoção ou novidade.", {"Feed ou Reels": 1, "Stories": 3}, 0.15),
+    ("Combo Lançamento", "Para inaugurar, lançar produto ou evento.", {"Feed ou Reels": 2, "Stories": 3}, 0.15),
 ]
 PLANOS = [
-    ("Plano Presença", "Sua marca aparecendo todo mês.", {"Post no feed": 2, "Stories": 4}, 0.20),
-    ("Plano Destaque", "Para ser lembrado na cidade o mês inteiro.", {"Reels": 2, "Post no feed": 2, "Stories": 8}, 0.20),
+    ("Plano Presença", "Sua marca aparecendo todo mês.", {"Feed ou Reels": 2, "Stories": 4}, 0.20),
+    ("Plano Destaque", "Para ser lembrado na cidade o mês inteiro.", {"Feed ou Reels": 4, "Stories": 8}, 0.20),
 ]
 
 
@@ -173,7 +172,7 @@ p.t{{font-size:12.5pt;line-height:1.6;font-weight:500;color:#2b2a22}}
 .f b{{font-weight:900;font-size:13.5pt;display:block}}
 .f span{{display:block;font-size:9.8pt;line-height:1.45;margin-top:1.5mm;color:#4a4634;font-weight:500}}
 .f em{{display:block;font-style:normal;font-weight:900;font-size:17pt;color:#C8121A;margin-top:3mm}}
-.fmts.tres{{grid-template-columns:repeat(3,1fr)}}
+.fmts.tres{{grid-template-columns:repeat(2,1fr)}}
 .prod{{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:4mm}}
 .pr{{background:#111;color:#fff;border-radius:5mm;padding:5mm 6mm}}
 .pr b{{display:block;font-weight:900;font-size:12pt}}
