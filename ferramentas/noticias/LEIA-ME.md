@@ -6,7 +6,7 @@ Página: https://guabirubamilgrau.com.br/noticias/ · cada matéria tem link cur
 
 - **Site automático, Stories com ok.** A matéria entra no site sem aprovação. O Stories fica como **rascunho na Publora** e só é publicado depois que o Jean responder ok no thread.
 - Matéria completa, rica em informação, escrita com palavras próprias, **só com fatos que estão nas fontes**. Nada inventado: sem citação, número ou data que não esteja numa fonte.
-- **Nunca** pautar a Pelznickelplatz (não patrocina a página).
+- **Nunca** pautar a Pelznickelplatz por conta própria (não patrocina a página). Só quando o Jean pedir (como em 11/12/2026, /n/11).
 - Crime, acidente e tragédia: tom sóbrio, sem humor, sem nome de vítima menor, sem foto de vítima.
 - Na arte dos Stories: **sem** "Fonte: ..." e sem selo de "imagem ilustrativa". No site, o crédito vai na legenda da foto e as fontes no fim da matéria.
 - Fotos, nesta ordem: (1) foto da própria notícia enviada pelo Jean ou pela fonte; (2) do Jean (drone, em `fotos/`); (3) **banco de imagens do Jean** em `fotos/banco/<tema>/` (pedido dele em 04/12), quando o assunto for água, energia, granizo, segurança (Defesa Civil, Bombeiros, Samu, PM) ou tempestade; (4) do site da prefeitura (só em notícias, crédito "Foto: Prefeitura de Guabiruba", nunca foto de banco de imagens de lá). **Não** usar fotos de jornais/portais.
@@ -38,6 +38,7 @@ fontes:
 ---
 Texto em markdown: parágrafos, ## intertítulos, > citação (última linha "> — Nome, cargo"),
 listas com "- ", tabelas com "|", **negrito**, [links](https://...).
+Fotos no meio do texto: uma linha sozinha `![legenda](fotos/pasta/arquivo.jpg)`. Duas ou mais linhas seguidas viram galeria lado a lado (bom para fotos em pé). O gerar.py cria `foto-N.webp` na pasta da matéria.
 Bloco de serviço:
 :::servico
 ### Serviço   (deixe uma linha em branco depois deste título)

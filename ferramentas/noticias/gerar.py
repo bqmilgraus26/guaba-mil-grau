@@ -88,7 +88,17 @@ def sem_destaque(t):
     return t.replace("*", "")
 
 
-def md(texto):
+IMG_RE = re.compile(r"^!\[([^\]]*)\]\(([^)\s]+)\)\s*$")
+
+
+def figura(legenda, src, fotos):
+    arq, w, h = (fotos or {}).get(src, (src, "", ""))
+    dims = f' width="{w}" height="{h}"' if w else ""
+    cap = f"<figcaption>{inline(legenda)}</figcaption>" if legenda.strip() else ""
+    return f'<figure class="foto"><img src="{html.escape(arq)}" alt="{html.escape(sem_destaque(legenda))}"{dims} loading="lazy" decoding="async">{cap}</figure>'
+
+
+def md(texto, fotos=None):
     out, blocos = [], re.split(r"\n\s*\n", texto.strip())
     i = 0
     while i < len(blocos):
@@ -104,7 +114,11 @@ def md(texto):
                 conteudo.append(blocos[i])
             interno = "\n\n".join(conteudo).rstrip()
             interno = interno[:-3] if interno.endswith(":::") else interno
-            out.append(f'<div class="{html.escape(classe)}">{md(interno)}</div>')
+            out.append(f'<div class="{html.escape(classe)}">{md(interno, fotos)}</div>')
+        elif linhas and all(IMG_RE.match(l.strip()) for l in linhas):
+            # ![legenda](fotos/arquivo.jpg) numa linha sozinha = foto no meio do texto; várias juntas = galeria
+            figs = "".join(figura(*IMG_RE.match(l.strip()).groups(), fotos) for l in linhas)
+            out.append(f'<div class="galeria">{figs}</div>' if len(linhas) > 1 else figs)
         elif b.startswith("### "):
             out.append(f"<h3>{inline(b[4:])}</h3>")
         elif b.startswith("## "):
@@ -198,6 +212,24 @@ def gerar_imagens(m, pasta):
     # versões WebP, mais leves, usadas nas páginas (os .jpg ficam para links antigos e compartilhamento)
     cortar(img, 1600, 900, foco(m)).save(pasta / "capa.webp", quality=78, method=6)
     cortar(img, 640, 360, foco(m)).save(pasta / "mini.webp", quality=74, method=6)
+
+
+def fotos_corpo(m, pasta):
+    """Fotos do meio do texto (![legenda](fotos/x.jpg)): viram foto-N.webp na pasta da matéria."""
+    fotos = {}
+    for arq in pasta.glob("foto-*.webp"):
+        arq.unlink()
+    srcs = [IMG_RE.match(l.strip()).group(2) for l in m["corpo_md"].splitlines() if IMG_RE.match(l.strip())]
+    for n, src in enumerate(dict.fromkeys(srcs), 1):
+        origem = Path(src) if Path(src).is_absolute() else AQUI / src
+        if not origem.exists():
+            sys.exit(f"Foto do texto não encontrada: {origem}")
+        img = ImageOps.exif_transpose(Image.open(origem)).convert("RGB")
+        img.thumbnail((1400, 1400), Image.LANCZOS)
+        nome = f"foto-{n}.webp"
+        img.save(pasta / nome, quality=80, method=6)
+        fotos[src] = (nome, img.width, img.height)
+    return fotos
 
 
 # ---------------- pedaços de HTML ----------------
@@ -400,7 +432,7 @@ def pagina_materia(m, outras):
   <div class="wrap estreito">
     {resumo}
     <div class="corpo">
-{md(m['corpo_md'])}
+{md(m['corpo_md'], m.get('_fotos'))}
     </div>
     {tags_html}
     {fontes}
@@ -715,6 +747,7 @@ def main():
         pasta = base / m["slug"]
         pasta.mkdir(parents=True, exist_ok=True)
         gerar_imagens(m, pasta)
+        m["_fotos"] = fotos_corpo(m, pasta)
         outras = [o for o in publicadas if o["slug"] != m["slug"]][:3]
         (pasta / "index.html").write_text(pagina_materia(m, outras), encoding="utf-8")
         if not m.get("rascunho"):
