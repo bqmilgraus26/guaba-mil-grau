@@ -202,6 +202,17 @@ def abrir_foto(m):
     return img
 
 
+def versao(m):
+    """Código curto que muda quando a foto ou o corte mudam (evita foto velha em cache)."""
+    import hashlib
+    base = "|".join(str(m.get(k, "")) for k in ("foto", "foto_foco", "foto_recorte"))
+    try:
+        base += str(foto_origem(m).stat().st_size)
+    except Exception:
+        pass
+    return hashlib.md5(base.encode()).hexdigest()[:8]
+
+
 def gerar_imagens(m, pasta):
     img = abrir_foto(m)
     if recorte(m):
@@ -342,7 +353,7 @@ RODAPE = RODAPE_MODELO.replace("{grupo}", f'<a href="{GRUPO_WHATSAPP}" target="_
 
 def cartao(m, destaque_=False):
     return f"""<a class="nc{' destaque' if destaque_ else ''}" href="/noticias/{m['slug']}/">
-  <img src="/noticias/{m['slug']}/{'capa' if destaque_ else 'mini'}.webp" alt="{html.escape(m.get('foto_alt', m.get('foto_legenda', '')))}" width="{1600 if destaque_ else 640}" height="{900 if destaque_ else 360}" loading="lazy">
+  <img src="/noticias/{m['slug']}/{'capa' if destaque_ else 'mini'}.webp?v={versao(m)}" alt="{html.escape(m.get('foto_alt', m.get('foto_legenda', '')))}" width="{1600 if destaque_ else 640}" height="{900 if destaque_ else 360}" loading="lazy">
   <div class="txt">
     <span class="tag">{html.escape(m['chapeu'])}</span>
     <h3>{destaque(m['titulo'])}</h3>
@@ -416,7 +427,7 @@ def pagina_materia(m, outras):
     robots = {"robots": "noindex"} if m.get("rascunho") else {}
     # título para o Google: campo titulo_seo (até ~60 caracteres); sem ele, o título com a marca só se couber
     titulo_google = m.get("titulo_seo") or (f"{titulo_txt} | Guabiruba Mil Grau" if len(titulo_txt) <= 42 else titulo_txt)
-    return head(titulo_google, m["linha_fina"], url, f"{url}og.jpg", extra, titulo_social=f"{titulo_txt} | Guabiruba Mil Grau", **robots) + menu() + f"""<main>
+    return head(titulo_google, m["linha_fina"], url, f"{url}og.jpg?v={versao(m)}", extra, titulo_social=f"{titulo_txt} | Guabiruba Mil Grau", **robots) + menu() + f"""<main>
 <article class="materia">
   <div class="wrap estreito">
     <p class="trilha"><a href="/">Início</a> › <a href="/noticias/">Notícias</a> › <a href="/noticias/tag/{slugify(m['chapeu'])}/">{html.escape(m['chapeu'])}</a></p>
@@ -426,7 +437,7 @@ def pagina_materia(m, outras):
     <div class="meta"><span>Por <b>Redação Guabiruba Mil Grau</b></span><time datetime="{m['dt'].isoformat()}">{data_longa(m['dt'])}</time>{atualizado}<span>{minutos_leitura(m)} min de leitura</span></div>
   </div>
   <figure class="capa">
-    <img src="capa.webp" alt="{html.escape(m.get('foto_alt', m.get('foto_legenda', '')))}" width="1600" height="900">
+    <img src="capa.webp?v={versao(m)}" alt="{html.escape(m.get('foto_alt', m.get('foto_legenda', '')))}" width="1600" height="900">
     {f'<figcaption>{html.escape(legenda)}</figcaption>' if legenda else ''}
   </figure>
   <div class="wrap estreito">
@@ -782,7 +793,7 @@ def main():
         "id": m["id"], "slug": m["slug"], "url": f"/noticias/{m['slug']}/", "curto": f"/n/{m['id']}",
         "chapeu": m["chapeu"], "titulo": m["titulo"], "linha_fina": m["linha_fina"],
         "data": m["dt"].isoformat(), "dataCurta": m["dt"].strftime("%d/%m"),
-        "mini": f"/noticias/{m['slug']}/mini.webp",
+        "mini": f"/noticias/{m['slug']}/mini.webp?v={versao(m)}",
         "fontes": [f.partition("|")[2].strip() for f in m["fontes"] if f.partition("|")[2].strip()],
     } for m in publicadas]
     (base / "lista.json").write_text(json.dumps(lista, ensure_ascii=False, indent=1), encoding="utf-8")
