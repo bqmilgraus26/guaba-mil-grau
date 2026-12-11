@@ -435,9 +435,9 @@ p{margin:0}
 .chapeu,.painel h3,.card h3 mark,.mt h3 mark,.ev .hora{color:var(--vermelho-txt)}
 .anuncie .chapeu,.feed .chapeu{color:var(--amarelo)}
 .feed .cab p{color:#d9d2c0}
-.topo .wrap{grid-template-areas:"palco" "logo" "lead" "acoes" "manchete" "verif"}
+.topo .wrap{grid-template-areas:"palco" "logo" "lead" "acoes"}
 @media (max-width:859px){.palco{width:min(58vw,270px)}}
-@media (min-width:860px){.topo .wrap{grid-template-areas:"logo palco" "lead palco" "acoes palco" "manchete palco" "verif palco"}}
+@media (min-width:860px){.topo .wrap{grid-template-areas:"logo palco" "lead palco" "acoes palco"}}
 .manchete{grid-area:manchete;display:grid;gap:.2rem;max-width:34rem;padding:.75rem 1rem;border-radius:var(--raio);background:rgba(17,17,17,.72);color:#fff;text-decoration:none;border-left:5px solid var(--amarelo);backdrop-filter:blur(4px)}
 .manchete[hidden]{display:none}
 .manchete span{font-family:var(--f-display);font-weight:900;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amarelo)}
@@ -506,12 +506,24 @@ p{margin:0}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
         Seguir @guabamilgrau</a>
     </div>
-    <a class="manchete" id="manchete" href="/noticias/" hidden><span>Agora na Guaba</span><b></b></a>
-    <span class="verif">✔ Página verificada · mais de 7 mil seguidores no Instagram</span>
   </div>
 </section>
 
 <main>
+<section class="secao noticias" id="noticias">
+  <div class="wrap">
+    <!-- MATERIAS (preenchido por /noticias/lista.json) -->
+    <div class="cab rev">
+      <span class="chapeu">Notícias da Guaba</span>
+      <h2>O que acontece em Guabiruba</h2>
+      <p>Matérias completas da nossa redação, com contexto e serviço.</p>
+    </div>
+    <div class="materias" id="materias" aria-label="Matérias da Guaba"></div>
+    <div class="todas acoes"><a class="btn btn-vermelho" href="/noticias/">Todas as notícias →</a></div>
+    <!-- /MATERIAS -->
+  </div>
+</section>
+
 <section class="secao flagrante" id="flagrante">
   <div class="wrap">
     <span class="etiqueta">Colabore com a página</span>
@@ -596,74 +608,6 @@ p{margin:0}
   </div>
 </section>
 
-<section class="secao noticias" id="noticias">
-  <div class="wrap">
-    <!-- MATERIAS (preenchido por /noticias/lista.json) -->
-    <div class="cab rev">
-      <span class="chapeu">Notícias da Guaba</span>
-      <h2>O que acontece em Guabiruba</h2>
-      <p>Matérias completas da nossa redação, com contexto e serviço.</p>
-    </div>
-    <div class="materias" id="materias" aria-label="Matérias da Guaba"></div>
-    <div class="todas acoes"><a class="btn btn-vermelho" href="/noticias/">Todas as notícias →</a></div>
-    <!-- /MATERIAS -->
-    <div class="cab-linha cab rev">
-      <div class="cab" style="margin:0">
-        <span class="chapeu">Últimas da Guaba</span>
-        <h2>O que deu o que falar</h2>
-        <p>O resumo do que saiu sobre Guabiruba, com o link da matéria original. Arrasta pro lado.</p>
-      </div>
-      <div class="setas" data-alvo="news">
-        <button class="seta" type="button" data-dir="-1" aria-label="Notícia anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button class="seta" type="button" data-dir="1" aria-label="Próxima notícia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
-    </div>
-    <div class="carrossel">
-      <div class="trilho-c news" id="news" tabindex="0" aria-label="Notícias">
-      <!-- NOTICIAS -->
-        <article class="card top">
-          <span class="selo-plantao">PLANTÃO GUABA</span>
-          <span class="tag">Cidade · 10/12</span>
-          <h3><mark>Buraco</mark> na Rua Guabiruba Sul segue preocupando motoristas</h3>
-          <p>O buraco continua aberto e quem passa pela rua precisa redobrar a atenção.</p>
-          <div class="fonte">Fonte: <a href="https://guabirubazeitung.com.br/buraco-na-rua-guabiruba-sul-segue-preocupando-motoristas/" target="_blank" rel="noopener">Guabiruba Zeitung</a></div>
-        </article>
-        <article class="card">
-          <span class="tag">Sorte · 10/12</span>
-          <h3>Apostas de Guabiruba acertam a <mark>quadra</mark> da Mega-Sena</h3>
-          <p>Apostadores da cidade acertaram quatro números no concurso 3097. O prêmio principal acumulou.</p>
-          <div class="fonte">Fonte: <a href="https://araguaiabrusque.com.br/apostas-de-brusque-e-guabiruba-acertam-a-quadra-do-concurso-3097-da-mega-sena/" target="_blank" rel="noopener">Araguaia</a></div>
-        </article>
-        <article class="card">
-          <span class="tag">Natal · 09/12</span>
-          <h3>Casal mantém viva a tradição das <mark>luzes de Natal</mark></h3>
-          <p>Um casal de Guabiruba enfeita a casa todos os anos e virou parada certa de quem passeia para ver as decorações.</p>
-          <div class="fonte">Fonte: <a href="https://omunicipio.com.br/cultura/veja-como-casal-de-guabiruba-mantem-viva-a-tradicao-das-luzes-de-natal/" target="_blank" rel="noopener">O Município</a></div>
-        </article>
-        <article class="card">
-          <span class="tag">Solidariedade · 08/12</span>
-          <h3>Brechó solidário tem produtos a partir de <mark>R$ 5</mark></h3>
-          <p>O brechó da PATA vende roupas e outros itens a partir de R$ 5, e a renda ajuda os animais acolhidos.</p>
-          <div class="fonte">Fonte: <a href="https://guabirubazeitung.com.br/brecho-solidario-da-pata-tera-pecas-a-partir-de-r-5/" target="_blank" rel="noopener">Guabiruba Zeitung</a></div>
-        </article>
-        <article class="card">
-          <span class="tag">Política · 08/12</span>
-          <h3>Câmara terá <mark>disputa</mark> pela presidência em 2027</h3>
-          <p>O vereador Jair Kohler confirmou a candidatura e disse que a intenção não é fazer oposição ao Executivo. Cavichioli também falou da vontade de presidir a Casa.</p>
-          <div class="fonte">Fonte: <a href="https://guabirubazeitung.com.br/a-intencao-nao-e-virar-oposicao-ao-executivo-diz-jair-kohler-sobre-presidencia-da-camara-de-guabiruba/" target="_blank" rel="noopener">Guabiruba Zeitung</a></div>
-        </article>
-        <article class="card">
-          <span class="tag">Cidade · 09/12</span>
-          <h3>Cras reúne famílias com <mark>entrega de brinquedos</mark></h3>
-          <p>O encontro teve entrega de brinquedos, sorteio e confraternização com as famílias atendidas.</p>
-          <div class="fonte">Fonte: <a href="https://omunicipio.com.br/cidadania/cras-realiza-encontro-de-familias-com-entrega-de-brinquedos-sorteio-e-confraternizacao-em-guabiruba/" target="_blank" rel="noopener">O Município</a></div>
-        </article>
-      <!-- /NOTICIAS -->
-      </div>
-      <div class="pontos" data-de="news" aria-hidden="true"></div>
-    </div>
-  </div>
-</section>
 
 
 <section class="secao grupo js-grupo" id="grupo" hidden>
@@ -794,7 +738,6 @@ var CONFIG = {
         $("#clima-det").textContent = "Umidade " + Math.round(c.relative_humidity_2m) + "% · vento " + v + " km/h · agora";
       }).catch(function () {});
   })();
-  carrossel("news");
   /* matérias próprias: as 3 mais recentes de /noticias/lista.json */
   (function () {
     var box = $("#materias"); if (!box) return;
