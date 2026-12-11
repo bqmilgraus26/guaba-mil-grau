@@ -89,6 +89,20 @@
 .clima[data-ceu=nublado] .nuvem,.clima[data-ceu=chuva] .nuvem,.clima[data-ceu=tempestade] .nuvem,.clima[data-ceu=neblina] .n1{display:block}
 .clima[data-ceu=chuva] .chuva,.clima[data-ceu=tempestade] .chuva,.clima[data-ceu=tempestade] .raio,.clima[data-ceu=neblina] .nevoa,.clima.ventando .vento{display:block}
 @media (prefers-reduced-motion:reduce){.ceu *,.ceu *::before{animation:none!important}.ceu .nuvem{left:55%}}
+
+/* banner de ocorrências do CBMSC (11/12, pedido do Jean) */
+.ocorr{background:var(--vinho);color:var(--branco)}
+.ocorr-cab{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
+.ocorr-ico{font-size:2rem;line-height:1;background:var(--vermelho);border-radius:50%;width:3.4rem;height:3.4rem;display:grid;place-items:center;flex:none}
+.ocorr .chapeu{color:var(--amarelo)}
+.ocorr h2{margin:0}
+.ocorr-lista{background:rgba(255,255,255,.08);border-radius:var(--raio);padding:1rem 1.1rem}
+.ocorr-lista li{border-color:rgba(255,255,255,.18)}
+.ocorr-lista b{font-size:1rem}
+.ocorr-lista small{color:var(--creme)}
+.ocorr-fonte{font-size:.78rem;opacity:.8;margin:.7rem 0 0}
+.formatos li{cursor:default}
+@media (min-width:1000px){.paineis{grid-template-columns:repeat(3,1fr)}}
 </style>
 <title>Guabiruba Mil Grau | Humor e notícias de Guabiruba, SC</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -471,9 +485,9 @@ p{margin:0}
     <nav aria-label="Seções">
       <ul>
         <li><a href="/noticias/">Notícias</a></li>
+        <li><a href="#agora">Agora</a></li>
         <li><a href="#flagrante">Enviar conteúdo</a></li>
         <li><a href="#anuncie">Parcerias</a></li>
-        <li><a href="#agora">Agora</a></li>
         <li><a href="#feed">Posts</a></li>
       </ul>
     </nav>
@@ -524,6 +538,62 @@ p{margin:0}
   </div>
 </section>
 
+
+
+
+
+
+<section class="secao agora" id="agora">
+  <div class="wrap">
+    <div class="cab rev">
+      <span class="chapeu">Agora em Guabiruba</span>
+      <h2>Clima, rio e serviços</h2>
+      <p>Previsão do tempo, nível do rio e falta de energia na cidade.</p>
+    </div>
+    <div class="agora-box">
+      <!-- AGORA -->
+      <p class="atualizado">Atualizado em 11/12, 08h18</p>
+      <div class="paineis">
+        <article class="painel clima" id="p-clima" data-ceu="tempestade">
+          <div class="ceu" aria-hidden="true"><span class="sol"></span><span class="nuvem n1"></span><span class="nuvem n2"></span><span class="nuvem n3"></span><span class="nevoa"></span><span class="chuva"><i style="left:11%;animation-delay:-0.00s;animation-duration:0.55s"></i><i style="left:48%;animation-delay:-0.53s;animation-duration:0.84s"></i><i style="left:85%;animation-delay:-0.06s;animation-duration:0.73s"></i><i style="left:22%;animation-delay:-0.59s;animation-duration:0.62s"></i><i style="left:59%;animation-delay:-0.12s;animation-duration:0.91s"></i><i style="left:96%;animation-delay:-0.65s;animation-duration:0.80s"></i><i style="left:33%;animation-delay:-0.18s;animation-duration:0.69s"></i><i style="left:70%;animation-delay:-0.71s;animation-duration:0.58s"></i><i style="left:7%;animation-delay:-0.24s;animation-duration:0.87s"></i><i style="left:44%;animation-delay:-0.77s;animation-duration:0.76s"></i><i style="left:81%;animation-delay:-0.30s;animation-duration:0.65s"></i><i style="left:18%;animation-delay:-0.83s;animation-duration:0.94s"></i><i style="left:55%;animation-delay:-0.36s;animation-duration:0.83s"></i><i style="left:92%;animation-delay:-0.89s;animation-duration:0.72s"></i><i style="left:29%;animation-delay:-0.42s;animation-duration:0.61s"></i><i style="left:66%;animation-delay:-0.95s;animation-duration:0.90s"></i><i style="left:3%;animation-delay:-0.48s;animation-duration:0.79s"></i><i style="left:40%;animation-delay:-0.01s;animation-duration:0.68s"></i></span><span class="raio"></span><span class="vento"><i></i><i></i><i></i><i></i></span></div>
+          <h3>Clima agora</h3>
+          <div class="grande"><b id="clima-temp">24°C</b></div>
+          <p class="cond" id="clima-cond">Tempestade</p>
+          <p class="miud" id="clima-det">Umidade 92% · vento 5 km/h</p>
+          <ul class="dias-prev"><li><b>sáb</b><span>⛈️</span><small>24° / 19°</small></li><li><b>dom</b><span>⛈️</span><small>29° / 22°</small></li><li><b>seg</b><span>⛈️</span><small>33° / 23°</small></li><li><b>ter</b><span>⛈️</span><small>32° / 23°</small></li></ul>
+        </article>
+        <article class="painel rio">
+          <h3>Nível do rio</h3>
+          <div class="grande"><b>1,29 m</b></div>
+          <p class="cond">Baixou 1 cm nas últimas 3 horas</p>
+          <svg class="spark" viewBox="-4 -4 228 68" aria-hidden="true"><polyline points="0.0,25.0 73.3,30.0 146.7,30.0 220.0,35.0" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          <p class="miud">Rio Itajaí-Mirim (estação de Brusque) · medição de 07/12, 18h10 · fonte: Defesa Civil de SC</p>
+        </article>
+        <article class="painel energia">
+          <h3>Falta de energia</h3>
+          <div class="grande"><b>0</b><span class="un">interrupções</span></div>
+          <p class="cond">Sem interrupções registradas em Guabiruba</p>
+          <p class="miud">Acidentais: 0 · programados: 0 · Celesc, 11/12, 08h15</p>
+        </article>
+      </div>
+      <!-- /AGORA -->
+    </div>
+  </div>
+</section>
+
+<section class="secao ocorr" id="ocorrencias">
+  <div class="wrap">
+    <div class="ocorr-cab">
+      <span class="ocorr-ico" aria-hidden="true">🚒</span>
+      <div><span class="chapeu">Corpo de Bombeiros</span><h2>Ocorrências em Guabiruba</h2></div>
+    </div>
+    <!-- OCORRENCIAS -->
+      <ul class="lista-oc ocorr-lista"><li><b>Bombeiros capturam dois lagartos em quintal na Rua Dez de Junho, em Guabiruba</b><small>Resgate · 10/12, 18h06</small></li></ul>
+      <!-- /OCORRENCIAS -->
+    <p class="ocorr-fonte">Fonte: Corpo de Bombeiros Militar de Santa Catarina (CBMSC)</p>
+  </div>
+</section>
+
 <section class="secao flagrante" id="flagrante">
   <div class="wrap">
     <span class="etiqueta">Colabore com a página</span>
@@ -553,62 +623,16 @@ p{margin:0}
     </div>
     <p class="fonte-num">Dados do Instagram da página, de 31/08 a 28/11/2026.</p>
     <ul class="formatos">
-      <li class="rev"><button class="formato" type="button" aria-expanded="false"><b>Post no feed</b><span>Arte ou carrossel no estilo da página, permanente no perfil.</span><em class="preco">R$ 399,99</em><small class="ver">Toque para ver o valor</small></button></li>
-      <li class="rev"><button class="formato" type="button" aria-expanded="false"><b>Stories</b><span>Divulgação rápida, com link direto para o seu WhatsApp ou site.</span><em class="preco">R$ 149,90</em><small class="ver">Toque para ver o valor</small></button></li>
-      <li class="rev"><button class="formato" type="button" aria-expanded="false"><b>Reels</b><span>Vídeo produzido no seu estabelecimento, com o humor da página.</span><em class="preco">R$ 499,90</em><small class="ver">Toque para ver o valor</small></button></li>
-      <li class="rev"><button class="formato" type="button" aria-expanded="false"><b>Sorteios e collabs</b><span>Publicação em parceria, exibida para os dois públicos.</span><em class="preco">R$ 599,90</em><small class="ver">Toque para ver o valor</small></button></li>
+      <li class="rev"><b>Post no feed</b><span>Arte ou carrossel no estilo da página, permanente no perfil.</span></li>
+      <li class="rev"><b>Stories</b><span>Divulgação rápida, com link direto para o seu WhatsApp ou site.</span></li>
+      <li class="rev"><b>Reels</b><span>Vídeo produzido no seu estabelecimento, com o humor da página.</span></li>
+      <li class="rev"><b>Sorteios e collabs</b><span>Publicação em parceria, exibida para os dois públicos.</span></li>
     </ul>
     <div class="acoes">
       <a class="btn btn-amarelo js-zap" data-msg="Olá! Gostaria de saber mais sobre parcerias com a Guabiruba Mil Grau." href="https://ig.me/m/guabamilgrau" target="_blank" rel="noopener"><span class="js-zap-rotulo">Solicitar proposta</span> →</a>
-      <a class="btn btn-contorno-claro" href="/midia-kit.pdf" target="_blank" rel="noopener" data-evento="baixar_midia_kit">Baixar mídia kit (PDF)</a>
     </div>
   </div>
 </section>
-
-<section class="secao agora" id="agora">
-  <div class="wrap">
-    <div class="cab rev">
-      <span class="chapeu">Agora em Guabiruba</span>
-      <h2>Clima, rio e serviços</h2>
-      <p>Previsão do tempo, nível do rio, falta de energia e as últimas ocorrências da cidade.</p>
-    </div>
-    <div class="agora-box">
-      <!-- AGORA -->
-      <p class="atualizado">Atualizado em 11/12, 08h18</p>
-      <div class="paineis">
-        <article class="painel clima" id="p-clima" data-ceu="tempestade">
-          <div class="ceu" aria-hidden="true"><span class="sol"></span><span class="nuvem n1"></span><span class="nuvem n2"></span><span class="nuvem n3"></span><span class="nevoa"></span><span class="chuva"><i style="left:11%;animation-delay:-0.00s;animation-duration:0.55s"></i><i style="left:48%;animation-delay:-0.53s;animation-duration:0.84s"></i><i style="left:85%;animation-delay:-0.06s;animation-duration:0.73s"></i><i style="left:22%;animation-delay:-0.59s;animation-duration:0.62s"></i><i style="left:59%;animation-delay:-0.12s;animation-duration:0.91s"></i><i style="left:96%;animation-delay:-0.65s;animation-duration:0.80s"></i><i style="left:33%;animation-delay:-0.18s;animation-duration:0.69s"></i><i style="left:70%;animation-delay:-0.71s;animation-duration:0.58s"></i><i style="left:7%;animation-delay:-0.24s;animation-duration:0.87s"></i><i style="left:44%;animation-delay:-0.77s;animation-duration:0.76s"></i><i style="left:81%;animation-delay:-0.30s;animation-duration:0.65s"></i><i style="left:18%;animation-delay:-0.83s;animation-duration:0.94s"></i><i style="left:55%;animation-delay:-0.36s;animation-duration:0.83s"></i><i style="left:92%;animation-delay:-0.89s;animation-duration:0.72s"></i><i style="left:29%;animation-delay:-0.42s;animation-duration:0.61s"></i><i style="left:66%;animation-delay:-0.95s;animation-duration:0.90s"></i><i style="left:3%;animation-delay:-0.48s;animation-duration:0.79s"></i><i style="left:40%;animation-delay:-0.01s;animation-duration:0.68s"></i></span><span class="raio"></span><span class="vento"><i></i><i></i><i></i><i></i></span></div>
-          <h3>Clima agora</h3>
-          <div class="grande"><b id="clima-temp">24°C</b></div>
-          <p class="cond" id="clima-cond">Tempestade</p>
-          <p class="miud" id="clima-det">Umidade 92% · vento 5 km/h</p>
-          <ul class="dias-prev"><li><b>sáb</b><span>⛈️</span><small>24° / 19°</small></li><li><b>dom</b><span>⛈️</span><small>29° / 22°</small></li><li><b>seg</b><span>⛈️</span><small>33° / 23°</small></li><li><b>ter</b><span>⛈️</span><small>32° / 23°</small></li></ul>
-        </article>
-        <article class="painel rio">
-          <h3>Nível do rio</h3>
-          <div class="grande"><b>1,29 m</b></div>
-          <p class="cond">Baixou 1 cm nas últimas 3 horas</p>
-          <svg class="spark" viewBox="-4 -4 228 68" aria-hidden="true"><polyline points="0.0,25.0 73.3,30.0 146.7,30.0 220.0,35.0" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
-          <p class="miud">Rio Itajaí-Mirim (estação de Brusque) · medição de 07/12, 18h10 · fonte: Defesa Civil de SC</p>
-        </article>
-        <article class="painel energia">
-          <h3>Falta de energia</h3>
-          <div class="grande"><b>0</b><span class="un">interrupções</span></div>
-          <p class="cond">Sem interrupções registradas em Guabiruba</p>
-          <p class="miud">Acidentais: 0 · programados: 0 · Celesc, 11/12, 08h15</p>
-        </article>
-        <article class="painel ocorrencias">
-          <h3>Ocorrências</h3>
-          <ul class="lista-oc"><li><b>Bombeiros capturam dois lagartos em quintal na Rua Dez de Junho, em Guabiruba</b><small>Resgate · 10/12, 18h06</small></li></ul>
-          <p class="miud">Fonte: Corpo de Bombeiros Militar de SC</p>
-        </article>
-      </div>
-      <!-- /AGORA -->
-    </div>
-  </div>
-</section>
-
-
 
 <section class="secao grupo js-grupo" id="grupo" hidden>
   <div class="wrap">
@@ -775,8 +799,8 @@ var CONFIG = {
       var agora = new Date(), d = new Date(agora.getFullYear(), +mt[2] - 1, +mt[1], +mt[3], +mt[4]);
       if (d - agora > 864e5) d.setFullYear(d.getFullYear() - 1);
       if (agora - d > 12 * 36e5) {
-        $$(".painel.rio, .painel.energia, .painel.ocorrencias").forEach(function (p) { p.hidden = true; });
-        at.textContent = "Clima ao vivo. Rio, energia e ocorrências voltam na próxima atualização.";
+        $$(".painel.rio, .painel.energia, #ocorrencias").forEach(function (p) { p.hidden = true; });
+        at.textContent = "Clima ao vivo. Rio e energia voltam na próxima atualização.";
       }
     }
 
