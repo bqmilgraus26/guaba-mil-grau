@@ -9,11 +9,12 @@ titulo_seo: Câmara de Guabiruba aprova orçamento de 2027 em 1ª votação
 titulo_arte: *Orçamento de 2027* passa na Câmara
 linha_fina_arte: Aprovado por unanimidade em 1ª votação. Parque, festas, educação e Samu entraram no debate.
 linha_fina: Os vereadores aprovaram por unanimidade a Lei Orçamentária Anual na sessão de terça-feira (1º). O presidente da Câmara citou R$ 900 mil para o parque e R$ 1,5 milhão para festividades ao pedir cautela nos gastos.
-foto: fotos/drone-centro-rio.jpg
-foto_foco: 50 45
-foto_legenda: Centro de Guabiruba visto de cima
-foto_alt: Vista aérea do Centro de Guabiruba, com a rua principal, casas e o rio
-foto_credito: Foto: Guabiruba Mil Grau
+foto: fotos/camara-guabiruba.jpg
+foto_foco: 50 50
+foto_layout: caixa
+foto_legenda: Prédio da Câmara de Vereadores de Guabiruba
+foto_alt: Vista aérea do prédio da Câmara de Guabiruba, em estilo enxaimel azul com telhado laranja
+foto_credito: Foto: Divulgação
 resumo:
 - A Câmara aprovou **por unanimidade**, em **primeira votação**, a **Lei Orçamentária Anual (LOA) de 2027**.
 - A votação foi na sessão ordinária de **terça-feira (1º de dezembro)**.
