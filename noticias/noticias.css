@@ -151,3 +151,4 @@ p{margin:0}
 .pagina-fixa{padding-block:2rem 3rem}
 .pagina-fixa h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.1;margin:.4rem 0 1.2rem}
 .pagina-fixa .atualizada{margin-top:2rem;color:var(--suave);font-size:.85rem}
+.corpo .foto video{width:100%;height:auto;max-height:82vh;border-radius:var(--raio);display:block;background:#000;margin:0 auto}

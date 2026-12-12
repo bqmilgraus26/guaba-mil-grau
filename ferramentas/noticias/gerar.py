@@ -93,6 +93,13 @@ IMG_RE = re.compile(r"^!\[([^\]]*)\]\(([^)\s]+)\)\s*$")
 
 def figura(legenda, src, fotos):
     arq, w, h = (fotos or {}).get(src, (src, "", ""))
+    if src.lower().endswith(".mp4"):
+        # vídeo no meio do texto: ![legenda](fotos/x.mp4); se existir fotos/x.jpg, vira a capa do vídeo
+        cap = f"<figcaption>{inline(legenda)}</figcaption>" if legenda.strip() else ""
+        capa = (fotos or {}).get(src + "#capa")
+        poster = f' poster="{html.escape(capa[0])}"' if capa else ""
+        dims = f' width="{capa[1]}" height="{capa[2]}"' if capa else ""
+        return f'<figure class="foto video"><video src="{html.escape(arq)}" controls playsinline preload="none"{poster}{dims} aria-label="{html.escape(sem_destaque(legenda))}"></video>{cap}</figure>'
     dims = f' width="{w}" height="{h}"' if w else ""
     cap = f"<figcaption>{inline(legenda)}</figcaption>" if legenda.strip() else ""
     return f'<figure class="foto"><img src="{html.escape(arq)}" alt="{html.escape(sem_destaque(legenda))}"{dims} loading="lazy" decoding="async">{cap}</figure>'
@@ -228,13 +235,23 @@ def gerar_imagens(m, pasta):
 def fotos_corpo(m, pasta):
     """Fotos do meio do texto (![legenda](fotos/x.jpg)): viram foto-N.webp na pasta da matéria."""
     fotos = {}
-    for arq in pasta.glob("foto-*.webp"):
+    for arq in [*pasta.glob("foto-*.webp"), *pasta.glob("video-*.mp4"), *pasta.glob("video-*.webp")]:
         arq.unlink()
     srcs = [IMG_RE.match(l.strip()).group(2) for l in m["corpo_md"].splitlines() if IMG_RE.match(l.strip())]
     for n, src in enumerate(dict.fromkeys(srcs), 1):
         origem = Path(src) if Path(src).is_absolute() else AQUI / src
         if not origem.exists():
             sys.exit(f"Foto do texto não encontrada: {origem}")
+        if origem.suffix.lower() == ".mp4":
+            shutil.copyfile(origem, pasta / f"video-{n}.mp4")
+            fotos[src] = (f"video-{n}.mp4", "", "")
+            capa = origem.with_suffix(".jpg")
+            if capa.exists():
+                img = ImageOps.exif_transpose(Image.open(capa)).convert("RGB")
+                img.thumbnail((1000, 1000), Image.LANCZOS)
+                img.save(pasta / f"video-{n}.webp", quality=78, method=6)
+                fotos[src + "#capa"] = (f"video-{n}.webp", img.width, img.height)
+            continue
         img = ImageOps.exif_transpose(Image.open(origem)).convert("RGB")
         img.thumbnail((1400, 1400), Image.LANCZOS)
         nome = f"foto-{n}.webp"
