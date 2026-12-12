@@ -32,37 +32,33 @@ O acesso ao Caminho da Tradição fica sob uma grande tenda, com o pórtico de e
 
 ![O pórtico de entrada do Caminho da Tradição, com as filas numeradas, no começo da noite](fotos/pelznickelplatz-primeiro-dia/entrada-caminho.jpg)
 
+![Visitantes na fila organizada com cordões, a caminho da entrada do percurso](fotos/pelznickelplatz-primeiro-dia/fila-entrada.jpg)
+![O letreiro da Sociedade do Pelznickel no começo da trilha](fotos/pelznickelplatz-primeiro-dia/letreiro-sociedade.jpg)
+
 ## São Nicolau e as Christkindls na praça
 
 Por volta das **19h**, **São Nicolau** atravessou a **Praça de Alimentação** com seu cajado, a mitra e uma lanterna na mão, acompanhado das **Christkindls**, de véus brancos. O cortejo passou no meio das mesas e do público, com muita gente registrando a cena pelo celular. No telão do palco, a frase que resume o espírito do evento: **“O Natal mais tradicional do Brasil”**.
 
-![São Nicolau, com lanterna e cajado, caminha entre o público na Praça de Alimentação](fotos/pelznickelplatz-primeiro-dia/sao-nicolau-praca.jpg)
-![As Christkindls diante do telão com a frase “O Natal mais tradicional do Brasil”](fotos/pelznickelplatz-primeiro-dia/christkindls-telao.jpg)
+![São Nicolau e as Christkindls caminham entre o público na Praça de Alimentação](fotos/pelznickelplatz-primeiro-dia/sao-nicolau-praca.jpg)
 
 ## O Caminho da Tradição
 
 O percurso começa numa trilha pela mata, iluminada em verde e vermelho, com o letreiro da **Sociedade do Pelznickel** logo no início e placas convidando o visitante a seguir em frente. Ao longo do caminho, personagens caracterizados recebem o público em cada parada.
 
-![O letreiro da Sociedade do Pelznickel no começo da trilha](fotos/pelznickelplatz-primeiro-dia/letreiro-sociedade.jpg)
 ![Personagem de capa vermelha na trilha coberta do percurso](fotos/pelznickelplatz-primeiro-dia/capa-vermelha-trilha.jpg)
-
-![Personagem de capuz e lanterna conversa com os visitantes no caminho](fotos/pelznickelplatz-primeiro-dia/personagem-lanterna.jpg)
-![São Nicolau recebe as famílias numa casinha branca iluminada de azul](fotos/pelznickelplatz-primeiro-dia/sao-nicolau-casa.jpg)
 
 Uma das paradas mais bonitas é o **presépio vivo**: Maria, José e o Menino Jesus numa gruta enfeitada, cercados por anjos e figurantes, sob uma estrela iluminada. Logo adiante, as **Christkindls** esperam o público numa casinha de madeira com cortinas brancas, onde as crianças podem chegar perto.
 
-![O presépio vivo, com Maria e o Menino Jesus cercados de anjos](fotos/pelznickelplatz-primeiro-dia/presepio.jpg)
-![As Christkindls recebem um visitante na casinha de cortinas brancas](fotos/pelznickelplatz-primeiro-dia/christkindls-casa.jpg)
+![O presépio vivo, sob a estrela iluminada](fotos/pelznickelplatz-primeiro-dia/presepio.jpg)
 
 ## As casas novas
 
-Nesta edição, a Sociedade estreou a **Casa da Oma**, montada na nova construção em estilo **enxaimel**, e a **Casa de Chás**, que homenageia os saberes das **benzedeiras**. Por dentro, os ambientes imitam as casas dos antepassados: paredes de tijolo com madeira aparente, cristaleira, imagens antigas, flores, árvore de Natal e luz baixa. Nossa reportagem encontrou ali um personagem vestido de pele e chapéu, que conversava com as famílias.
+Nesta edição, a Sociedade estreou a **Casa da Oma**, montada na nova construção em estilo **enxaimel**, e a **Casa de Chás**, que homenageia os saberes das **benzedeiras**. Por dentro, os ambientes imitam as casas dos antepassados: paredes de tijolo com madeira aparente, cristaleira, cortinas, móveis antigos e luz baixa. Ali dentro, um personagem vestido de pele e chapéu recebia as famílias.
 
-![Personagem vestido de pele conversa com visitantes dentro da construção enxaimel](fotos/pelznickelplatz-primeiro-dia/enxaimel-visitantes.jpg)
-![Interior da construção enxaimel, com árvore de Natal, cristaleira e flores](fotos/pelznickelplatz-primeiro-dia/enxaimel-interior.jpg)
+![Personagem vestido de pele e chapéu dentro da construção enxaimel](fotos/pelznickelplatz-primeiro-dia/personagem-pele.jpg)
+![Interior da construção enxaimel, com cristaleira, cortinas e móveis antigos](fotos/pelznickelplatz-primeiro-dia/enxaimel-interior.jpg)
 
-![Mesa posta com velas, louça e toalha de renda num dos ambientes do percurso](fotos/pelznickelplatz-primeiro-dia/mesa-posta.jpg)
-![Sala com bule, xícaras e árvore de Natal num dos ambientes do caminho](fotos/pelznickelplatz-primeiro-dia/sala-arvore.jpg)
+![Galpão de madeira enfeitado com árvore de Natal e luzes](fotos/pelznickelplatz-primeiro-dia/salao-arvore.jpg)
 
 ## Os Pelznickels na mata
 
@@ -74,6 +70,9 @@ Na parte final do caminho, na mata, sob luzes vermelhas, roxas e verdes, os **Pe
 ![O rosto de um Pelznickel sob a luz vermelha](fotos/pelznickelplatz-primeiro-dia/pelznickel-rosto.jpg)
 
 ![Pelznickel com corrente na mão ao lado da lenha empilhada](fotos/pelznickelplatz-primeiro-dia/pelznickel-corrente-noite.jpg)
+
+![Pelznickels junto à cabana de madeira, sob luz rosa](fotos/pelznickelplatz-primeiro-dia/pelznickels-cabana.jpg)
+![Pelznickel ao lado do poço iluminado de azul](fotos/pelznickelplatz-primeiro-dia/pelznickel-poco.jpg)
 
 ## Veja o vídeo
 
