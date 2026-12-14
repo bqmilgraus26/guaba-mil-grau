@@ -10,7 +10,7 @@ CSS = """
 /* MATERIAS-CSS: matérias próprias (página /noticias/) */
 .materias{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);margin-bottom:2.2rem}
 @media (min-width:760px){.materias{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.mt{background:var(--card);border-radius:calc(var(--raio) + 4px);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--linha),0 10px 30px -18px rgba(0,0,0,.35);transition:transform .25s}
+.mt{background:var(--card);color:var(--fg);border-radius:calc(var(--raio) + 4px);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--linha),0 10px 30px -18px rgba(0,0,0,.35);transition:transform .25s}
 .mt:hover{transform:translateY(-5px)}
 .mt img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--linha)}
 .mt div{padding:1rem 1.1rem 1.2rem;display:grid;gap:.45rem}
