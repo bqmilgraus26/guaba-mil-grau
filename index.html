@@ -391,7 +391,8 @@ p{margin:0}
 .anuncie .cab p{color:#dfe9ff}
 .numeros{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-bottom:.6rem}
 .fonte-num{font-size:.78rem;color:#dfe9ff;opacity:.85;margin-bottom:1.6rem}
-@media (min-width:760px){.numeros{grid-template-columns:repeat(4,1fr)}}
+.numeros .num:last-child:nth-child(odd){grid-column:1/-1}
+@media (min-width:760px){.numeros{grid-template-columns:repeat(3,1fr)}.numeros .num:last-child:nth-child(odd){grid-column:auto}}
 .num{background:var(--branco);color:var(--preto);border-radius:var(--raio);padding:.9rem .7rem;display:grid;gap:.2rem;min-width:0}
 .num b{font-family:var(--f-display);font-weight:900;font-size:clamp(1.4rem,6vw,2.2rem);line-height:1;color:var(--azul);font-variant-numeric:tabular-nums}
 .num span{font-size:.76rem;font-weight:700;line-height:1.25}
@@ -635,7 +636,6 @@ p{margin:0}
     <div class="numeros rev">
       <div class="num"><b>2,4 mi</b><span>visualizações em 90 dias</span></div>
       <div class="num"><b>198 mil</b><span>pessoas alcançadas em 90 dias</span></div>
-      <div class="num"><b>40%</b><span>do público mora em Guabiruba</span></div>
       <div class="num"><b>60%</b><span>tem entre 25 e 44 anos</span></div>
     </div>
     <p class="fonte-num">Dados do Instagram da página, de 15/09 a 13/12/2026.</p>
