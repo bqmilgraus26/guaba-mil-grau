@@ -40,5 +40,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # 14/12: o GitHub às vezes ainda não lista o artefato logo após o upload ("No artifacts named github-pages").
+      - name: Esperar o artefato ficar disponível
+        run: sleep 30
       - id: deploy
         uses: actions/deploy-pages@v4
