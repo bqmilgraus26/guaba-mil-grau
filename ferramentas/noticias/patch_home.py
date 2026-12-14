@@ -18,8 +18,6 @@ CSS = """
 .mt h3{font-size:1.15rem;font-weight:900;line-height:1.18}
 .mt h3 mark{background:none;color:var(--vermelho)}
 .mt small{font-size:.78rem;font-weight:700;color:var(--suave)}
-.mt:first-child{background:var(--preto);color:var(--branco)}
-.mt:first-child small{color:#d8d2c2}
 @media (max-width:759px){.mt:not(:first-child){flex-direction:row}.mt:not(:first-child) img{width:38%;aspect-ratio:1;flex:none}.mt:not(:first-child) h3{font-size:1rem}}
 .todas{margin:0 0 3rem}
 /* /MATERIAS-CSS */
