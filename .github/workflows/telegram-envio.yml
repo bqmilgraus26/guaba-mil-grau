@@ -1,0 +1,26 @@
+# Envio avulso de arte + legenda para o Telegram (mesmo bot e chat das matérias).
+# Coloque a arte e um legenda.txt em ferramentas/telegram-envios/<pasta>/ e dê push.
+name: Envio avulso no Telegram
+
+on:
+  push:
+    paths:
+      - ferramentas/telegram-envios/**
+
+concurrency:
+  group: telegram-envio
+  cancel-in-progress: false
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Enviar
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ANTES: ${{ github.event.before }}
+        run: python3 ferramentas/telegram-envio.py
