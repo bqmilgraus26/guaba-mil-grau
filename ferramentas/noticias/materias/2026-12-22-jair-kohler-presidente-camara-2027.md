@@ -9,11 +9,12 @@ titulo_seo: Jair Kohler é eleito presidente da Câmara de Guabiruba
 titulo_arte: Câmara tem *novo presidente* para 2027
 linha_fina_arte: Jair Kohler (PP) teve 6 dos 9 votos. Chapa inédita junta PP e MDB, rivais históricos na cidade.
 linha_fina: O vereador do PP recebeu 6 dos 9 votos na última sessão do ano e comanda o Legislativo a partir de janeiro. A chapa, a única inscrita, junta pela primeira vez PP e MDB, rivais históricos na cidade, com participação do Podemos.
-foto: fotos/arte-mesa-camara-2027.jpg
+foto: fotos/camara-guabiruba.jpg
+foto_foco: 50 50
 foto_layout: caixa
-foto_legenda: Composição da Mesa Diretora da Câmara de Vereadores de Guabiruba para 2027 e 2028
-foto_alt: Arte com a nova Mesa Diretora: presidente Jair Kohler (PP), vice Freddy Nagel (MDB), 1º secretário Xande Pereira (PP) e 2º secretário Justavo Barroso e Silva (Podemos)
-foto_credito: Arte: Guabiruba Mil Grau
+foto_legenda: Prédio da Câmara de Vereadores de Guabiruba, onde a nova Mesa Diretora toma posse em janeiro
+foto_alt: Vista aérea do prédio da Câmara de Guabiruba, em estilo enxaimel azul com telhado laranja
+foto_credito: Foto: Divulgação
 resumo:
 - O vereador **Jair Kohler (PP)** foi eleito **presidente da Câmara de Guabiruba** para **2027 e 2028**, na sessão de **segunda-feira (21)**.
 - A chapa, **a única inscrita**, teve **6 dos 9 votos**. Houve **3 abstenções**.

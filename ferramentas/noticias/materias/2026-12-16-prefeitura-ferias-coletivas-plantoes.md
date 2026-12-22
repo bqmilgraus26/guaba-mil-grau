@@ -9,11 +9,11 @@ titulo_seo: Prefeitura de Guabiruba em férias: o que funciona e plantões
 titulo_arte: Prefeitura em *férias*: o que funciona
 linha_fina_arte: Recesso vai de 21/12 a 11/01. Saúde, coleta de lixo e plantões seguem. Veja horários e telefones.
 linha_fina: O recesso dos servidores vai de 21 de dezembro a 11 de janeiro, e o atendimento volta no dia 12, às 13h. Saúde, transporte de pacientes, assistência social, Conselho Tutelar e coleta de lixo seguem com horários especiais e plantões.
-foto: fotos/arte-recesso-prefeitura-2026.jpg
+foto: fotos/drone-centro-rio.jpg
 foto_layout: caixa
-foto_legenda: Recesso da Prefeitura de Guabiruba vai de 21 de dezembro de 2026 a 11 de janeiro de 2027
-foto_alt: Arte com calendário: recesso da Prefeitura de Guabiruba de 21/12 a 11/01, retorno em 12/01 às 13h
-foto_credito: Arte: Guabiruba Mil Grau
+foto_legenda: Centro de Guabiruba visto de cima
+foto_alt: Vista aérea do centro de Guabiruba, com a avenida principal, casas e o rio entre a mata
+foto_credito: Foto: Guabiruba Mil Grau
 resumo:
 - As **férias coletivas** dos servidores da Prefeitura vão de **21 de dezembro a 11 de janeiro**. O último dia de expediente normal é **sexta (18)**.
 - O atendimento volta na **terça, 12 de janeiro, às 13h**.
