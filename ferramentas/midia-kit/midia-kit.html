@@ -1,74 +1,214 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Mídia kit Guabiruba Mil Grau</title>
 <style>
-@font-face{font-family:M;font-weight:500;src:url(../../assets/fonts/montserrat-latin-500-normal.woff2)}
-@font-face{font-family:M;font-weight:700;src:url(../../assets/fonts/montserrat-latin-700-normal.woff2)}
-@font-face{font-family:M;font-weight:800;src:url(../../assets/fonts/montserrat-latin-800-normal.woff2)}
-@font-face{font-family:M;font-weight:900;src:url(../../assets/fonts/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:M;font-weight:500;src:url(../../assets/fonts/montserrat-latin-500-normal.woff2)}@font-face{font-family:M;font-weight:700;src:url(../../assets/fonts/montserrat-latin-700-normal.woff2)}@font-face{font-family:M;font-weight:800;src:url(../../assets/fonts/montserrat-latin-800-normal.woff2)}@font-face{font-family:M;font-weight:900;src:url(../../assets/fonts/montserrat-latin-900-normal.woff2)}
 @page{size:A4;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:M,Arial,sans-serif;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.pg{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always}
-.capa{background:#111 url(../../assets/portal-mobile-828.webp) center 30%/cover;color:#fff}
-.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.15),rgba(17,17,17,.35) 45%,rgba(17,17,17,.95))}
-.capa .in{position:absolute;left:18mm;right:18mm;bottom:22mm;z-index:2}
-.capa img.logo{width:120mm;filter:drop-shadow(0 3mm 0 rgba(0,0,0,.35))}
-.etq{display:inline-block;background:#FFD600;color:#111;font-weight:900;font-size:10pt;letter-spacing:.12em;text-transform:uppercase;padding:2mm 4mm;border-radius:99px;margin-bottom:6mm}
-.capa h1{font-weight:900;font-size:30pt;line-height:1.05;text-transform:uppercase;margin:8mm 0 4mm}
-.capa p{font-weight:700;font-size:13pt;max-width:150mm;line-height:1.4}
-.azul{background:#1F5FC8;color:#fff;padding:13mm 18mm 11mm}
-.chap{font-weight:900;font-size:10pt;letter-spacing:.14em;text-transform:uppercase;color:#FFD600}
-h2{font-weight:900;font-size:24pt;line-height:1.05;text-transform:uppercase;margin:3mm 0 4mm}
-.azul p.t{font-size:11pt;line-height:1.5;max-width:165mm}
-.nums{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:7mm 0 2mm}
-.num{background:#fff;color:#1F5FC8;border-radius:5mm;padding:5mm 6mm}
-.num b{display:block;font-weight:900;font-size:26pt;line-height:1}
-.num span{display:block;color:#111;font-weight:700;font-size:10pt;margin-top:1.5mm}
-.fonte{font-size:8.5pt;opacity:.85;margin-top:2mm}
-.creme{background:#FFF6E6;padding:12mm 18mm 0}
-.creme .chap{color:#C8121A}
-.fmts{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:5mm}
+.pg{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#FFF6E6}
+.pg:last-child{page-break-after:auto}
+.etq{display:inline-block;background:#FFD600;color:#111;font-weight:900;font-size:9.5pt;letter-spacing:.12em;text-transform:uppercase;padding:1.8mm 4mm;border-radius:99px}
+.etq.v{background:#FE2A2A;color:#fff}
+.etq.a{background:#1F5FC8;color:#fff}
+h2{font-weight:900;font-size:27pt;line-height:1.02;text-transform:uppercase;margin:5mm 0 5mm}
+p.t{font-size:12.5pt;line-height:1.6;font-weight:500;color:#2b2a22}
+.pad{padding:18mm 18mm 0}
+.rod{position:absolute;left:18mm;right:18mm;bottom:9mm;display:flex;justify-content:space-between;font-size:8pt;font-weight:700;color:#8a836f;letter-spacing:.06em;text-transform:uppercase}
+.escuro .rod{color:rgba(255,255,255,.6)}
+
+/* capa */
+.capa{background:#111 url(img/capa-portal.jpg) center/cover;color:#fff}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.55),rgba(17,17,17,.1) 30%,rgba(17,17,17,.35) 55%,rgba(17,17,17,.97) 88%)}
+.capa .topo{position:absolute;top:16mm;left:18mm;right:18mm;z-index:2;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:10pt;letter-spacing:.1em;text-transform:uppercase}
+.capa .in{position:absolute;left:18mm;right:18mm;bottom:24mm;z-index:2}
+.capa img.logo{width:128mm;display:block;margin:0 0 8mm -2mm;filter:drop-shadow(0 2.5mm 0 rgba(0,0,0,.4))}
+.capa h1{font-weight:900;font-size:34pt;line-height:1.02;text-transform:uppercase;margin-bottom:5mm}
+.capa h1 span{color:#FFD600}
+.capa p{font-weight:600;font-size:13pt;max-width:150mm;line-height:1.45;opacity:.92}
+.capa .tags{margin-top:8mm;display:flex;gap:2.5mm;flex-wrap:wrap}
+.capa .tags span{border:.5mm solid rgba(255,255,255,.7);border-radius:99px;padding:1.6mm 4mm;font-size:9pt;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+
+/* quem somos */
+.foto{height:128mm;background:url(img/drone-portal.jpg) center 30%/cover;position:relative}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,246,230,0) 60%,#FFF6E6)}
+.pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:7mm}
+.pil{background:#fff;border:.6mm solid #111;border-radius:5mm;padding:6mm 5mm;box-shadow:0 1.5mm 0 #111}
+.pil b{display:block;font-weight:900;font-size:14pt;text-transform:uppercase;margin-bottom:2mm}
+.pil:nth-child(1) b{color:#FE2A2A}.pil:nth-child(2) b{color:#1F5FC8}.pil:nth-child(3) b{color:#5C623B}
+.pil span{font-size:10.5pt;line-height:1.45;color:#4a4634;font-weight:500}
+
+/* números */
+.azul{background:#1F5FC8;color:#fff}
+.azul h2{color:#fff}
+.azul p.t{color:rgba(255,255,255,.9)}
+.grande{display:flex;align-items:flex-end;gap:6mm;margin:12mm 0 10mm}
+.grande b{font-weight:900;font-size:96pt;line-height:.85;color:#FFD600}
+.grande span{font-weight:800;font-size:16pt;line-height:1.25;padding-bottom:2mm}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.num{background:#fff;color:#1F5FC8;border-radius:4mm;padding:6mm 4.5mm}
+.num b{display:block;font-weight:900;font-size:24pt;line-height:1}
+.num span{display:block;color:#111;font-weight:700;font-size:9.5pt;line-height:1.3;margin-top:1.5mm}
+.publico{display:grid;grid-template-columns:1fr 1.35fr;gap:5mm;margin-top:9mm}
+.cx{background:rgba(255,255,255,.1);border:.4mm solid rgba(255,255,255,.3);border-radius:5mm;padding:7mm 6mm}
+.cx h3{font-weight:900;font-size:10pt;letter-spacing:.12em;text-transform:uppercase;color:#FFD600;margin-bottom:4mm}
+.gen{display:flex;height:12mm;border-radius:99px;overflow:hidden;margin:2mm 0 3mm}
+.gen i{background:#FE2A2A}.gen u{background:#73C4E9;flex:1}
+.leg{display:flex;justify-content:space-between;font-weight:800;font-size:10pt}
+.leg small{display:block;font-weight:600;font-size:8.5pt;opacity:.8}
+.bar{display:grid;grid-template-columns:20mm 1fr 14mm;align-items:center;gap:3mm;margin:3.5mm 0;font-size:10.5pt;font-weight:700}
+.bar i{display:block;height:7mm;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.bar u{display:block;height:100%;background:#FFD600;border-radius:99px}
+.bar b{text-align:right;font-weight:900}
+.fonte{font-size:9pt;opacity:.75;margin-top:8mm;font-weight:600}
+
+/* onde aparece */
+.canais{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:6mm}
+.can{border-radius:5mm;padding:5mm;color:#fff;min-height:44mm}
+.can:nth-child(1){background:#FE2A2A}.can:nth-child(2){background:#1F5FC8}.can:nth-child(3){background:#5C623B}
+.can small{display:block;font-weight:800;font-size:8pt;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.can b{display:block;font-weight:900;font-size:13pt;margin:1.5mm 0 2mm}
+.can span{font-size:9.2pt;line-height:1.45;font-weight:500}
+.posts{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:7mm}
+.posts img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3mm;display:block}
+.cap{font-size:9pt;font-weight:700;color:#8a836f;margin-top:3mm}
+
+/* formatos */
+.fmts{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:6mm}
 .f{background:#fff;border:.6mm solid #111;border-radius:5mm;padding:5mm 6mm;box-shadow:0 1.5mm 0 #111}
-.f b{font-weight:900;font-size:13pt;display:block}
-.f span{display:block;font-size:9.5pt;line-height:1.45;margin:1.5mm 0 3mm;color:#4a4634}
-.f em{font-style:normal;font-weight:900;font-size:17pt;color:#C8121A}
-.extras{margin-top:5mm;font-size:10pt;line-height:1.6}
-.posts{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:4mm}
-.posts img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3mm}
-.contato{position:absolute;left:0;right:0;bottom:0;background:#D0121A;color:#fff;padding:9mm 18mm;display:flex;justify-content:space-between;align-items:center}
-.contato b{font-weight:900;font-size:15pt;display:block}
-.contato span{font-size:10.5pt;font-weight:700}
-.contato .r{text-align:right;font-size:11pt;font-weight:800;line-height:1.6}
+.f b{font-weight:900;font-size:13.5pt;display:block}
+.f span{display:block;font-size:9.8pt;line-height:1.45;margin-top:1.5mm;color:#4a4634;font-weight:500}
+.f em{display:block;font-style:normal;font-weight:900;font-size:17pt;color:#C8121A;margin-top:3mm}
+.fmts.tres{grid-template-columns:repeat(2,1fr)}
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:4mm}
+.pr{background:#111;color:#fff;border-radius:5mm;padding:5mm 6mm}
+.pr b{display:block;font-weight:900;font-size:12pt}
+.pr span{display:block;font-size:9.5pt;opacity:.8;margin-top:1mm;font-weight:500}
+.pr em{display:block;font-style:normal;font-weight:900;font-size:16pt;color:#FFD600;margin-top:2mm}
+h3.sub{font-weight:900;font-size:13pt;text-transform:uppercase;margin:8mm 0 1mm}
+h3.sub small{font-weight:700;font-size:9.5pt;text-transform:none;color:#8a836f;margin-left:2mm}
+.pks{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:3mm}
+.pk{position:relative;background:#fff;border:.6mm solid #111;border-radius:5mm;padding:5mm 6mm;box-shadow:0 1.5mm 0 #111}
+.pk.az{background:#1F5FC8;color:#fff;border-color:#0d3a85;box-shadow:0 1.5mm 0 #0d3a85}
+.pk .off{position:absolute;top:4mm;right:4mm;background:#FFD600;color:#111;font-weight:900;font-size:10pt;padding:1mm 3mm;border-radius:99px}
+.pk b{display:block;font-weight:900;font-size:13.5pt}
+.pk p{font-size:9.3pt;margin-top:1mm;font-weight:500;opacity:.85}
+.pk ul{list-style:none;margin:3mm 0;font-size:10pt;font-weight:700;line-height:1.6}
+.pk ul li::before{content:"✓ ";color:#FE2A2A}
+.pk.az ul li::before{color:#FFD600}
+.pk s{display:block;font-size:9.5pt;font-weight:600;opacity:.6}
+.pk em{display:block;font-style:normal;font-weight:900;font-size:19pt;color:#C8121A;line-height:1.1}
+.pk.az em{color:#FFD600}
+.pk em small{font-size:10pt;font-weight:800}
+.extras{margin-top:5mm;font-size:10.5pt;line-height:1.55;font-weight:500}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:6mm}
+.passo b{display:inline-flex;align-items:center;justify-content:center;width:9mm;height:9mm;border-radius:50%;background:#111;color:#FFD600;font-weight:900;font-size:11pt;margin-bottom:2mm}
+.passo span{display:block;font-size:9.5pt;line-height:1.45;font-weight:600}
+.contato{position:absolute;left:0;right:0;bottom:0;background:#D0121A;color:#fff;padding:9mm 18mm 15mm;display:grid;grid-template-columns:1fr auto;gap:8mm;align-items:center}
+.contato h3{font-weight:900;font-size:21pt;text-transform:uppercase;line-height:1.05}
+.contato p{font-size:10.5pt;font-weight:600;margin:2mm 0 4mm;opacity:.95}
+.contato .r{font-size:11pt;font-weight:800;line-height:1.7}
+.contato .qr{background:#fff;border-radius:4mm;padding:2.5mm;text-align:center;color:#111;font-size:7.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.contato .qr img{width:34mm;display:block;margin-bottom:1mm}
+.contato .rod{bottom:5mm;color:rgba(255,255,255,.65)}
 </style></head><body>
-<section class="pg capa"><div class="in">
-<span class="etq">Mídia kit 2026</span><br>
-<img class="logo" src="../../assets/logotipo-44.webp" alt="">
-<h1>Sua marca para o público de Guabiruba</h1>
+
+<section class="pg capa escuro">
+<div class="topo"><span>Mídia kit 2026</span><span>@guabamilgrau</span></div>
+<div class="in">
+<img class="logo" src="img/logo-44.png" alt="Guabiruba Mil Grau">
+<h1>A cidade inteira<br>passa por <span>aqui.</span></h1>
 <p>Humor e notícia de Guabiruba, SC. A página que a cidade acompanha, comenta e compartilha.</p>
+<div class="tags"><span>Instagram verificado</span><span>Site de notícias</span><span>Grupo no WhatsApp</span></div>
 </div></section>
-<section class="pg" style="background:#FFF6E6">
-<div class="azul">
-<span class="chap">Por que anunciar</span>
-<h2>Quem vive a cidade, segue a Guaba</h2>
-<p class="t">A Guabiruba Mil Grau fala diretamente com quem vive, trabalha e circula em Guabiruba. Criamos ações com a linguagem da página, que o público acompanha e compartilha. Perfil verificado, com mais de 7 mil seguidores no Instagram, site de notícias próprio e atendimento pelo WhatsApp.</p>
+
+<section class="pg">
+<div class="foto"></div>
+<div class="pad" style="padding-top:2mm">
+<span class="etq v">Quem somos</span>
+<h2>Feita em Guabiruba,<br>para Guabiruba</h2>
+<p class="t">A Guabiruba Mil Grau faz parte da família Brusque Mil Grau e tem o olhar voltado para quem vive em Guabiruba. Contamos o que acontece nos bairros, da mudança no trânsito à passagem do Pelznickel em dezembro, com informação conferida e o bom humor que é a cara da página. Por isso o público não só segue: comenta, marca os amigos e manda conteúdo.</p>
+<div class="pilares">
+<div class="pil"><b>Humor</b><span>Memes com o sotaque e as tradições da cidade, que viralizam e trazem gente nova todo mês.</span></div>
+<div class="pil"><b>Notícia</b><span>Matérias completas no site, com contexto e serviço, divulgadas no Instagram e no grupo.</span></div>
+<div class="pil"><b>Serviço</b><span>Clima, nível do rio, falta de luz e ocorrências dos Bombeiros, atualizados todos os dias.</span></div>
+</div></div>
+<div class="rod"><span>Guabiruba Mil Grau</span><span>Mídia kit 2026</span></div>
+</section>
+
+<section class="pg azul escuro">
+<div class="pad">
+<span class="etq">Audiência</span>
+<h2>Números que a<br>Guaba entrega</h2>
+<div class="grande"><b>2,6 mi</b><span>visualizações<br>em 90 dias</span></div>
 <div class="nums">
-<div class="num"><b>2,6 mi</b><span>visualizações em 90 dias</span></div>
 <div class="num"><b>89 mil</b><span>pessoas alcançadas em 90 dias</span></div>
+<div class="num"><b>7,3 mil</b><span>seguidores, +16% no período</span></div>
 <div class="num"><b>40%</b><span>do público mora em Guabiruba</span></div>
-<div class="num"><b>60%</b><span>tem entre 25 e 44 anos</span></div>
+<div class="num"><b>1 mi</b><span>de views no Reels de maior alcance</span></div>
 </div>
-<p class="fonte">Dados do Instagram da página, de 31/08 a 28/11/2026.</p>
+<div class="publico">
+<div class="cx"><h3>Gênero</h3>
+<div class="gen"><i style="width:52.7%"></i><u></u></div>
+<div class="leg"><div>52,7%<small>mulheres</small></div><div style="text-align:right">47,3%<small>homens</small></div></div>
+<p style="font-size:9.3pt;line-height:1.45;margin-top:4mm;font-weight:600;opacity:.9">Público equilibrado, com leve maioria feminina: quem decide boa parte das compras da casa.</p>
 </div>
-<div class="creme">
-<span class="chap">Formatos</span>
-<div class="fmts">
-<div class="f"><b>Post no feed</b><span>Arte ou carrossel no estilo da página, permanente no perfil.</span><em>R$ 399,99</em></div>
-<div class="f"><b>Stories</b><span>Divulgação rápida, com link direto para o seu WhatsApp ou site.</span><em>R$ 149,90</em></div>
-<div class="f"><b>Reels</b><span>Vídeo produzido no seu estabelecimento, com o humor da página.</span><em>R$ 499,90</em></div>
-<div class="f"><b>Sorteios e collabs</b><span>Publicação em parceria, exibida para os dois públicos.</span><em>R$ 599,90</em></div>
+<div class="cx"><h3>Faixa etária</h3><div class="bar"><span>25 a 34</span><i><u style="width:93%"></u></i><b>29,7%</b></div><div class="bar"><span>35 a 44</span><i><u style="width:95%"></u></i><b>30,3%</b></div><div class="bar"><span>45 a 54</span><i><u style="width:58%"></u></i><b>18,6%</b></div><div class="bar"><span>Outras</span><i><u style="width:67%"></u></i><b>21,4%</b></div>
+<p style="font-size:9.3pt;line-height:1.45;margin-top:3mm;font-weight:600;opacity:.9">60% tem entre 25 e 44 anos: adultos com renda, família e poder de compra.</p></div>
 </div>
-<p class="extras"><b>Adicionais:</b> criação da arte pela página, + R$ 100,00 · produção do vídeo pela página, + R$ 300,00.</p>
+<p class="fonte">Dados do Instagram da página (Insights), de 31/08 a 28/11/2026.</p>
 </div>
-<div class="contato"><div><b>Vamos conversar?</b><span>Mande o nome da sua empresa e o que quer divulgar.</span></div>
-<div class="r">WhatsApp (47) 98855-8980<br>@guabamilgrau<br>guabirubamilgrau.com.br</div></div>
+<div class="rod"><span>Guabiruba Mil Grau</span><span>Mídia kit 2026</span></div>
+</section>
+
+<section class="pg">
+<div class="pad">
+<span class="etq a">Onde sua marca aparece</span>
+<h2>Três canais, um<br>só público</h2>
+<p class="t">Cada parceria pode circular pelo Instagram, pelo site e pelo grupo da página. Você fala com o morador de Guabiruba onde ele já está todos os dias.</p>
+<div class="canais">
+<div class="can"><small>Instagram</small><b>@guabamilgrau</b><span>Perfil verificado, com feed, Reels e Stories. Collabs com a @bqmilgrau ampliam o alcance para toda a região.</span></div>
+<div class="can"><small>Site</small><b>guabirubamilgrau.com.br</b><span>Notícias da cidade, clima, nível do rio, falta de luz e ocorrências, atualizados todos os dias.</span></div>
+<div class="can"><small>WhatsApp</small><b>Grupo da Guaba</b><span>Notícias, avisos e memes direto no celular dos moradores, de graça.</span></div>
+</div>
+<div class="posts"><img src="img/post-1.jpg"><img src="img/post-2.jpg"><img src="img/post-3.jpg"><img src="img/post-4.jpg"><img src="img/post-5.jpg"><img src="img/post-6.jpg"><img src="img/post-7.jpg"><img src="img/post-8.jpg"></div>
+<p class="cap">Alguns posts recentes da página.</p>
+</div>
+<div class="rod"><span>Guabiruba Mil Grau</span><span>Mídia kit 2026</span></div>
+</section>
+
+<section class="pg">
+<div class="pad">
+<span class="etq v">Formatos avulsos</span>
+<h2>Como divulgar<br>com a Guaba</h2>
+<p class="t">Valores por publicação, com o material pronto enviado por você (arte ou vídeo).</p>
+<div class="fmts tres"><div class="f"><b>Stories</b><span>Divulgação rápida, com link direto para o seu WhatsApp ou site. Fica 24 horas no ar.</span><em>R$ 99,90</em></div><div class="f"><b>Feed ou Reels</b><span>Arte, carrossel ou vídeo publicado no perfil. Fica permanente na página, e o Reels ainda aparece na aba de vídeos.</span><em>R$ 299,90</em></div></div>
+<h3 class="sub">Produção pela página <small>quando você não tem o material pronto</small></h3>
+<div class="prod"><div class="pr"><b>Criação da arte</b><span>Feed ou Stories feito pela página</span><em>+ R$ 100,00</em></div><div class="pr"><b>Produção do vídeo</b><span>Gravação e edição do Reels pela página</span><em>+ R$ 300,00</em></div></div>
+<h3 class="sub">Como funciona</h3>
+<div class="passos" style="margin-top:3mm">
+<div class="passo"><b>1</b><span>Você chama no WhatsApp e conta o que quer divulgar.</span></div>
+<div class="passo"><b>2</b><span>A gente monta a ideia na linguagem da página e envia para aprovação.</span></div>
+<div class="passo"><b>3</b><span>Publicamos na data combinada, no perfil e nos canais acertados.</span></div>
+</div>
+</div>
+<div class="rod"><span>Guabiruba Mil Grau</span><span>Mídia kit 2026</span></div>
+</section>
+
+<section class="pg">
+<div class="pad">
+<span class="etq a">Combos e planos</span>
+<h2>Mais divulgação,<br>menos investimento</h2>
+<h3 class="sub" style="margin-top:4mm">Combos <small>15% de desconto sobre os avulsos</small></h3>
+<div class="pks"><div class="pk"><span class="off">-15%</span><b>Combo Divulgação</b><p>Para anunciar uma promoção ou novidade.</p><ul><li>1x Feed ou Reels</li><li>3x Stories</li></ul><s>R$ 599,60</s><em>R$ 509,66</em></div><div class="pk"><span class="off">-15%</span><b>Combo Lançamento</b><p>Para inaugurar, lançar produto ou evento.</p><ul><li>2x Feed ou Reels</li><li>3x Stories</li></ul><s>R$ 899,50</s><em>R$ 764,57</em></div></div>
+<h3 class="sub">Planos mensais <small>20% de desconto sobre os avulsos</small></h3>
+<div class="pks"><div class="pk az"><span class="off">-20%</span><b>Plano Presença</b><p>Sua marca aparecendo todo mês.</p><ul><li>2x Feed ou Reels</li><li>4x Stories</li></ul><s>R$ 999,40</s><em>R$ 799,52<small>/mês</small></em></div><div class="pk az"><span class="off">-20%</span><b>Plano Destaque</b><p>Para ser lembrado na cidade o mês inteiro.</p><ul><li>4x Feed ou Reels</li><li>8x Stories</li></ul><s>R$ 1.998,80</s><em>R$ 1.599,04<small>/mês</small></em></div></div>
+<p class="extras" style="font-size:9.5pt">Valores sem produção. Criação da arte (+ R$ 100,00) e produção de vídeo (+ R$ 300,00) são cobradas à parte.</p>
+</div>
+<div class="contato">
+<div><h3>Vamos conversar?</h3>
+<p>Mande o nome da sua empresa e o que quer divulgar.</p>
+<div class="r">WhatsApp (47) 98855-8980<br>@guabamilgrau · guabirubamilgrau.com.br</div></div>
+<div class="qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAdYAAAHWCAIAAABFeD8NAAALU0lEQVR4nO3dQW4bORRF0XbDK8j+15gtqKcZUekQzP0snTM1LMlV8kVNHvj1er3+AaDwb/0BAD6XBANkJBggI8EAGQkGyEgwQEaCATISDJCRYIDM9/rHP378+Duf46/5+fPnH//uztVYv++5Vz6n+szVXaju4Ln/wXPfnOpKzrT+ez0FA2QkGCAjwQAZCQbISDBARoIBMhIMkJFggIwEA2TerOPWql3W2sw10c5eaOeVd8y8v9VdeN4q79z7nvvmzPxO7twFT8EAGQkGyEgwQEaCATISDJCRYICMBANkJBggI8EAma113NqNq61zC6jnbY1mrrZ2nFuLOUvt77ixOZ6CATISDJCRYICMBANkJBggI8EAGQkGyEgwQEaCATIH13HPM/PsuGpbdW7/tvO75zaKa9WZZjNPHaz2jTfyFAyQkWCAjAQDZCQYICPBABkJBshIMEBGggEyEgyQsY77H6r11MyF28wTz2a+78wF48w7+Gk8BQNkJBggI8EAGQkGyEgwQEaCATISDJCRYICMBANkDq7jnndC1M6aqNqhVau86jOvVefdVc6dSTjTjZ/ZUzBARoIBMhIMkJFggIwEA2QkGCAjwQAZCQbISDBAZmsdd+NeqDLznK5zZ4tVC7dze7DqWp1b9M38e9ee1xxPwQAZCQbISDBARoIBMhIMkJFggIwEA2QkGCAjwQCZN+u4G89iOqfag61Vu7uZ7/tpnnedP+3+egoGyEgwQEaCATISDJCRYICMBANkJBggI8EAGQkGyHy9Xq/Fj6szr8658UyzG08Am3n316p7NNPMswEr5/5eT8EAGQkGyEgwQEaCATISDJCRYICMBANkJBggI8EAma113DnVmmjmxmnnLty4f7txwXjOubt/jmXdr9Z/r6dggIwEA2QkGCAjwQAZCQbISDBARoIBMhIMkJFggMybddzazO3czNXWzJPldl55x8zV1kwz940zTw6svu077+spGCAjwQAZCQbISDBARoIBMhIMkJFggIwEA2QkGCDzvfPLNy5kbjw9rPK8K/m8b+zajfu3mUvRc99nT8EAGQkGyEgwQEaCATISDJCRYICMBANkJBggI8EAmTfruGptUi2Cdl55/RedW9fMPFuset+16i6cM/N9b9wZVqs8T8EAGQkGyEgwQEaCATISDJCRYICMBANkJBggI8EAma2z49aet9uZuUM7t8p73h3ced8d1VrsxrPjdtx4nqGnYICMBANkJBggI8EAGQkGyEgwQEaCATISDJCRYIDMwXVc5cbdzsz3vXEftTZzwVid0Lg2c4X4vDMJPQUDZCQYICPBABkJBshIMEBGggEyEgyQkWCAjAQDZL5er9cf//LMtcmOmWdPVdf53B5sx437qJnvW23nbjyj79x19hQMkJFggIwEA2QkGCAjwQAZCQbISDBARoIBMhIMkNlax63NPFts5h5s5s7wxq3R2vOu88zF5sxt5EyeggEyEgyQkWCAjAQDZCQYICPBABkJBshIMEBGggEyB8+OqxZQazOXVzNPHlub+ffeuI9aq67zzO/kjf8Lzo4DGEqCATISDJCRYICMBANkJBggI8EAGQkGyEgwQOZ7/eOdLUr1u+fMPLdq5h7sxtPhZn7makl44zmK5/6ic3ffUzBARoIBMhIMkJFggIwEA2QkGCAjwQAZCQbISDBA5uDZcedUS6QdN26rblyLVa+8874zzfzm3NicNU/BABkJBshIMEBGggEyEgyQkWCAjAQDZCQYICPBAJk367gbVz2Vmastd/D3zTxL7ZwbV2rnVFtQT8EAGQkGyEgwQEaCATISDJCRYICMBANkJBggI8EAmYNnx924NZp5ltrazJPWbry/azeuxW68kjtuvAueggEyEgyQkWCAjAQDZCQYICPBABkJBshIMEBGggEy3zu/vLNyObc1qlZq55zb/FRrwJn399P2fjO3gp92fz0FA2QkGCAjwQAZCQbISDBARoIBMhIMkJFggIwEA2S21nE3ntS048bdXbWeOmfmda6WhDMXXztmLgnPfSpPwQAZCQbISDBARoIBMhIMkJFggIwEA2QkGCAjwQCZr9frtfjxjaueG9246HvePTp3NWa+8g53/1c798hTMEBGggEyEgyQkWCAjAQDZCQYICPBABkJBshIMEDmzTpu7dxC5sbd3Y0Lt5333VEtkZ53JddmXo0dM+++dRzAlSQYICPBABkJBshIMEBGggEyEgyQkWCAjAQDZL7XP77xhKgbF1DrTzVzp1R9qpnLyZ07OHPtOXNLds65u7/mKRggI8EAGQkGyEgwQEaCATISDJCRYICMBANkJBggc/DsuBvPUqteee15J4BVqrtQvfKOG89hm3na4ZqnYICMBANkJBggI8EAGQkGyEgwQEaCATISDJCRYIDMm7Pj1m7coVVnfFmp/R0zt2Ted4Kd/+5zvfIUDJCRYICMBANkJBggI8EAGQkGyEgwQEaCATISDJB5s46rtkY7btztnHPuTLMdMz9VdTbgjnMnrc3cvq5V//s7f6+nYICMBANkJBggI8EAGQkGyEgwQEaCATISDJCRYIDM1tlxO2Yur9bObY2qtdi587JuXF5V35wd5z7zzFP4qv+yNWfHAVxJggEyEgyQkWCAjAQDZCQYICPBABkJBshIMEBmax1XbVHWZi5kZu7fKjsbp+pq7Nzf533rblzlVXvONU/BABkJBshIMEBGggEyEgyQkWCAjAQDZCQYICPBAJmv1+v1x79c7UnWblzlVWepVeupG89Se95nrhab58ws0pqnYICMBANkJBggI8EAGQkGyEgwQEaCATISDJCRYIDMm7PjqqXZzDOvPm3vV3neZm/NGYy/rzpX8Nz3ylMwQEaCATISDJCRYICMBANkJBggI8EAGQkGyEgwQGbr7LhzqqVKtZ37tD3YzL935t2/8fS/mScHzrz7noIBMhIMkJFggIwEA2QkGCAjwQAZCQbISDBARoIBMlvruJnnR609bwH1vE91zszV5cy12M4rn1OdaHfuHnkKBshIMEBGggEyEgyQkWCAjAQDZCQYICPBABkJBsh8r39847pm5hLpnOet1Cozt3Nr61c+95mrldqN69Y1T8EAGQkGyEgwQEaCATISDJCRYICMBANkJBggI8EAma2z456n2t6szTy17MZzumbe37WZn/l5n+qc9d/rKRggI8EAGQkGyEgwQEaCATISDJCRYICMBANkJBggs3V23I12TsRau/FUq+edHrZzJaud4dq56zzzv3vm/d155TVPwQAZCQbISDBARoIBMhIMkJFggIwEA2QkGCAjwQCZN+u4teo0rbVze6Fza7GZJ3HtmLlEWqvO2Tu3yjv3u+d82slynoIBMhIMkJFggIwEA2QkGCAjwQAZCQbISDBARoIBMlvruLVzW5RqD1Zt5248l6w6ha9S7dBu3L/NvL/VtfIUDJCRYICMBANkJBggI8EAGQkGyEgwQEaCATISDJA5uI7jV9X+rfK8beRMO1dj5pV83t5v/Zk9BQNkJBggI8EAGQkGyEgwQEaCATISDJCRYICMBANkrOP+h3Pnvz3vlLYbl1c7qvP9dpz71p27zjO3czv3yFMwQEaCATISDJCRYICMBANkJBggI8EAGQkGyEgwQObgOm7mPmrtxv3buVPpdt63OsVrrfpOnvvmzPzW7bjxHu3wFAyQkWCAjAQDZCQYICPBABkJBshIMEBGggEyEgyQ2VrHzVxA7XjeX7Sj2gude99qpfa8pVm16Du39lw796k8BQNkJBggI8EAGQkGyEgwQEaCATISDJCRYICMBANkvl6vV/0ZAD6Up2CAjAQDZCQYICPBABkJBshIMEBGggEyEgyQkWCAzH+B6ZUsyxaSWAAAAABJRU5ErkJggg==">Aponte a câmera</div>
+<div class="rod"><span>Guabiruba Mil Grau</span><span>Mídia kit 2026</span></div>
+</div>
 </section>
 </body></html>
